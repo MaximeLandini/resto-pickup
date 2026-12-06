@@ -1667,3 +1667,45 @@ p { text-wrap: pretty; }
 @media (max-width: 600px) { .cmp:not(.cmp--num) td[data-label]::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rp-ardoise); margin-bottom: .1rem; } .cmp:not(.cmp--num) td + td { margin-top: .4rem; } }
 .foot__cities { margin: .8rem 0 0; font-size: .9rem; }
 .foot__cities a { color: inherit; }
+
+/* Garde-fous mobile et tablette (déc. 2026) : aucun bloc ne dépasse l'écran, quelle que soit la taille du texte */
+.btn { max-width: 100%; white-space: normal; text-align: center; }
+.callme { flex-wrap: wrap; }
+.callme > * { min-width: 0; }
+.callme .big-tel { white-space: nowrap; font-size: clamp(1.15rem, 1rem + 1.2vw, 1.45rem); }
+.carte { max-width: calc(100% - 18px); }
+.mw, .tray, .served, .cartouche { max-width: 100%; }
+.served__ding { right: -.6rem; }
+.tray__label { left: -.4rem; bottom: -.8rem; }
+/* Tablette étroite : la carte et le rappel l'un sous l'autre, centrés */
+@media (min-width: 641px) and (max-width: 960px) {
+  .faq-wrap > .stack { grid-template-columns: 1fr; max-width: 34rem; width: 100%; margin-inline: auto; }
+}
+/* Comment ça marche : trois colonnes seulement s'il y a la place */
+@media (max-width: 760px) {
+  .steps3 { grid-template-columns: 1fr; gap: 2rem; max-width: 26rem; margin-inline: auto; }
+  .steps3__vis { height: 12rem; }
+  .tray { width: 10rem; height: 7.2rem; }
+  .mw { width: 14rem; height: 9rem; grid-template-columns: 1fr 3.4rem; }
+  .served { width: 9rem; }
+  .steps3 h3 { font-size: 1.2rem; }
+  .steps3 p { font-size: .95rem; }
+}
+/* Notre histoire sur mobile : photo pleine largeur, cadrée sur le visage */
+@media (max-width: 860px) {
+  .histoire__ph { max-width: none; }
+  .histoire__ph img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; max-height: 22rem; }
+}
+/* Les enfants de grille peuvent rétrécir (sinon ils débordent en taille A+) */
+.stack > *, .vichy > *, .steps3 li > *, .faq-wrap > .stack > * { min-width: 0; }
+.mw { width: min(14rem, 100%); }
+@media (max-width: 400px) { .callme { padding-inline: .9rem; } .cartouche { padding-inline: 1rem; } .carte { padding-inline: .8rem; } }
+.seg { flex-wrap: wrap; max-width: 100%; }
+.seg > * { min-width: 0; }
+.dock .btn { min-width: 0; }
+.foot__call > *, .foot__hero > * { min-width: 0; }
+.card > *, .prose > * { min-width: 0; }
+h1, h2, h3, .lead { overflow-wrap: break-word; }
+.prose .dtable { display: block; max-width: 100%; overflow-x: auto; }
+/* Dernier filet : jamais de défilement horizontal de la page */
+html, body { overflow-x: clip; }
