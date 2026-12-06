@@ -361,6 +361,7 @@ ORG = {
     "parentOrganization": {"@type": "Organization", "name": D["legal"]["raison"], "legalName": D["legal"]["raison"], "vatID": D["legal"]["tva"],
                            "address": {"@type": "PostalAddress", "streetAddress": "1 B rue Pierre et Marie Curie", "postalCode": "92140", "addressLocality": "Clamart", "addressCountry": "FR"}},
     **({"founder": {"@type": "Person", "name": D["equipe"]["nom"], "jobTitle": "Fondateur", "image": D["site"] + "/" + D["equipe"]["photo"]}} if D.get("equipe") else {}),
+    "foundingDate": "2021", "foundingLocation": {"@type": "Place", "name": "Loué, Sarthe"},
     "knowsAbout": ["Portage de repas à domicile", "Repas pour personnes âgées", "Livraison de repas en liaison froide"],
     "areaServed": [{"@type": "City", "name": n} for n in sorted({c[0] for z in D["zones"] for c in z["communes"]})],
     "sameAs": ["https://www.facebook.com/restopickupfr/"],
@@ -937,7 +938,7 @@ Un enfant ou un proche peut commander depuis n'importe quelle ville de France (o
 - Les repas sont-ils adaptés aux régimes ? Non : menu unique, pas de version sans sel, diabétique ou mixée.
 
 ## Histoire
-Resto Pickup a été fondé par Roberto Landini, qui a ouvert il y a cinq ans Resto'Pickup, un restaurant à Loué (Sarthe). En échangeant avec ses clients, il a mesuré la difficulté des personnes âgées qui ne se déplacent plus ou ne cuisinent plus, et des familles qui ne peuvent pas être présentes chaque jour : la livraison hebdomadaire de repas est née de là. Base des livraisons : Loué.
+Resto Pickup a été fondé par Roberto Landini, qui a ouvert en 2021 Resto'Pickup, un restaurant à Loué (Sarthe). En échangeant avec ses clients, il a mesuré la difficulté des personnes âgées qui ne se déplacent plus ou ne cuisinent plus, et des familles qui ne peuvent pas être présentes chaque jour : la livraison hebdomadaire de repas est née de là. Base des livraisons : Loué.
 
 ## Société
 {D['legal']['raison']}, {D['legal']['forme']}, SIREN 572 136 869, nom commercial Resto Pickup.
