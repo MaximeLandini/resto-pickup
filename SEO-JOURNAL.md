@@ -2,6 +2,13 @@
 
 Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions publiées, décisions en attente.
 
+> RÈGLE DE BUILD : Netlify construit avec Python 3.11. Avant chaque push, lancer `python3.11 src/build.py` : pas de barre oblique inverse ni de guillemets identiques imbriqués dans les expressions de f-string. Le 06/12, deux pushs ont bloqué le déploiement pour cette raison. Vérifier aussi qu'aucun `{E(` ou `{icon(` ne reste dans les pages générées.
+
+## 2026-12-06, soir
+- Pages villes ajoutées : Sablé-sur-Sarthe, Évron, Mayenne, Château-Gontier (données et sources dans src/villes.json, relues par vérificateur de faits). Pages villes refaites en cartes aux couleurs du site.
+- Incident corrigé : pied de page non rendu (variables visibles, mentions légales absentes) entre la mise en ligne des pages Laval et Alençon et le correctif.
+- Favicon PNG 48 et 192 px, logo dans les données structurées (img/logo-512.png).
+
 ## 2026-12-06, pages villes
 - Créées et indexables : portage-repas-laval.html et portage-repas-alencon.html (comparatif CCAS sourcé, aides Mayenne et Orne, FAQ, sources, vérification datée). Relues par juriste et vérificateur de faits, et par consultant SEO local : corrections appliquées.
 - Page zone Laval-Évron-Alençon recentrée sur Évron, Mayenne, Château-Gontier (title « Portage de repas en Mayenne et dans l'Orne »). repas-domicile-alencon.html redirigée en 301.
