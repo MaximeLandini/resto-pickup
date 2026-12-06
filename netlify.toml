@@ -16,7 +16,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = []
+  included_files = ["prospection/file/*.json"]
 
 # Ancien domaine du restaurant : tout restopickup.fr renvoie vers la même page sur restopickup.com
 [[redirects]]

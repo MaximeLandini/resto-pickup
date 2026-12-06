@@ -126,8 +126,38 @@ async function envoyerCourrier(it) {
   return { envoi: j.envoi_id, prix: j.price && j.price.total && j.price.total.ttc };
 }
 
-// Passage quotidien : emails puis courriers, récapitulatif à l'équipe
+// Lots chiffrés déposés dans le dépôt par la tâche Claude (prospection/file/*.json), lus avec la clé privée
+function lireLots() {
+  const fs = require("fs"), path = require("path");
+  const cle = (process.env.PROSPECTION_CLE || "").replace(/\\n/g, "\n");
+  if (!cle) return [];
+  const dirs = [path.join(process.cwd(), "prospection", "file"), path.join(__dirname, "..", "prospection", "file"), "/var/task/prospection/file"];
+  const dir = dirs.find((d) => { try { return fs.statSync(d).isDirectory(); } catch (e) { return false; } });
+  if (!dir) return [];
+  const out = [];
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
+    try {
+      const o = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+      const k = crypto.privateDecrypt({ key: cle, oaepHash: "sha256", padding: crypto.constants.RSA_PKCS1_OAEP_PADDING }, Buffer.from(o.k, "base64"));
+      const d = crypto.createDecipheriv("aes-256-gcm", k, Buffer.from(o.iv, "base64")); d.setAuthTag(Buffer.from(o.tag, "base64"));
+      out.push({ fichier: f, items: JSON.parse(Buffer.concat([d.update(Buffer.from(o.data, "base64")), d.final()]).toString("utf8")) });
+    } catch (e) { console.error("lot illisible", f, e.message); }
+  }
+  return out;
+}
+async function importerLots() {
+  let n = 0;
+  for (const l of lireLots()) {
+    if (await store.get(`plot/${l.fichier}`)) continue;
+    const r = await ajouter(l.items); n += r.ajoutes;
+    await store.set(`plot/${l.fichier}`, { t: new Date().toISOString(), ...r });
+  }
+  return n;
+}
+
+// Passage quotidien : import des lots, emails puis courriers, récapitulatif à l'équipe
 async function passage() {
+  const importes = await importerLots();
   const items = (await tous()).filter((x) => x.statut === "a_envoyer");
   const res = { emails: [], courriers: [], erreurs: [], attente: 0 };
   const mfOk = process.env.MF_SERVICE_ID && process.env.MF_SECRET_KEY && process.env.MF_USER_ID;
@@ -153,7 +183,7 @@ ${res.erreurs.length ? `<p style="color:#B33A22">Erreurs :</p><ul>${res.erreurs.
 <p style="color:#4A5368">${res.attente} élément(s) restent en file pour les prochains jours.</p></div>`;
     await sendMail(["maxime@gardenevents.fr"], { subject: `Prospection Resto Pickup : ${res.emails.length} email(s), ${res.courriers.length} courrier(s)`, html, tag: "prospection-recap" }).catch((e) => console.error("recap", e.message));
   }
-  return { emails: res.emails.length, courriers: res.courriers.length, erreurs: res.erreurs, attente: res.attente };
+  return { importes, emails: res.emails.length, courriers: res.courriers.length, erreurs: res.erreurs, attente: res.attente };
 }
 
-module.exports = { ajouter, tous, passage, stopToken, keyOf, lettrePdf, emailHtml, normItem };
+module.exports = { importerLots, lireLots, ajouter, tous, passage, stopToken, keyOf, lettrePdf, emailHtml, normItem };
