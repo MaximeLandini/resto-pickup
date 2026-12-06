@@ -47,6 +47,28 @@
   status = 301
   force = true
 
+# Anciennes pages communes remplacées par les pages villes
+[[redirects]]
+  from = "/repas-domicile-sable-sur-sarthe.html"
+  to = "/portage-repas-sable-sur-sarthe.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/repas-domicile-evron.html"
+  to = "/portage-repas-evron.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/repas-domicile-mayenne.html"
+  to = "/portage-repas-mayenne.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/repas-domicile-chateau-gontier-sur-mayenne.html"
+  to = "/portage-repas-chateau-gontier.html"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"

@@ -1,0 +1,390 @@
+{
+ "Laval": {
+  "slug": "portage-repas-laval.html",
+  "titre": "Portage de repas à domicile à Laval (53) | Resto Pickup",
+  "desc": "Portage de repas à Laval : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS de Laval et aides en Mayenne.",
+  "lead": "Resto Pickup livre Laval et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de Laval propose aussi un portage de repas aux Lavallois, de 7,27 € à 12 € le repas selon les ressources.",
+  "ccas_nom": "CCAS de Laval",
+  "ccas_type": "Service public",
+  "ccas": {
+   "Pour qui": "Lavallois de plus de 60 ans, personnes handicapées de moins de 60 ans, personnes fragilisées quel que soit leur âge (sortie d'hôpital par exemple)",
+   "Prix par repas": "12 € plein tarif ; de 7,27 € à 10,86 € en tarif aidé selon les ressources (barème au 1er mars 2025)",
+   "Contenu du repas": "Potage, entrée, plat, fromage et/ou dessert, pain",
+   "Régimes": "Sans sel ajouté, sans sucre ajouté, sans porc",
+   "Livraison": "Du lundi au vendredi, en véhicule réfrigéré ; repas assurés 7 jours sur 7"
+  },
+  "ccas_contact": "Service autonomie aide et soins à domicile, 22 place Albert Jacquard, 53000 Laval",
+  "ccas_tel": "02 43 49 47 30",
+  "aides": [
+   {
+    "titre": "Maison départementale de l'autonomie",
+    "adresse": "Centre Jean Monnet, 12 quai de Bootz, 53000 Laval",
+    "tel": "02 43 67 75 77",
+    "texte": "Elle regroupe les services pour les personnes âgées et les CLIC, et aide à remplir la demande d'APA."
+   },
+   {
+    "titre": "APA à domicile",
+    "adresse": "",
+    "tel": "",
+    "texte": "À partir de 60 ans, pour une perte d'autonomie évaluée en GIR 1 à 4. Selon le règlement départemental d'aide sociale de la Mayenne, l'APA peut couvrir le portage à hauteur de 1 € par repas livré ; le repas lui-même n'est pas pris en charge. Demande sur demande-autonomie.gouv.fr ou sur formulaire papier."
+   }
+  ],
+  "faq": [
+   [
+    "Le CCAS de Laval livre-t-il des repas à domicile ?",
+    "Oui. Le CCAS de Laval livre du lundi au vendredi les Lavallois de plus de 60 ans, les personnes handicapées et les personnes fragilisées, avec des repas pour 7 jours sur 7. Contact : 02 43 49 47 30."
+   ],
+   [
+    "Qui peut m'aider à financer le portage de repas en Mayenne ?",
+    "La Maison départementale de l'autonomie, à Laval (02 43 67 75 77), renseigne sur l'APA à domicile, qui peut couvrir le portage à hauteur de 1 € par repas livré (le repas lui-même n'est pas pris en charge). Les repas de Resto Pickup n'ouvrent pas droit à cette aide."
+   ]
+  ],
+  "sources": [
+   [
+    "Livret d'accueil aide et soins à domicile 2026, CCAS de Laval",
+    "https://www.laval.fr/fileadmin/documents/CCAS/Plaquettes/2026/livret_accueil_et_soins_a%CC%80_domicile_HD.pdf"
+   ],
+   [
+    "Grille tarifaire du maintien à domicile au 1er mars 2025, CCAS de Laval",
+    "https://www.laval.fr/fileadmin/documents/CCAS/grille_tarifaire_MAD_2025-1.pdf"
+   ],
+   [
+    "Aides et soins à domicile, Ville de Laval",
+    "https://www.laval.fr/au-quotidien/solidarite-ccas/centre-communal-daction-sociale-ccas/aides-et-soins-a-domicile"
+   ],
+   [
+    "Mes droits et démarches, Maison départementale de l'autonomie de la Mayenne",
+    "https://mda.lamayenne.fr/personnes-agees/mes-droits-et-demarches/"
+   ],
+   [
+    "Règlement départemental d'aide sociale de la Mayenne (art. 82 à 84 et 105)",
+    "https://mda.lamayenne.fr/wp-content/uploads/2024/02/Reglement_departemental_aide_sociale.pdf"
+   ],
+   [
+    "Contact, Maison départementale de l'autonomie de la Mayenne",
+    "https://mda.lamayenne.fr/contact/"
+   ]
+  ],
+  "llms": "Le CCAS de Laval propose aussi un portage aux Lavallois (de 7,27 € à 12 € le repas selon les ressources, barème au 1er mars 2025)."
+ },
+ "Alençon": {
+  "slug": "portage-repas-alencon.html",
+  "titre": "Portage de repas à domicile à Alençon (61) | Resto Pickup",
+  "desc": "Portage de repas à Alençon : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS d'Alençon et aides dans l'Orne.",
+  "lead": "Resto Pickup livre Alençon et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine, de 7,61 € à 10,06 € le plateau en menu normal, selon les revenus.",
+  "ccas_nom": "CCAS d'Alençon",
+  "ccas_type": "Service public",
+  "ccas": {
+   "Pour qui": "Habitants de la Communauté urbaine d'Alençon de plus de 60 ans, ou dont l'état de santé ne permet plus de cuisiner ; une semaine minimum",
+   "Prix par repas": "Menu normal, livraison comprise : à Alençon de 7,61 € à 10,06 €, dans les autres communes de la Communauté urbaine de 8,50 € à 10,06 €, selon les revenus (tarifs au 1er juillet 2026)",
+   "Contenu du repas": "Potage, entrée, plat et légumes, salade, fromage, dessert, pain",
+   "Régimes": "Menu normal ou régime (sans sel, sans sucre…)",
+   "Livraison": "Le matin, les lundis, mardis, jeudis et vendredis ; repas jusqu'à 7 jours sur 7"
+  },
+  "ccas_contact": "Maison des Solidarités, 24 place de la Halle au Blé, 61000 Alençon",
+  "ccas_tel": "02 33 32 41 11",
+  "aides": [
+   {
+    "titre": "CLIC de l'Orne, bureau d'Alençon",
+    "adresse": "Maison des Solidarités, 24 place de la Halle au Blé, 61000 Alençon",
+    "tel": "02 33 29 01 14",
+    "texte": "Il informe notamment sur le portage de repas et les aides."
+   },
+   {
+    "titre": "APA à domicile",
+    "adresse": "",
+    "tel": "",
+    "texte": "À partir de 60 ans, pour une perte d'autonomie évaluée en GIR 1 à 4, quel que soit le niveau de ressources. Selon le Département de l'Orne, elle peut financer des frais comme le portage de repas. Formulaire en mairie, au CCAS, au Conseil départemental ou au CLIC."
+   }
+  ],
+  "faq": [
+   [
+    "Le CCAS d'Alençon livre-t-il des repas à domicile ?",
+    "Oui. Le CCAS d'Alençon livre les habitants de la Communauté urbaine de plus de 60 ans, ou qui ne peuvent plus cuisiner, les lundis, mardis, jeudis et vendredis, avec des repas jusqu'à 7 jours sur 7. Contact : 02 33 32 41 11."
+   ],
+   [
+    "Qui peut m'aider à financer le portage de repas dans l'Orne ?",
+    "Le CLIC de l'Orne, bureau d'Alençon (02 33 29 01 14), renseigne sur l'APA à domicile, que le Département présente comme pouvant financer le portage de repas. Les repas de Resto Pickup n'ouvrent pas droit à cette aide."
+   ]
+  ],
+  "sources": [
+   [
+    "Seniors, portage de repas, Communauté urbaine d'Alençon",
+    "https://www.cu-alencon.fr/services/solidarite/seniors/"
+   ],
+   [
+    "Tarifs du portage de repas au 1er juillet 2026, Communauté urbaine d'Alençon",
+    "https://www.cu-alencon.fr/app/uploads/2026/08/tarif-portage-26.pdf"
+   ],
+   [
+    "Règlement intérieur du portage de repas à domicile 2026, Communauté urbaine d'Alençon",
+    "https://www.cu-alencon.fr/app/uploads/2026/08/2026-Reglement-interieur-du-portage-de-repas-a-domicile.pdf"
+   ],
+   [
+    "Vivre à domicile, Département de l'Orne",
+    "https://www.orne.fr/services/seniors/vie-domicile-senior"
+   ],
+   [
+    "CLIC de l'Orne, Département de l'Orne",
+    "https://www.orne.fr/services/seniors/centre-local-dinformation-et-de-coordination"
+   ]
+  ],
+  "llms": "Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine (de 7,61 € à 10,06 € le plateau en menu normal, tarifs au 1er juillet 2026)."
+ },
+ "Sablé-sur-Sarthe": {
+  "slug": "portage-repas-sable-sur-sarthe.html",
+  "titre": "Portage de repas à domicile à Sablé-sur-Sarthe | Resto Pickup",
+  "desc": "Portage de repas à Sablé-sur-Sarthe : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le portage public et aides.",
+  "lead": "Resto Pickup livre Sablé-sur-Sarthe et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CIAS du Pays sabolien propose aussi un portage de repas sur 16 communes, livré du lundi au vendredi.",
+  "ccas_nom": "Portage du CIAS du Pays sabolien",
+  "ccas_type": "Service public",
+  "ccas": {
+   "Pour qui": "Habitants de 16 communes, dont Sablé, Solesmes, Précigné, Parcé-sur-Sarthe, Juigné et Louailles",
+   "Prix par repas": "Tarif voté chaque année, non publié en ligne : à demander au service",
+   "Contenu du repas": "Potage, entrée, plat et accompagnement, salade, fromage, dessert",
+   "Régimes": "Régime spécifique noté à l'inscription",
+   "Livraison": "Le matin dès 7 h, du lundi au vendredi ; repas du week-end livrés le vendredi"
+  },
+  "ccas_contact": "Pôle seniors et autonomie du CCAS, 5 rue Haute Saint-Martin, 72300 Sablé-sur-Sarthe",
+  "ccas_tel": "02 43 62 50 12",
+  "aides": [
+   {
+    "titre": "Sarthe Autonomie, relais de Sablé",
+    "adresse": "Relais Sarthe Solidarités, 16 rue Simone Signoret, 72300 Sablé-sur-Sarthe",
+    "tel": "02 43 62 47 22",
+    "texte": "Le lieu d'accueil du Département pour l'autonomie : droits, évaluation, aide aux formulaires. Numéro gratuit : 0800 52 62 72."
+   },
+   {
+    "titre": "APA à domicile",
+    "adresse": "",
+    "tel": "",
+    "texte": "À partir de 60 ans, en Sarthe depuis plus de 3 mois, pour une perte d'autonomie évaluée par une équipe médico-sociale. Demande par formulaire Cerfa ou en ligne, auprès du Département."
+   }
+  ],
+  "faq": [
+   [
+    "Existe-t-il un portage de repas public à Sablé-sur-Sarthe ?",
+    "Oui. Le CIAS du Pays sabolien gère un portage de repas sur 16 communes, livré le matin du lundi au vendredi, avec les repas du week-end livrés le vendredi. Inscription au Pôle seniors et autonomie du CCAS de Sablé : 02 43 62 50 12."
+   ],
+   [
+    "Qui peut m'aider à financer le portage de repas autour de Sablé ?",
+    "Sarthe Autonomie, relais de Sablé (02 43 62 47 22, ou le numéro gratuit 0800 52 62 72), renseigne sur l'APA et les aides. Les repas de Resto Pickup n'ouvrent pas droit à ces aides."
+   ]
+  ],
+  "sources": [
+   [
+    "Dépliant du portage de repas, Ville de Sablé-sur-Sarthe (septembre 2024)",
+    "https://sablesursarthe.fr/wp-content/uploads/2024/11/Depliant-portage-de-repas.pdf"
+   ],
+   [
+    "Je suis senior, Ville de Sablé-sur-Sarthe",
+    "https://www.sablesursarthe.fr/ville-pratique/je-suis/page-enfants-je-suis-2/"
+   ],
+   [
+    "Sarthe Autonomie, contacts (septembre 2025)",
+    "https://www.sarthe.fr/sites/default/files/documents/Sarthe_Autonomie_4pages_0925.pdf"
+   ],
+   [
+    "Allocation personnalisée d'autonomie, Département de la Sarthe",
+    "https://www.sarthe.fr/solidarite-autonomie/personnes-agees/allocation-personnalisee-dautonomie-apa"
+   ]
+  ],
+  "llms": "Le CIAS du Pays sabolien gère aussi un portage public sur 16 communes, livré du lundi au vendredi (02 43 62 50 12)."
+ },
+ "Évron": {
+  "slug": "portage-repas-evron.html",
+  "titre": "Portage de repas à domicile à Évron (53) | Resto Pickup",
+  "desc": "Portage de repas à Évron : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Les autres solutions dans les Coëvrons et les aides.",
+  "lead": "Resto Pickup livre Évron et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. La communauté de communes des Coëvrons propose aussi un portage, réservé aux communes du sud du territoire.",
+  "ccas_nom": "Portage des Coëvrons",
+  "ccas_type": "Service public, sud du territoire",
+  "ccas": {
+   "Pour qui": "Personnes âgées, en situation de handicap ou immobilisées, dans 9 communes du sud des Coëvrons (dont Sainte-Suzanne-et-Chammes, Vaiges, Saulges) ; Évron n'en fait pas partie",
+   "Prix par repas": "9,10 € sans pain, 9,50 € avec pain (tarif affiché par la communauté de communes)",
+   "Contenu du repas": "Potage, hors-d'œuvre, plat garni, fromage, salade, dessert",
+   "Régimes": "À demander au service ; de 1 à 7 repas par semaine",
+   "Livraison": "Lundi, mardi et vendredi, en liaison froide"
+  },
+  "ccas_contact": "Communauté de communes des Coëvrons, 2 avenue Raoul Vadepied, Châtres-la-Forêt, 53600 Évron",
+  "ccas_tel": "02 43 66 32 00",
+  "aides": [
+   {
+    "titre": "Maison du Département d'Évron",
+    "adresse": "13 boulevard Bel, 53600 Évron",
+    "tel": "02 43 01 25 90",
+    "texte": "L'accueil de proximité du Département pour la solidarité et l'autonomie."
+   },
+   {
+    "titre": "Maison départementale de l'autonomie",
+    "adresse": "12 quai de Bootz, 53000 Laval",
+    "tel": "02 43 67 75 77",
+    "texte": "Elle aide à remplir la demande d'APA. Selon le règlement départemental, l'APA peut couvrir le portage à hauteur de 1 € par repas livré."
+   }
+  ],
+  "faq": [
+   [
+    "Qui livre des repas à domicile à Évron ?",
+    "La communauté de communes des Coëvrons porte des repas dans le sud de son territoire, mais pas à Évron, où le portage est assuré par une association. Resto Pickup livre Évron chaque jeudi."
+   ],
+   [
+    "Qui peut m'aider à financer le portage de repas autour d'Évron ?",
+    "La Maison du Département d'Évron (02 43 01 25 90) et la Maison départementale de l'autonomie (02 43 67 75 77) renseignent sur l'APA. Les repas de Resto Pickup n'ouvrent pas droit à cette aide."
+   ]
+  ],
+  "sources": [
+   [
+    "Aide alimentaire et portage de repas, communauté de communes des Coëvrons",
+    "https://www.coevrons.fr/au-quotidien/solidarite/alimentaire/"
+   ],
+   [
+    "Maison du Département d'Évron, Département de la Mayenne",
+    "https://lamayenne.fr/antenne-solidarite/centre-departemental-de-la-solidarite-devron"
+   ],
+   [
+    "Mes droits et démarches, Maison départementale de l'autonomie de la Mayenne",
+    "https://mda.lamayenne.fr/personnes-agees/mes-droits-et-demarches/"
+   ],
+   [
+    "Règlement départemental d'aide sociale (art. 105), Département de la Mayenne",
+    "https://mda.lamayenne.fr/wp-content/uploads/2024/02/Reglement_departemental_aide_sociale.pdf"
+   ],
+   [
+    "Contact, Maison départementale de l'autonomie de la Mayenne",
+    "https://mda.lamayenne.fr/contact/"
+   ]
+  ],
+  "llms": "La communauté de communes des Coëvrons porte aussi des repas, mais seulement dans le sud de son territoire, pas à Évron."
+ },
+ "Mayenne": {
+  "slug": "portage-repas-mayenne.html",
+  "titre": "Portage de repas à domicile à Mayenne (53) | Resto Pickup",
+  "desc": "Portage de repas à Mayenne : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS de Mayenne et aides.",
+  "lead": "Resto Pickup livre la ville de Mayenne et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré.",
+  "ccas_nom": "CCAS de Mayenne",
+  "ccas_type": "Service public",
+  "ccas": {
+   "Pour qui": "Personnes fragilisées par une perte d'autonomie ou un handicap",
+   "Prix par repas": "10,73 € (repas 7,58 € et portage 3,15 €), un seul portage facturé pour plusieurs repas à la même adresse (tarif affiché par la Ville ; le portage ouvre droit au crédit d'impôt selon la Ville, soit 1,57 € après crédit)",
+   "Contenu du repas": null,
+   "Régimes": null,
+   "Livraison": "Du lundi au vendredi, sauf jours fériés ; repas du samedi livré le vendredi sur réservation"
+  },
+  "ccas_contact": "Pôle maintien à domicile, Hôtel de Ville, 10 rue de Verdun, 53100 Mayenne",
+  "ccas_tel": "02 43 30 47 84",
+  "aides": [
+   {
+    "titre": "Maison du Département de Mayenne",
+    "adresse": "4 rue Réaumur, 53100 Mayenne",
+    "tel": "02 43 04 12 39",
+    "texte": "L'accueil de proximité du Département pour la solidarité et l'autonomie."
+   },
+   {
+    "titre": "Maison départementale de l'autonomie",
+    "adresse": "12 quai de Bootz, 53000 Laval",
+    "tel": "02 43 67 75 77",
+    "texte": "Elle aide à remplir la demande d'APA. Selon le règlement départemental, l'APA peut couvrir le portage à hauteur de 1 € par repas livré."
+   }
+  ],
+  "faq": [
+   [
+    "Le CCAS de Mayenne livre-t-il des repas à domicile ?",
+    "Oui. Le CCAS de Mayenne livre du lundi au vendredi les personnes fragilisées par une perte d'autonomie ou un handicap, à 10,73 € le repas livré selon le tarif affiché par la Ville. Contact : 02 43 30 47 84."
+   ],
+   [
+    "Qui peut m'aider à financer le portage de repas à Mayenne ?",
+    "La Maison du Département de Mayenne (02 43 04 12 39) et la Maison départementale de l'autonomie (02 43 67 75 77) renseignent sur l'APA. Les repas de Resto Pickup n'ouvrent pas droit à cette aide."
+   ]
+  ],
+  "sources": [
+   [
+    "Maintien à domicile, Ville de Mayenne",
+    "https://www.ville-mayenne.fr/seniors/maintien-a-domicile/"
+   ],
+   [
+    "CCAS, Ville de Mayenne",
+    "https://www.ville-mayenne.fr/utile/social-et-solidarites/ccas/"
+   ],
+   [
+    "Maison du Département de Mayenne, Département de la Mayenne",
+    "https://lamayenne.fr/maison-du-departement/mayenne"
+   ],
+   [
+    "Mes droits et démarches, Maison départementale de l'autonomie de la Mayenne",
+    "https://mda.lamayenne.fr/personnes-agees/mes-droits-et-demarches/"
+   ],
+   [
+    "Règlement départemental d'aide sociale (art. 105), Département de la Mayenne",
+    "https://mda.lamayenne.fr/wp-content/uploads/2024/02/Reglement_departemental_aide_sociale.pdf"
+   ],
+   [
+    "Contact, Maison départementale de l'autonomie de la Mayenne",
+    "https://mda.lamayenne.fr/contact/"
+   ]
+  ],
+  "llms": "Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré (tarif affiché par la Ville)."
+ },
+ "Château-Gontier-sur-Mayenne": {
+  "slug": "portage-repas-chateau-gontier.html",
+  "titre": "Portage de repas à Château-Gontier-sur-Mayenne | Resto Pickup",
+  "desc": "Portage de repas à Château-Gontier-sur-Mayenne : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Le CCAS et les aides en Mayenne.",
+  "lead": "Resto Pickup livre Château-Gontier-sur-Mayenne et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de la ville propose aussi un portage de repas.",
+  "ccas_nom": "CCAS de Château-Gontier-sur-Mayenne",
+  "ccas_type": "Service public",
+  "ccas": {
+   "Pour qui": null,
+   "Prix par repas": null,
+   "Contenu du repas": "Repas complets, adaptés aux besoins (selon la Ville)",
+   "Régimes": null,
+   "Livraison": null
+  },
+  "ccas_contact": "CCAS, mairie annexe, place de la Mairie, Château-Gontier Bazouges, 53200",
+  "ccas_tel": "02 43 09 55 43",
+  "aides": [
+   {
+    "titre": "Maison du Département de Château-Gontier",
+    "adresse": "10 rue Olivier de Rougé, 53200 Château-Gontier-sur-Mayenne",
+    "tel": "02 43 09 68 68",
+    "texte": "L'accueil de proximité du Département pour la solidarité et l'autonomie."
+   },
+   {
+    "titre": "Maison départementale de l'autonomie",
+    "adresse": "12 quai de Bootz, 53000 Laval",
+    "tel": "02 43 67 75 77",
+    "texte": "Elle aide à remplir la demande d'APA. Selon le règlement départemental, l'APA peut couvrir le portage à hauteur de 1 € par repas livré."
+   }
+  ],
+  "faq": [
+   [
+    "Le CCAS de Château-Gontier-sur-Mayenne livre-t-il des repas ?",
+    "Oui, le CCAS propose un portage de repas. La Ville ne publie ni les tarifs ni les jours de livraison : renseignez-vous au 02 43 09 55 43."
+   ],
+   [
+    "Qui peut m'aider à financer le portage de repas à Château-Gontier ?",
+    "La Maison du Département de Château-Gontier (02 43 09 68 68) et la Maison départementale de l'autonomie (02 43 67 75 77) renseignent sur l'APA. Les repas de Resto Pickup n'ouvrent pas droit à cette aide."
+   ]
+  ],
+  "sources": [
+   [
+    "Portage de repas, la solution autonomie, Ville de Château-Gontier-sur-Mayenne",
+    "https://www.chateaugontiersurmayenne.fr/portage-de-repas-la-solution-autonomie/"
+   ],
+   [
+    "Maison du Département de Château-Gontier, Département de la Mayenne",
+    "https://lamayenne.fr/antenne-solidarite/centre-departemental-de-la-solidarite-de-chateau-gontier"
+   ],
+   [
+    "Mes droits et démarches, Maison départementale de l'autonomie de la Mayenne",
+    "https://mda.lamayenne.fr/personnes-agees/mes-droits-et-demarches/"
+   ],
+   [
+    "Règlement départemental d'aide sociale (art. 105), Département de la Mayenne",
+    "https://mda.lamayenne.fr/wp-content/uploads/2024/02/Reglement_departemental_aide_sociale.pdf"
+   ],
+   [
+    "Contact, Maison départementale de l'autonomie de la Mayenne",
+    "https://mda.lamayenne.fr/contact/"
+   ]
+  ],
+  "llms": "Le CCAS de la ville propose aussi un portage de repas (02 43 09 55 43)."
+ }
+}

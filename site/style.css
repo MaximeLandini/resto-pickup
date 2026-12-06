@@ -1734,3 +1734,25 @@ h1, h2, h3, .lead { overflow-wrap: break-word; }
 .prose .dtable { display: block; max-width: 100%; overflow-x: auto; }
 /* Dernier filet : jamais de défilement horizontal de la page */
 html, body { overflow-x: clip; }
+/* Pages villes : comparatif en cartes et contacts utiles */
+.vcmp__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.8rem; }
+.vcard { display: flex; flex-direction: column; background: var(--rp-blanc); border: 2px solid var(--rp-filet); border-radius: var(--r); padding: 1.4rem 1.4rem 1.2rem; }
+.vcard--rp { border-color: var(--rp-marine); box-shadow: 0 10px 0 -4px var(--rp-ciel); }
+.vcard__type { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--rp-brique); }
+.vcard h3 { font-size: 1.45rem; margin: .25rem 0 .9rem; }
+.vcard__l { list-style: none; margin: 0; padding: 0; flex: 1; }
+.vcard__l li { display: grid; gap: .1rem; padding: .7rem 0; border-top: 1px solid var(--rp-filet); }
+.vcard__l span { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--rp-ardoise); }
+.vcard__l b { font-weight: 400; color: var(--rp-marine); line-height: 1.45; }
+.vcard__foot { border-top: 2px solid var(--rp-filet); margin-top: .4rem; padding-top: 1rem; display: grid; gap: .7rem; }
+.vcard__foot p { margin: 0; font-size: .9rem; color: var(--rp-ardoise); }
+.vcard__foot .btn { justify-self: start; }
+.vcmp__note { margin-top: 1.4rem; }
+.vaides { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
+.vaide { background: var(--rp-blanc); border-radius: var(--r); padding: 1.2rem 1.3rem; display: grid; gap: .35rem; align-content: start; }
+.vaide h3 { font-size: 1.2rem; }
+.vaide p { margin: 0; }
+.vaide__adr { color: var(--rp-ardoise); font-size: .92rem; }
+.vaide__tel { font-family: var(--rp-titre); font-size: 1.35rem; text-decoration: none; justify-self: start; border-bottom: 2px solid var(--rp-tomate); }
+.vaides__note { margin: 1.1rem 0 0; font-size: .92rem; color: var(--rp-ardoise); }
+@media (max-width: 760px) { .vcmp__grid { grid-template-columns: 1fr; } .vcard__foot .btn { justify-self: stretch; } }
