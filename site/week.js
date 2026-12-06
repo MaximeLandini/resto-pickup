@@ -68,7 +68,9 @@
       var d = +c.dataset.j, on = sel.indexOf(d) > -1;
       c.classList.toggle("is-off", !on);
       var bt = c.querySelector(".col__d"); bt.setAttribute("aria-pressed", on ? "true" : "false");
-      c.classList.toggle("is-liv", d === ((zone.jour + 6) % 7) + 1);
+      var liv = d === ((zone.jour + 6) % 7) + 1;
+      c.classList.toggle("is-liv", liv);
+      bt.title = liv ? "Jour de livraison : vous recevez tous vos repas ce jour-là" : "";
     });
     var hash = "#f-" + svc + "-" + sel.join("") + "-" + p + (pour !== "moi" ? "-proche" : "") + (once ? "-essai" : "");
     $("ph-go").href = "commander.html" + hash;
