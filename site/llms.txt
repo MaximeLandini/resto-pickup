@@ -51,5 +51,6 @@ Un enfant ou un proche peut commander depuis n'importe quelle ville de France (o
 R L C RL CONCEPT, EURL, SIREN 572 136 869, nom commercial Resto Pickup.
 
 ## Guides
+- [CCAS du Mans et aides : le portage de repas au Mans, mode d'emploi](https://restopickup.com/guide-portage-repas-le-mans-ccas-aides.html) : Portage de repas au Mans : service du CCAS (tarifs, conditions, inscription), APA et aide du Département, solutions privées. Le comparatif pour bien choisir.
 - [Parent âgé qui vit loin : organiser ses repas à distance](https://restopickup.com/guide-organiser-repas-parent-age-a-distance.html) : Vous habitez loin de votre père ou de votre mère ? Les signes qui doivent alerter, choisir un service de repas livrés et tout gérer à distance.
 - [Prix du portage de repas à domicile : ce que vous payez vraiment](https://restopickup.com/guide-prix-portage-repas-domicile.html) : Combien coûte un repas livré à une personne âgée ? Tarifs CCAS, frais de livraison, APA, aide du Département, crédit d'impôt : comparer sans se tromper.

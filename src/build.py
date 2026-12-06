@@ -23,7 +23,7 @@ G = round(P + LPR, 2)  # repas offert, livraison comprise (carte cadeau)
 VARS = {
     "tel": D["tel"], "telHref": D["telHref"], "email": D["email"], "prix": eur(P),
     "p1": eur(tot(7)), "g5": eur(5 * G), "g10": eur(10 * G), "g20": eur(20 * G), "p5": eur(tot(5)), "p1x2": eur(tot(14)), "p2": eur(tot(14)), "p2x2": eur(tot(28)), "liv": eur(LPR), "r5": eur(5 * P), "r7": eur(7 * P), "r14": eur(14 * P), "livmin": eur(LMIN), "livmax": eur(LMAX), "gunit": eur(G),
-    "semaine": D["menu"]["semaine"],
+    "semaine": "Exemple d'une semaine de menus" if D["menu"].get("exemple") else D["menu"]["semaine"],
     "badge": '<span class="badge-ex">exemple</span>' if D["menu"].get("exemple") else "",
 }
 
@@ -39,7 +39,7 @@ FAQ = [
     ("Combien de temps se gardent les repas ?",
      "Chaque barquette porte sa date limite. Rangez-les au frigo dès la livraison et mangez-les dans l'ordre des jours écrits sur l'étiquette."),
     ("Peut-on choisir le nombre de repas ?",
-     "Oui. Vous choisissez le midi, le soir ou les deux, et les jours qui vous conviennent, à partir de 3 jours par semaine. Vous pouvez changer chaque semaine, avant le samedi."),
+     "Oui. Vous choisissez le midi, le soir ou les deux, et les jours qui vous conviennent, à partir de 2 jours par semaine, avec un minimum de 3 repas. Vous pouvez changer chaque semaine, avant le samedi."),
     ("Peut-on choisir ses plats ?",
      "Non. Tous nos clients reçoivent le même menu, qui change chaque semaine. C'est ce qui nous permet de garder ce prix sans rien jeter. Le menu est publié à l'avance sur cette page."),
     ("Faites-vous des menus sans sel, diabétiques ou mixés ?",
@@ -331,10 +331,13 @@ def footer(slug=""):
 
 ORG = {
     "@type": "LocalBusiness", "@id": D["site"] + "/#entreprise", "name": "Resto Pickup",
-    "legalName": D["legal"]["raison"], "url": D["site"] + "/", "telephone": D["tel"], "email": D["email"],
-    "vatID": D["legal"]["tva"], "priceRange": "€",
+    "alternateName": "Resto'Pickup", "url": D["site"] + "/", "telephone": D["tel"], "email": D["email"], "priceRange": "€",
     "description": "Livraison hebdomadaire à domicile de repas de qualité traiteur (plat et dessert), pour les personnes âgées et leurs proches, en Sarthe, en Mayenne et dans l'Orne.",
-    "address": {"@type": "PostalAddress", "streetAddress": "1 B rue Pierre et Marie Curie", "postalCode": "92140", "addressLocality": "Clamart", "addressCountry": "FR"},
+    # Entreprise sans accueil du public, qui se déplace chez le client : zone desservie plutôt qu'une adresse locale.
+    # Le siège social (Clamart) est porté par la société, pas par le point de service.
+    "parentOrganization": {"@type": "Organization", "name": D["legal"]["raison"], "legalName": D["legal"]["raison"], "vatID": D["legal"]["tva"],
+                           "address": {"@type": "PostalAddress", "streetAddress": "1 B rue Pierre et Marie Curie", "postalCode": "92140", "addressLocality": "Clamart", "addressCountry": "FR"}},
+    "knowsAbout": ["Portage de repas à domicile", "Repas pour personnes âgées", "Livraison de repas en liaison froide"],
     "areaServed": [{"@type": "City", "name": n} for n in sorted({c[0] for z in D["zones"] for c in z["communes"]})],
     "sameAs": ["https://www.facebook.com/restopickupfr/"],
 }
@@ -399,8 +402,9 @@ def cmd_link(c):
     # lien unique vers commander.html : la commune passe par data-*, pas par l'URL (évite 400 URL non indexables à crawler)
     return f"commander.html\" data-cp=\"{c['cps'][0]}\" data-commune=\"{E(c['nom'])}"
 
-def guides_block(titre="Nos guides pour les proches"):
-    gs = load_guides()[:3]
+def guides_block(titre="Nos guides pour les proches", dept=None):
+    # Un guide local (clé "dept" dans son en-tête) n'est proposé que dans son département
+    gs = [g for g in load_guides() if not g.get("dept") or dept is None or g["dept"] == dept][:3]
     if not gs: return ""
     li = "".join(f'<li><a href="{g["slug"]}">{E(g["h1"])}</a></li>' for g in gs)
     return f'<h2>{titre}</h2><ul>{li}</ul><p><a href="guides.html">Tous les guides pratiques</a></p>'
@@ -421,7 +425,7 @@ def commune_page(c):
     faq = [
         (f"Livrez-vous des repas à domicile {a_(n)} ?", f"Oui. Resto Pickup livre {n} ({cps}, {dep}) chaque {z['jourNom']}, en camion réfrigéré. Tous les repas de la semaine sont remis en main propre en une seule fois."),
         (f"Combien coûte le portage de repas {a_(n)} ?", f"{eur(P)} le repas, plat et dessert. La livraison coûte {eur(LPR)} par repas, avec un minimum de {eur(LMIN)} et jamais plus de {eur(LMAX)} par semaine. Par exemple, 5 soirs par semaine reviennent à {eur(tot(5))}, livraison comprise."),
-        (f"J'habite loin, puis-je commander pour mon parent {a_(n)} ?", f"Oui, c'est le cas de beaucoup de nos clients. Vous commandez et payez en ligne ou par téléphone depuis n'importe où en France, les repas sont livrés chez votre parent {a_(n)}, et les factures arrivent chez vous. Si personne n'ouvre, le livreur appelle votre parent, puis vous."),
+        (f"J'habite loin, puis-je commander pour mon parent {a_(n)} ?", f"Oui, c'est prévu pour cela. Vous commandez et payez en ligne ou par téléphone depuis n'importe où en France, les repas sont livrés chez votre parent {a_(n)}, et les factures arrivent chez vous. Si personne n'ouvre, le livreur appelle votre parent, puis vous."),
         (f"Quand commander pour une livraison {a_(n)} ?", f"Au plus tard {D['delaiCommandeJours']} jours avant le {z['jourNom']}, soit le {veille} précédent. Ensuite, la livraison a lieu chaque {z['jourNom']} sans rien refaire."),
     ]
     near = "".join(f'<li><a href="{x["page"]}">{E(x["nom"])}</a> <small>{round(km(c["xy"], x["xy"]))} km</small></li>' for x in nb)
@@ -449,7 +453,7 @@ def commune_page(c):
     <h2>Ce qui est livré {E(a_(n))}</h2>
     <ul><li><b>Vous choisissez</b> le midi, le soir ou les deux, de 2 à 7 jours par semaine, ou un jour sur deux.</li><li><b>Une barquette par repas</b>, avec le jour écrit dessus.</li><li><b>Sans engagement</b> : pause pendant une hospitalisation, arrêt d'un simple appel.</li></ul>
     <p>Exemple : 5 soirs par semaine, {eur(tot(5))} livraison comprise. <a href="./#menu">Voir le menu de la semaine</a>.</p>
-    {guides_block()}
+    {guides_block(dept=c['dept'])}
   </div>
   <aside class="cm-near"><h2>Communes voisines livrées</h2><ul>{near}</ul><p><a href="communes-livrees.html">Toutes les communes livrées</a></p></aside>
 </div></section>
@@ -521,7 +525,7 @@ def zone_page(z):
   <h2>Des repas à la carte</h2>
   <ul><li><b>Vous choisissez vos repas</b> : le midi, le soir ou les deux.</li><li><b>Vous choisissez vos jours</b> : de 2 à 7 jours par semaine, ou un jour sur deux.</li><li><b>Un seul prix</b> : {eur(P)} le repas, plat et dessert, plus la livraison ({eur(LPR)} par repas, jamais plus de {eur(LMAX)} par semaine). Par exemple, 5 soirs par semaine : {eur(tot(5))} livraison comprise.</li></ul>
   <p>Sans engagement : pause ou arrêt par téléphone avant le samedi pour la semaine suivante. Voir <a href="./#menu">le menu de la semaine</a>.</p>
-  {guides_block("Guides pour bien choisir")}
+  {guides_block("Guides pour bien choisir", dept=next((c["dept"] for c in COMMUNES.values() if c["zone"] is z and c["nom"] == first), None))}
   <h2>Questions sur {E(first)}</h2>
   <div class="faq" style="margin-top:0">{faq_html(faq)}</div>
 </div></section>
@@ -561,7 +565,7 @@ def parent_page():
 </div></section>
 <section class="section section--sunk"><div class="wrap prose">
   <h2>Vous habitez loin de votre parent ?</h2>
-  <p>C'est la situation de la plupart des familles qui nous appellent : un fils à Paris, une fille à Marseille ou à Lyon, et un parent qui vit seul à Brûlon, à Évron ou à Sillé-le-Guillaume. Vous gérez tout à distance : la commande, le paiement, les absences et les changements, en ligne ou par téléphone. Votre parent n'a qu'à ouvrir la porte une fois par semaine.</p>
+  <p>C'est une situation très courante : un fils à Paris, une fille à Marseille ou à Lyon, et un parent qui vit seul à Brûlon, à Évron ou à Sillé-le-Guillaume. Vous gérez tout à distance : la commande, le paiement, les absences et les changements, en ligne ou par téléphone. Votre parent n'a qu'à ouvrir la porte une fois par semaine.</p>
   <ul><li><b>Vous recevez</b> les factures, le menu de la semaine et un appel si personne n'ouvre.</li><li><b>Votre parent reçoit</b> ses repas en main propre, rangés au frigo s'il le souhaite.</li><li><b>Vous gardez la main</b> : pause pendant une hospitalisation, arrêt d'un appel.</li></ul>
   <p>Des aides peuvent exister pour le portage de repas, selon la situation de votre parent. Le CCAS de sa commune ou le service autonomie du Département vous diront à quoi il a droit. Voir aussi <a href="https://www.pour-les-personnes-agees.gouv.fr" rel="noopener">pour-les-personnes-agees.gouv.fr</a>.</p>
   <p><a href="communes-livrees.html">Vérifiez que la commune de votre parent est livrée</a>. Pour aller plus loin : <a href="guide-organiser-repas-parent-age-a-distance.html">organiser les repas d'un parent âgé à distance</a> et <a href="guide-prix-portage-repas-domicile.html">le vrai prix du portage de repas</a>.</p>
