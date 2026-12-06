@@ -30,13 +30,19 @@ VARS = {
 def avis_block():
     a = D.get("avisGoogle")
     if not a: return ""
-    cit = "".join(f'<li><blockquote>« {E(t)} »</blockquote><p>{E(n)}, avis Google</p></li>' for n, t in a.get("avis", []))
-    return (f'<section class="section avis" aria-labelledby="avis-t"><div class="wrap">'
-            f'<p class="eyebrow">Avant le portage, notre restaurant à Loué</p>'
-            f'<h2 id="avis-t">{E(a["note"])}/5 sur Google, {a["nombre"]} avis</h2>'
-            f'<p class="lead">Ces avis ont été laissés sur Google pour Resto\'Pickup, notre restaurant de Loué, avant le lancement de la livraison de repas à domicile. Ils sont publiés sur Google et ne sont pas vérifiés par nos soins.</p>'
+    star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
+    cit = "".join(f'<li><blockquote>{E(t)}</blockquote><p class="avis__qui">{E(n)}</p></li>' for n, t in a.get("avis", []))
+    return (f'<section class="avis" aria-labelledby="avis-t"><div class="wrap avis__in">'
+            f'<div class="avis__score">'
+            f'<p class="eyebrow">Notre restaurant de Loué</p>'
+            f'<p class="avis__note"><b>{E(a["note"])}</b><span>/5</span></p>'
+            f'<p class="avis__etoiles" role="img" aria-label="{E(a["note"])} sur 5">{star * 5}</p>'
+            f'<h2 id="avis-t">{a["nombre"]} avis Google</h2>'
+            f'<p class="avis__src">Laissés pour Resto\'Pickup, notre restaurant, avant la livraison à domicile. Non vérifiés par nos soins.</p>'
+            f'<a class="avis__lien" href="{E(a["url"])}" rel="noopener" target="_blank">Lire tous les avis</a>'
+            f'</div>'
             + (f'<ul class="avis__l">{cit}</ul>' if cit else "")
-            + f'<p><a href="{E(a["url"])}" rel="noopener" target="_blank">Lire tous les avis sur Google</a></p></div></section>')
+            + '</div></section>')
 VARS["avis"] = avis_block()
 
 def equipe_block():

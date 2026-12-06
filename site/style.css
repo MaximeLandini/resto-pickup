@@ -1613,11 +1613,6 @@ p { text-wrap: pretty; }
   .cl-grp li { padding: .55rem 0; }
 }
 .cl-lead { margin-top: 1rem; }
-.avis__l { list-style: none; padding: 0; margin: 1.4rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
-.avis__l li { background: var(--rp-farine); border-radius: var(--r); padding: 1.2rem 1.3rem; }
-.avis__l blockquote { margin: 0; font-size: 1rem; }
-.avis__l p { margin: .6rem 0 0; color: var(--rp-ardoise); font-size: .9rem; }
-.avis .lead { margin-top: .6rem; max-width: 42rem; }
 .eqs { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.2rem; }
 .eq { display: grid; grid-template-columns: 7rem 1fr; gap: 1.1rem; align-items: start; background: var(--rp-farine); border-radius: var(--r); padding: 1.2rem; }
 .eq img { width: 7rem; height: 7rem; object-fit: cover; border-radius: 50%; }
@@ -1648,3 +1643,22 @@ p { text-wrap: pretty; }
 .thanks__cta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.4rem 0 1rem; }
 @media (max-width: 600px) { .thanks__cta .btn { width: 100%; } }
 .thanks:focus-visible { outline: none; box-shadow: none; }
+
+/* Avis Google : bandeau compact, note à gauche, citations à droite */
+.avis { background: var(--rp-farine); padding-block: clamp(2.25rem, 4.5vw, 3.25rem); }
+.avis__in { display: grid; grid-template-columns: minmax(12rem, 15rem) 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.avis__score .eyebrow { margin: 0 0 .5rem; }
+.avis__note { margin: 0; font-family: var(--rp-titre); color: var(--rp-marine); line-height: 1; }
+.avis__note b { font-weight: 400; font-size: clamp(3.2rem, 7vw, 4.2rem); }
+.avis__note span { font-size: 1.4rem; color: var(--rp-ardoise); margin-left: .15rem; }
+.avis__etoiles { display: flex; gap: .2rem; margin: .55rem 0 .7rem; }
+.avis__etoiles svg { width: 1.15rem; height: 1.15rem; fill: var(--rp-tomate); }
+.avis__score h2 { font-size: 1.25rem; margin: 0; }
+.avis__src { font-size: .85rem; color: var(--rp-ardoise); margin: .45rem 0 .8rem; line-height: 1.45; }
+.avis__lien { font-weight: 700; font-size: .95rem; }
+.avis__l { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+.avis__l li { position: relative; background: var(--rp-blanc); border-radius: var(--r); padding: 2.1rem 1.15rem 1.05rem; box-shadow: 0 10px 24px -20px rgb(27 42 78 / .5); display: flex; flex-direction: column; }
+.avis__l li::before { content: "\201C"; position: absolute; top: .35rem; left: 1rem; font-family: var(--rp-titre); font-size: 2.6rem; line-height: 1; color: var(--rp-tomate); }
+.avis__l blockquote { margin: 0; font-size: .98rem; line-height: 1.5; color: var(--rp-marine); flex: 1; }
+.avis__qui { margin: .8rem 0 0; font-size: .85rem; font-weight: 700; color: var(--rp-ardoise); }
+@media (max-width: 860px) { .avis__in { grid-template-columns: 1fr; } .avis__l { grid-template-columns: 1fr; } .avis__score { text-align: left; } }
