@@ -108,7 +108,13 @@
   /* Barre basse : masquée tant que la phrase de commande est à l'écran */
   var dock = document.querySelector(".dock"), comp = document.getElementById("phrase");
   if (dock && comp && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { dock.classList.toggle("is-away", es[0].isIntersecting); }).observe(comp);
+    /* Barre du bas masquée tant que les boutons du haut de page ou le formulaire de commande sont visibles : jamais deux appels à l'action superposés */
+    var vus = new Map(), cibles = [comp, document.querySelector(".hero3__cta")].filter(Boolean);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vus.set(e.target, e.isIntersecting); });
+      var v = false; vus.forEach(function (x) { v = v || x; }); dock.classList.toggle("is-away", v);
+    });
+    cibles.forEach(function (c) { io.observe(c); });
   }
 
   /* Minuteur du micro-ondes */

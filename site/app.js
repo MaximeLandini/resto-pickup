@@ -283,13 +283,23 @@
   });
 
   /* Retour de Stripe */
-  if (location.hash === "#merci") { var t = $(".thanks"); if (t) { t.classList.add("is-on"); t.scrollIntoView(); } }
+  if (location.hash === "#merci") {
+    var t = $(".thanks");
+    if (t) {
+      t.classList.add("is-on");
+      var o = $(".order"); if (o) o.hidden = true;   /* la commande est payée : on ne réaffiche pas le formulaire */
+      document.title = "Commande confirmée | Resto Pickup";
+      window.scrollTo(0, 0); try { t.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
 
   /* Préselection depuis l'accueil : #f-<service>-<jours>-<personnes>[-proche][-essai], ex. #f-soir-12345-1 */
-  var m = /^#f-(midi|soir|midi-soir)-([1-7]{1,7})-([12])(-proche)?(-essai)?$/.exec(location.hash);
+  /* Formes courtes acceptées : #f-soir-1 (jours par défaut), #f-soir-1-proche, #f-essai-1 (semaine d'essai) */
+  var hsh = location.hash.replace(/^#f-essai-([12])$/, "#f-soir-$1-essai");
+  var m = /^#f-(midi|soir|midi-soir)(?:-([1-7]{1,7}))?-([12])(-proche)?(-essai)?$/.exec(hsh);
   if (m) {
     form.querySelector('[name="service"][value="' + m[1] + '"]').checked = true;
-    $$('[name="jours"]', form).forEach(function (i) { i.checked = m[2].indexOf(i.value) > -1; });
+    if (m[2]) $$('[name="jours"]', form).forEach(function (i) { i.checked = m[2].indexOf(i.value) > -1; });
     form.querySelector('[name="personnes"][value="' + m[3] + '"]').checked = true;
     if (m[4]) form.querySelector('[name="pour"][value="proche"]').checked = true;
     if (m[5]) $("#f-essai").checked = true;

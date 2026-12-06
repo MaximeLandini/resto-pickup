@@ -1639,3 +1639,12 @@ p { text-wrap: pretty; }
 .histoire__txt p + p { margin-top: .8rem; }
 .histoire { padding-bottom: 0; }
 .histoire + .howto { padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+.nowrap { white-space: nowrap; }
+/* Commande confirmée (retour de paiement) */
+.thanks.is-on { display: block; max-width: 44rem; margin: 0 auto 2rem; }
+.thanks:focus { outline: none; }
+.thanks h1 { margin: .3rem 0 .6rem; }
+.thanks__steps { margin: 1.6rem 0; }
+.thanks__cta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.4rem 0 1rem; }
+@media (max-width: 600px) { .thanks__cta .btn { width: 100%; } }
+.thanks:focus-visible { outline: none; box-shadow: none; }
