@@ -7,6 +7,7 @@ Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions
 - Page zone Laval-Évron-Alençon recentrée sur Évron, Mayenne, Château-Gontier (title « Portage de repas en Mayenne et dans l'Orne »). repas-domicile-alencon.html redirigée en 301.
 - Liens vers les deux pages : accueil (zones), pied de page de tout le site, page zone, guide aidants, llms.txt.
 - Corrigé : délai de commande dans les FAQ (« soit le lundi précédent » pour le jeudi).
+- Important : Netlify construit avec Python 3.11 ; vérifier avant chaque push avec python3.11 src/build.py (pas de barre oblique inverse ni de guillemets imbriqués dans les expressions de f-string).
 - À faire : contenu local propre par ville (quartiers, créneau du jeudi) quand Maxime le fournit ; même travail pour Sablé, Évron, Mayenne, Château-Gontier.
 
 ## 2026-12-06, pages communes

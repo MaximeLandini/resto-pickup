@@ -560,12 +560,16 @@ def commune_page(c):
     if cy: faq = faq[:2] + cy["faq"] + faq[2:]
     near = "".join(f'<li><a href="{x["page"]}">{E(x["nom"])}</a> <small>{round(km(c["xy"], x["xy"]))} km</small></li>' for x in nb)
     day = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"][z["jour"]]
+    # Python 3.11 (Netlify) : pas de barre oblique inverse ni de guillemets imbriqués dans les expressions de f-string
+    lead_txt = E(cy["lead"]) if cy else f"Chaque {day}, notre camion réfrigéré passe {E(a_(n))} et remet en main propre tous les repas de la semaine : un plat et son dessert, à réchauffer en quelques minutes au micro-ondes. Pour vous, ou pour votre père ou votre mère."
+    src_html = ('<h2>Sources</h2><ul class="sources">' + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(l)}</a></li>' for l, u in cy["sources"])
+                + '</ul><p class="small">Informations sur les services publics vérifiées le 6 décembre 2026 sur les sites officiels.</p>') if cy else ""
     body = f"""{crumbs_html([("Accueil", ""), (z["nom"], z["page"]), (n, c["page"])])}
 <section class="section cm-hero" style="padding-top:1.5rem"><div class="wrap split">
   <div class="stack">
     <p class="eyebrow">{E(dep)} · {E(cps)}{(" · " + E(loc)) if loc else ""}</p>
     <h1>Portage de repas à domicile {E(a_(n))}</h1>
-    <p class="lead">{E(cy["lead"]) if cy else f"Chaque {day}, notre camion réfrigéré passe {E(a_(n))} et remet en main propre tous les repas de la semaine : un plat et son dessert, à réchauffer en quelques minutes au micro-ondes. Pour vous, ou pour votre père ou votre mère."}</p>
+    <p class="lead">{lead_txt}</p>
     <div class="row"><a class="btn btn--main btn--lg" href="{cmd_link(c)}">Commander pour {E(n)}</a><button type="button" class="btn btn--ghost btn--lg" data-rappel="parent">On vous rappelle</button></div>
   </div>
   <ul class="cm-facts">
@@ -591,7 +595,7 @@ def commune_page(c):
 <section class="section"><div class="wrap prose">
   <h2>Questions sur la livraison {E(a_(n))}</h2>
   <div class="faq" style="margin-top:0">{faq_html(faq)}</div>
-  {("<h2>Sources</h2><ul class=\"sources\">" + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(l)}</a></li>' for l, u in cy["sources"]) + "</ul><p class=\"small\">Informations sur les services publics vérifiées le 6 décembre 2026 sur les sites officiels.</p>") if cy else ""}
+  {src_html}
 </div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>Commander pour {E(n)}</h2><p>Une personne vous répond du lundi au vendredi.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>"""
     title = f"Portage de repas à domicile {a_(n)} ({c['cps'][0]}) | Resto Pickup"
