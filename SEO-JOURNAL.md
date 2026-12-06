@@ -2,6 +2,11 @@
 
 Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions publiées, décisions en attente.
 
+## 2026-12-06, suite
+- Maxime confirme : il y a des clients ; phrases « beaucoup de nos clients » et « la plupart des familles qui nous appellent » rétablies. Il a accès à la fiche Google de Loué ; Loué reste la base des livraisons (adresse dans les données structurées), le siège social reste à Clamart.
+- restopickup.fr : registraire KEY-SYSTEMS, DNS chez GoDaddy (ns81/ns82.domaincontrol.com), expire le 24/03/2027. Redirections 301 vers restopickup.com ajoutées dans netlify.toml ; à activer par Maxime (alias dans Netlify + DNS, ou transfert de domaine GoDaddy).
+- Page communes livrées refaite. Blocs « Qui cuisine, qui livre » (clé equipe) et avis Google (clé avisGoogle) prêts dans build.py, affichés dès que src/data.json les contient.
+
 ## 2026-12-06 (session avec Maxime)
 - Positions et Search Console : non lues (pas d'accès à Chrome depuis cette session).
 - Constat : aucune modification publiée entre le 18/11 et le 06/12.

@@ -18,6 +18,28 @@
   node_bundler = "esbuild"
   included_files = []
 
+# Ancien domaine du restaurant : tout restopickup.fr renvoie vers la même page sur restopickup.com
+[[redirects]]
+  from = "https://restopickup.fr/*"
+  to = "https://restopickup.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "http://restopickup.fr/*"
+  to = "https://restopickup.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.restopickup.fr/*"
+  to = "https://restopickup.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "http://www.restopickup.fr/*"
+  to = "https://restopickup.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"

@@ -1618,3 +1618,10 @@ p { text-wrap: pretty; }
 .avis__l blockquote { margin: 0; font-size: 1rem; }
 .avis__l p { margin: .6rem 0 0; color: var(--rp-ardoise); font-size: .9rem; }
 .avis .lead { margin-top: .6rem; max-width: 42rem; }
+.eqs { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.2rem; }
+.eq { display: grid; grid-template-columns: 7rem 1fr; gap: 1.1rem; align-items: start; background: var(--rp-farine); border-radius: var(--r); padding: 1.2rem; }
+.eq img { width: 7rem; height: 7rem; object-fit: cover; border-radius: 50%; }
+.eq h3 { font-size: 1.3rem; }
+.eq__r { color: var(--rp-brique); font-weight: 700; font-size: .9rem; margin: .2rem 0 .5rem; }
+.eq p { margin: 0; }
+@media (max-width: 420px) { .eq { grid-template-columns: 1fr; } .eq img { width: 6rem; height: 6rem; } }

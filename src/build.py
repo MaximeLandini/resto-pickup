@@ -39,6 +39,17 @@ def avis_block():
             + f'<p><a href="{E(a["url"])}" rel="noopener" target="_blank">Lire tous les avis sur Google</a></p></div></section>')
 VARS["avis"] = avis_block()
 
+def equipe_block():
+    # "equipe": [{"nom": "...", "role": "...", "photo": "img/equipe/xxx.jpg", "texte": "..."}]
+    eq = D.get("equipe")
+    if not eq: return ""
+    cards = "".join(
+        f'<li class="eq"><img src="{E(p["photo"])}" alt="{E(p["nom"])}, {E(p["role"])}" width="320" height="320" loading="lazy">'
+        f'<div><h3>{E(p["nom"])}</h3><p class="eq__r">{E(p["role"])}</p><p>{E(p["texte"])}</p></div></li>' for p in eq)
+    return (f'<section class="section" aria-labelledby="eq-t"><div class="wrap"><p class="eyebrow">Qui cuisine, qui livre</p>'
+            f'<h2 id="eq-t">Une équipe de la Sarthe, que vous pouvez appeler</h2><ul class="eqs">{cards}</ul></div></section>')
+VARS["equipe"] = equipe_block()
+
 FAQ = [
     ("Combien ça coûte ?",
      f"{eur(P)} le repas, plat et dessert. La livraison coûte {eur(LPR)} par repas, avec un minimum de {eur(LMIN)} et jamais plus de {eur(LMAX)} par semaine, même pour 14 ou 28 repas. Par exemple, 5 soirs par semaine font {eur(tot(5))} livraison comprise, et toute la semaine midi et soir {eur(tot(14))}. Commande minimum : {RMIN} repas par semaine. Pas de frais d'inscription, pas d'engagement."),
@@ -437,7 +448,7 @@ def commune_page(c):
     faq = [
         (f"Livrez-vous des repas à domicile {a_(n)} ?", f"Oui. Resto Pickup livre {n} ({cps}, {dep}) chaque {z['jourNom']}, en camion réfrigéré. Tous les repas de la semaine sont remis en main propre en une seule fois."),
         (f"Combien coûte le portage de repas {a_(n)} ?", f"{eur(P)} le repas, plat et dessert. La livraison coûte {eur(LPR)} par repas, avec un minimum de {eur(LMIN)} et jamais plus de {eur(LMAX)} par semaine. Par exemple, 5 soirs par semaine reviennent à {eur(tot(5))}, livraison comprise."),
-        (f"J'habite loin, puis-je commander pour mon parent {a_(n)} ?", f"Oui, c'est prévu pour cela. Vous commandez et payez en ligne ou par téléphone depuis n'importe où en France, les repas sont livrés chez votre parent {a_(n)}, et les factures arrivent chez vous. Si personne n'ouvre, le livreur appelle votre parent, puis vous."),
+        (f"J'habite loin, puis-je commander pour mon parent {a_(n)} ?", f"Oui, c'est le cas de beaucoup de nos clients. Vous commandez et payez en ligne ou par téléphone depuis n'importe où en France, les repas sont livrés chez votre parent {a_(n)}, et les factures arrivent chez vous. Si personne n'ouvre, le livreur appelle votre parent, puis vous."),
         (f"Quand commander pour une livraison {a_(n)} ?", f"Au plus tard {D['delaiCommandeJours']} jours avant le {z['jourNom']}, soit le {veille} précédent. Ensuite, la livraison a lieu chaque {z['jourNom']} sans rien refaire."),
     ]
     near = "".join(f'<li><a href="{x["page"]}">{E(x["nom"])}</a> <small>{round(km(c["xy"], x["xy"]))} km</small></li>' for x in nb)
@@ -604,7 +615,7 @@ def parent_page():
 </div></section>
 <section class="section section--sunk"><div class="wrap prose">
   <h2>Vous habitez loin de votre parent ?</h2>
-  <p>C'est une situation très courante : un fils à Paris, une fille à Marseille ou à Lyon, et un parent qui vit seul à Brûlon, à Évron ou à Sillé-le-Guillaume. Vous gérez tout à distance : la commande, le paiement, les absences et les changements, en ligne ou par téléphone. Votre parent n'a qu'à ouvrir la porte une fois par semaine.</p>
+  <p>C'est la situation de la plupart des familles qui nous appellent : un fils à Paris, une fille à Marseille ou à Lyon, et un parent qui vit seul à Brûlon, à Évron ou à Sillé-le-Guillaume. Vous gérez tout à distance : la commande, le paiement, les absences et les changements, en ligne ou par téléphone. Votre parent n'a qu'à ouvrir la porte une fois par semaine.</p>
   <ul><li><b>Vous recevez</b> les factures, le menu de la semaine et un appel si personne n'ouvre.</li><li><b>Votre parent reçoit</b> ses repas en main propre, rangés au frigo s'il le souhaite.</li><li><b>Vous gardez la main</b> : pause pendant une hospitalisation, arrêt d'un appel.</li></ul>
   <p>Des aides peuvent exister pour le portage de repas, selon la situation de votre parent. Le CCAS de sa commune ou le service autonomie du Département vous diront à quoi il a droit. Voir aussi <a href="https://www.pour-les-personnes-agees.gouv.fr" rel="noopener">pour-les-personnes-agees.gouv.fr</a>.</p>
   <p><a href="communes-livrees.html">Vérifiez que la commune de votre parent est livrée</a>. Pour aller plus loin : <a href="guide-organiser-repas-parent-age-a-distance.html">organiser les repas d'un parent âgé à distance</a> et <a href="guide-prix-portage-repas-domicile.html">le vrai prix du portage de repas</a>.</p>
