@@ -2331,5 +2331,24 @@
       "Resto Pickup est né de ces conversations : de bons repas, livrés une fois par semaine et remis en main propre, pour que bien manger chez soi ne dépende plus d'une course ou d'une visite."
     ],
     "signature": "Roberto Landini, fondateur de Resto Pickup"
+  },
+  "avisGoogle": {
+    "note": "4,7",
+    "nombre": 51,
+    "url": "https://maps.google.com/?cid=8498626458110704314",
+    "avis": [
+      [
+        "Adélaïde M.",
+        "Des plats excellents réalisés par un bon traiteur version fast-food et à prix accessible."
+      ],
+      [
+        "Jean-Daniel P.",
+        "Excellent service et rapport qualité prix d'exception pour de bons petits plats !"
+      ],
+      [
+        "Alban L.",
+        "Très bon accueil. Plusieurs plats proposés et les portions sont généreuses."
+      ]
+    ]
   }
 }
