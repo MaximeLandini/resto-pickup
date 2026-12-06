@@ -1645,22 +1645,41 @@ p { text-wrap: pretty; }
 .thanks:focus-visible { outline: none; box-shadow: none; }
 
 /* Avis Google : bandeau compact, note à gauche, citations à droite */
-.avis { background: var(--rp-farine); padding-block: clamp(2.25rem, 4.5vw, 3.25rem); }
-.avis__in { display: grid; grid-template-columns: minmax(12rem, 15rem) 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
-.avis__score .eyebrow { margin: 0 0 .5rem; }
+.avis { background: var(--rp-farine); padding-block: clamp(2.25rem, 4.5vw, 3.25rem); overflow-x: clip; }
+.avis__tete h2 .relief { white-space: nowrap; }
+@media (max-width: 360px) { .avis__tete h2 .relief { white-space: normal; } }
+.avis__tete { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+.avis__tete h2 { max-width: 15ch; }
+.avis__score { flex: 0 0 auto; width: 8.6rem; aspect-ratio: 1; border-radius: 50%; background: var(--rp-blanc); display: grid; place-content: center; justify-items: center; text-align: center; box-shadow: 0 0 0 2px var(--rp-marine), 0 0 0 7px var(--rp-blanc), 0 0 0 9px var(--rp-marine), 0 26px 34px -24px rgb(27 42 78 / .6); margin: 9px; transform: rotate(-4deg); }
 .avis__note { margin: 0; font-family: var(--rp-titre); color: var(--rp-marine); line-height: 1; }
-.avis__note b { font-weight: 400; font-size: clamp(3.2rem, 7vw, 4.2rem); }
-.avis__note span { font-size: 1.4rem; color: var(--rp-ardoise); margin-left: .15rem; }
-.avis__etoiles { display: flex; gap: .2rem; margin: .55rem 0 .7rem; }
-.avis__etoiles svg { width: 1.15rem; height: 1.15rem; fill: var(--rp-tomate); }
-.avis__score h2 { font-size: 1.25rem; margin: 0; }
-.avis__src { font-size: .85rem; color: var(--rp-ardoise); margin: .45rem 0 .8rem; line-height: 1.45; }
-.avis__lien { font-weight: 700; font-size: .95rem; }
-.avis__l { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
-.avis__l li { position: relative; background: var(--rp-blanc); border-radius: var(--r); padding: 2.1rem 1.15rem 1.05rem; box-shadow: 0 10px 24px -20px rgb(27 42 78 / .5); display: flex; flex-direction: column; }
-.avis__l li::before { content: "\201C"; position: absolute; top: .35rem; left: 1rem; font-family: var(--rp-titre); font-size: 2.6rem; line-height: 1; color: var(--rp-tomate); }
-.avis__l blockquote { margin: 0; font-size: .98rem; line-height: 1.5; color: var(--rp-marine); flex: 1; }
-.avis__qui { margin: .8rem 0 0; font-size: .85rem; font-weight: 700; color: var(--rp-ardoise); }
+.avis__note b { font-weight: 400; font-size: 2.6rem; }
+.avis__note span { font-size: 1rem; color: var(--rp-ardoise); margin-left: .1rem; }
+.avis__etoiles { display: flex; gap: .12rem; margin: .35rem 0 .3rem; }
+.avis__etoiles svg { width: .9rem; height: .9rem; fill: var(--rp-tomate); }
+.avis__nb { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rp-ardoise); }
+.avis__l { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.avis__l li { position: relative; background: var(--rp-blanc); border-radius: var(--r); padding: 1.9rem 1.3rem 1.2rem; box-shadow: 0 14px 28px -22px rgb(27 42 78 / .55); display: flex; flex-direction: column; gap: 1.1rem; margin-top: 1.1rem; }
+.avis__l li::before { content: "\201C"; position: absolute; top: -1.1rem; left: 1.2rem; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--rp-tomate); color: var(--rp-blanc); font-family: var(--rp-titre); font-size: 2rem; line-height: 2.9rem; text-align: center; }
+.avis__l blockquote { margin: 0; font-family: var(--rp-titre); font-size: 1.02rem; line-height: 1.45; color: var(--rp-marine); flex: 1; }
+.avis__qui { margin: 0; display: flex; align-items: center; gap: .65rem; padding-top: .9rem; border-top: 1px dashed var(--rp-filet); }
+.avis__qui i { flex: 0 0 auto; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--rp-ciel); color: var(--rp-marine); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: .9rem; }
+.avis__qui span { display: grid; line-height: 1.25; font-size: .78rem; color: var(--rp-ardoise); }
+.avis__qui b { font-size: .9rem; color: var(--rp-marine); }
+.avis__pied { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+.avis__pied a { font-weight: 700; font-size: .95rem; }
+.avis__pied small { font-size: .72rem; color: var(--rp-ardoise); }
+@media (max-width: 860px) {
+  .avis__l { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .9rem; margin-inline: calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r)); padding: 0 var(--gut-r) .6rem var(--gut-l); scroll-padding-inline: var(--gut-l); scrollbar-width: none; }
+  .avis__l::-webkit-scrollbar { display: none; }
+  .avis__l li { flex: 0 0 min(82%, 20rem); scroll-snap-align: start; }
+}
+@media (max-width: 520px) {
+  .avis__tete { gap: 1rem; }
+  .avis__score { width: 7.4rem; }
+  .avis__note b { font-size: 2rem; }
+  .avis__etoiles svg { width: .75rem; height: .75rem; }
+  .avis__nb { font-size: .62rem; }
+}
 @media (max-width: 860px) { .avis__in { grid-template-columns: 1fr; } .avis__l { grid-template-columns: 1fr; } .avis__score { text-align: left; } }
 .zcard .zcard__big { grid-column: 1 / -1; margin: .2rem 0 0; font-size: .95rem; }
 .zcard .zcard__big a { font-weight: 700; }

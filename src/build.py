@@ -31,17 +31,16 @@ def avis_block():
     a = D.get("avisGoogle")
     if not a: return ""
     star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
-    cit = "".join(f'<li><blockquote>{E(t)}</blockquote><p class="avis__qui">{E(n)}</p></li>' for n, t in a.get("avis", []))
-    return (f'<section class="avis" aria-labelledby="avis-t"><div class="wrap avis__in">'
-            f'<div class="avis__score">'
-            f'<p class="eyebrow">Notre restaurant de Loué</p>'
+    cit = "".join(f'<li><blockquote>{E(t)}</blockquote><p class="avis__qui"><i aria-hidden="true">{E(n[0])}</i><span><b>{E(n)}</b>Avis Google</span></p></li>' for n, t in a.get("avis", []))
+    return (f'<section class="avis" aria-labelledby="avis-t"><div class="wrap">'
+            f'<div class="avis__tete">'
+            f'<h2 id="avis-t">Nos clients en parlent <span class="relief">mieux que nous</span></h2>'
+            f'<div class="avis__score" role="img" aria-label="Note Google {E(a["note"])} sur 5, {a["nombre"]} avis">'
             f'<p class="avis__note"><b>{E(a["note"])}</b><span>/5</span></p>'
-            f'<p class="avis__etoiles" role="img" aria-label="{E(a["note"])} sur 5">{star * 5}</p>'
-            f'<h2 id="avis-t">{a["nombre"]} avis Google</h2>'
-            f'<p class="avis__src">Laissés pour Resto\'Pickup, notre restaurant, avant la livraison à domicile. Non vérifiés par nos soins.</p>'
-            f'<a class="avis__lien" href="{E(a["url"])}" rel="noopener" target="_blank">Lire tous les avis</a>'
-            f'</div>'
+            f'<p class="avis__etoiles">{star * 5}</p>'
+            f'<p class="avis__nb">{a["nombre"]} avis Google</p></div></div>'
             + (f'<ul class="avis__l">{cit}</ul>' if cit else "")
+            + f'<p class="avis__pied"><a href="{E(a["url"])}" rel="noopener" target="_blank">Lire les {a["nombre"]} avis sur Google</a><small>Avis non vérifiés par nos soins</small></p>'
             + '</div></section>')
 VARS["avis"] = avis_block()
 
