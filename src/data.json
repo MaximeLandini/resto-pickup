@@ -2319,5 +2319,17 @@
   "livraisonParRepas": 2.14,
   "livraisonMin": 6.43,
   "livraisonMax": 15,
-  "repasMin": 3
+  "repasMin": 3,
+  "equipe": {
+    "nom": "Roberto Landini",
+    "photo": "img/equipe/roberto-landini.jpg",
+    "alt": "Roberto Landini, fondateur de Resto Pickup, dans son restaurant de Loué",
+    "titre": "Tout a commencé dans un restaurant de Loué",
+    "paragraphes": [
+      "Il y a cinq ans, Roberto Landini a ouvert Resto'Pickup, un restaurant à Loué, en Sarthe. Au fil des conversations avec ses clients, il a souvent entendu la même inquiétude.",
+      "Des parents âgés qui ne peuvent plus se déplacer, parfois pour des raisons de santé, et qui ne cuisinent plus vraiment. Un frigo qui se vide. Des repas sautés ou pris sur le pouce. Et des enfants qui travaillent, vivent loin, et ne peuvent pas être là tous les jours.",
+      "Resto Pickup est né de ces conversations : de bons repas, livrés une fois par semaine et remis en main propre, pour que bien manger chez soi ne dépende plus d'une course ou d'une visite."
+    ],
+    "signature": "Roberto Landini, fondateur de Resto Pickup"
+  }
 }

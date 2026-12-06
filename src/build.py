@@ -40,14 +40,14 @@ def avis_block():
 VARS["avis"] = avis_block()
 
 def equipe_block():
-    # "equipe": [{"nom": "...", "role": "...", "photo": "img/equipe/xxx.jpg", "texte": "..."}]
-    eq = D.get("equipe")
-    if not eq: return ""
-    cards = "".join(
-        f'<li class="eq"><img src="{E(p["photo"])}" alt="{E(p["nom"])}, {E(p["role"])}" width="320" height="320" loading="lazy">'
-        f'<div><h3>{E(p["nom"])}</h3><p class="eq__r">{E(p["role"])}</p><p>{E(p["texte"])}</p></div></li>' for p in eq)
-    return (f'<section class="section" aria-labelledby="eq-t"><div class="wrap"><p class="eyebrow">Qui cuisine, qui livre</p>'
-            f'<h2 id="eq-t">Une équipe de la Sarthe, que vous pouvez appeler</h2><ul class="eqs">{cards}</ul></div></section>')
+    # "equipe": {"titre", "photo", "alt", "paragraphes": [...], "signature"} dans src/data.json
+    h = D.get("equipe")
+    if not h: return ""
+    txt = "".join(f"<p>{E(x)}</p>" for x in h["paragraphes"])
+    return (f'<section class="section histoire" id="histoire" aria-labelledby="hist-t"><div class="wrap histoire__grid">'
+            f'<figure class="histoire__ph"><img src="{E(h["photo"])}" alt="{E(h["alt"])}" width="360" height="442" loading="lazy"></figure>'
+            f'<div class="histoire__txt"><p class="eyebrow">Notre histoire</p><h2 id="hist-t">{E(h["titre"])}</h2>{txt}'
+            f'<p class="histoire__sig">{E(h["signature"])}</p></div></div></section>')
 VARS["equipe"] = equipe_block()
 
 FAQ = [
@@ -360,6 +360,7 @@ ORG = {
     "address": {"@type": "PostalAddress", "streetAddress": "10 place Germain Pilon", "postalCode": "72540", "addressLocality": "Loué", "addressRegion": "Sarthe", "addressCountry": "FR"},
     "parentOrganization": {"@type": "Organization", "name": D["legal"]["raison"], "legalName": D["legal"]["raison"], "vatID": D["legal"]["tva"],
                            "address": {"@type": "PostalAddress", "streetAddress": "1 B rue Pierre et Marie Curie", "postalCode": "92140", "addressLocality": "Clamart", "addressCountry": "FR"}},
+    **({"founder": {"@type": "Person", "name": D["equipe"]["nom"], "jobTitle": "Fondateur", "image": D["site"] + "/" + D["equipe"]["photo"]}} if D.get("equipe") else {}),
     "knowsAbout": ["Portage de repas à domicile", "Repas pour personnes âgées", "Livraison de repas en liaison froide"],
     "areaServed": [{"@type": "City", "name": n} for n in sorted({c[0] for z in D["zones"] for c in z["communes"]})],
     "sameAs": ["https://www.facebook.com/restopickupfr/"],
@@ -934,6 +935,9 @@ Un enfant ou un proche peut commander depuis n'importe quelle ville de France (o
 - Faut-il s'engager ? Non : abonnement sans engagement, pause ou arrêt avant le samedi pour la semaine suivante, semaine d'essai possible.
 - Peut-on commander pour un parent quand on habite loin ? Oui : le proche commande et paie en ligne ou par téléphone, les repas sont remis en main propre au parent, les factures sont envoyées au payeur. {D['site']}/repas-domicile-parent-age.html
 - Les repas sont-ils adaptés aux régimes ? Non : menu unique, pas de version sans sel, diabétique ou mixée.
+
+## Histoire
+Resto Pickup a été fondé par Roberto Landini, qui a ouvert il y a cinq ans Resto'Pickup, un restaurant à Loué (Sarthe). En échangeant avec ses clients, il a mesuré la difficulté des personnes âgées qui ne se déplacent plus ou ne cuisinent plus, et des familles qui ne peuvent pas être présentes chaque jour : la livraison hebdomadaire de repas est née de là. Base des livraisons : Loué.
 
 ## Société
 {D['legal']['raison']}, {D['legal']['forme']}, SIREN 572 136 869, nom commercial Resto Pickup.

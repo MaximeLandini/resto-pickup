@@ -1625,3 +1625,15 @@ p { text-wrap: pretty; }
 .eq__r { color: var(--rp-brique); font-weight: 700; font-size: .9rem; margin: .2rem 0 .5rem; }
 .eq p { margin: 0; }
 @media (max-width: 420px) { .eq { grid-template-columns: 1fr; } .eq img { width: 6rem; height: 6rem; } }
+/* Accueil : notre histoire */
+.histoire__grid { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.histoire__ph { margin: 0; }
+.histoire__ph img { display: block; width: 100%; height: auto; border-radius: var(--r); }
+.histoire__txt h2 { margin: .3rem 0 1rem; }
+.histoire__txt p { max-width: 38rem; }
+.histoire__sig { font-family: var(--rp-titre); font-size: 1.1rem; color: var(--rp-brique); margin-top: 1rem; }
+@media (max-width: 700px) {
+  .histoire__grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .histoire__ph { max-width: 12rem; }
+}
+.histoire__txt p + p { margin-top: .8rem; }
