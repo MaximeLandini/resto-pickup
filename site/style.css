@@ -1584,3 +1584,37 @@ p { text-wrap: pretty; }
   .carte__list b { font-size: .85rem; }
   .carte__list i { min-width: .4rem; }
 }
+
+/* Page « Communes livrées » : recherche, tournées, index alphabétique */
+.cl-lead { max-width: 42rem; }
+.cl-search { max-width: 34rem; margin-top: 1.6rem; }
+.cl-search label { display: block; font-weight: 700; margin-bottom: .4rem; }
+.cl-out { min-height: 1.6em; margin: .5rem 0 0; color: var(--rp-ardoise); font-size: .95rem; }
+.cl-zones { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; }
+.cl-zone a { display: grid; gap: .2rem; height: 100%; padding: 1.2rem 1.3rem; background: var(--rp-blanc); border: 2px solid var(--rp-filet); border-radius: var(--r); text-decoration: none; transition: border-color .15s ease; }
+.cl-zone a:hover { border-color: var(--rp-marine); }
+.cl-zone b { font-family: var(--rp-titre); font-weight: 400; font-size: 1.25rem; line-height: 1.2; }
+.cl-zone__day { font-weight: 700; font-size: .85rem; color: var(--rp-brique); text-transform: uppercase; letter-spacing: .06em; }
+.cl-zone__n { color: var(--rp-ardoise); font-size: .9rem; }
+.cl-dept + .cl-dept { margin-top: 2.6rem; }
+.cl-dept h2 small { font-family: var(--rp-texte); font-size: .9rem; color: var(--rp-ardoise); margin-left: .4rem; }
+.cl-grid { columns: 4 13rem; column-gap: 2rem; margin-top: 1rem; }
+.cl-grp { break-inside: avoid; margin-bottom: 1.1rem; }
+.cl-grp__l { font-family: var(--rp-titre); font-size: 1.3rem; line-height: 1; margin: 0 0 .3rem; color: var(--rp-brique); }
+.cl-grp ul { list-style: none; padding: 0; margin: 0; }
+.cl-grp li { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .3rem 0; border-bottom: 1px solid var(--rp-filet); font-size: .95rem; line-height: 1.3; }
+.cl-grp a { text-decoration: none; }
+.cl-grp a:hover { text-decoration: underline; }
+.cl-day { flex: none; font-size: .72rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; }
+.cl-day--mar { background: var(--rp-moutarde-fond); color: var(--rp-moutarde); }
+.cl-day--jeu { background: var(--rp-persil-fond); color: var(--rp-persil); }
+@media (max-width: 600px) {
+  .cl-grid { columns: 1; }
+  .cl-grp li { padding: .55rem 0; }
+}
+.cl-lead { margin-top: 1rem; }
+.avis__l { list-style: none; padding: 0; margin: 1.4rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
+.avis__l li { background: var(--rp-farine); border-radius: var(--r); padding: 1.2rem 1.3rem; }
+.avis__l blockquote { margin: 0; font-size: 1rem; }
+.avis__l p { margin: .6rem 0 0; color: var(--rp-ardoise); font-size: .9rem; }
+.avis .lead { margin-top: .6rem; max-width: 42rem; }

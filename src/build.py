@@ -27,6 +27,18 @@ VARS = {
     "badge": '<span class="badge-ex">exemple</span>' if D["menu"].get("exemple") else "",
 }
 
+def avis_block():
+    a = D.get("avisGoogle")
+    if not a: return ""
+    cit = "".join(f'<li><blockquote>« {E(t)} »</blockquote><p>{E(n)}, avis Google</p></li>' for n, t in a.get("avis", []))
+    return (f'<section class="section avis" aria-labelledby="avis-t"><div class="wrap">'
+            f'<p class="eyebrow">Avant le portage, notre restaurant à Loué</p>'
+            f'<h2 id="avis-t">{E(a["note"])}/5 sur Google, {a["nombre"]} avis</h2>'
+            f'<p class="lead">Ces avis ont été laissés sur Google pour Resto\'Pickup, notre restaurant de Loué, avant le lancement de la livraison de repas à domicile. Ils sont publiés sur Google et ne sont pas vérifiés par nos soins.</p>'
+            + (f'<ul class="avis__l">{cit}</ul>' if cit else "")
+            + f'<p><a href="{E(a["url"])}" rel="noopener" target="_blank">Lire tous les avis sur Google</a></p></div></section>')
+VARS["avis"] = avis_block()
+
 FAQ = [
     ("Combien ça coûte ?",
      f"{eur(P)} le repas, plat et dessert. La livraison coûte {eur(LPR)} par repas, avec un minimum de {eur(LMIN)} et jamais plus de {eur(LMAX)} par semaine, même pour 14 ou 28 repas. Par exemple, 5 soirs par semaine font {eur(tot(5))} livraison comprise, et toute la semaine midi et soir {eur(tot(14))}. Commande minimum : {RMIN} repas par semaine. Pas de frais d'inscription, pas d'engagement."),
@@ -333,8 +345,8 @@ ORG = {
     "@type": "LocalBusiness", "@id": D["site"] + "/#entreprise", "name": "Resto Pickup",
     "alternateName": "Resto'Pickup", "url": D["site"] + "/", "telephone": D["tel"], "email": D["email"], "priceRange": "€",
     "description": "Livraison hebdomadaire à domicile de repas de qualité traiteur (plat et dessert), pour les personnes âgées et leurs proches, en Sarthe, en Mayenne et dans l'Orne.",
-    # Entreprise sans accueil du public, qui se déplace chez le client : zone desservie plutôt qu'une adresse locale.
-    # Le siège social (Clamart) est porté par la société, pas par le point de service.
+    # Base des livraisons à Loué (même adresse que la fiche Google) ; le siège social (Clamart) est porté par la société.
+    "address": {"@type": "PostalAddress", "streetAddress": "10 place Germain Pilon", "postalCode": "72540", "addressLocality": "Loué", "addressRegion": "Sarthe", "addressCountry": "FR"},
     "parentOrganization": {"@type": "Organization", "name": D["legal"]["raison"], "legalName": D["legal"]["raison"], "vatID": D["legal"]["tva"],
                            "address": {"@type": "PostalAddress", "streetAddress": "1 B rue Pierre et Marie Curie", "postalCode": "92140", "addressLocality": "Clamart", "addressCountry": "FR"}},
     "knowsAbout": ["Portage de repas à domicile", "Repas pour personnes âgées", "Livraison de repas en liaison froide"],
@@ -472,20 +484,47 @@ def commune_page(c):
     return c["page"], title, desc, body, ld
 
 def communes_index_page():
+    import unicodedata
+    def lettre(n):
+        return unicodedata.normalize("NFD", n)[0].upper()
+    zc = "".join(
+        f'<li class="cl-zone"><a href="{z["page"]}"><span class="cl-zone__day">Livré le {z["jourNom"]}</span>'
+        f'<b>{E(z["nom"])}</b><span class="cl-zone__n">{sum(1 for c in COMMUNES.values() if c["zone"] is z)} communes</span></a></li>'
+        for z in D["zones"])
     parts = []
     for dcode in ("72", "53", "61"):
         cs = sorted([c for c in COMMUNES.values() if c["dept"] == dcode], key=lambda c: slugify(c["nom"]))
         if not cs: continue
-        items = "".join(f'<li><a href="{c["page"]}">{E(c["nom"])}</a> <small>{c["zone"]["jourNom"]}</small></li>' for c in cs)
-        parts.append(f'<h2>{DEPT[dcode]} <small>({len(cs)} communes)</small></h2><ul class="towns-grid towns-grid--links">{items}</ul>')
+        groups, cur = [], None
+        for c in cs:
+            L = lettre(c["nom"])
+            if L != cur:
+                groups.append((L, [])); cur = L
+            groups[-1][1].append(c)
+        blocs = "".join(
+            f'<div class="cl-grp"><p class="cl-grp__l" aria-hidden="true">{L}</p><ul>'
+            + "".join(f'<li data-q="{E(slugify(c["nom"]).replace("-", " "))} {" ".join(c["cps"])}"><a href="{c["page"]}">{E(c["nom"])}</a>'
+                      f'<span class="cl-day cl-day--{c["zone"]["jourNom"][:3]}">{c["zone"]["jourNom"]}</span></li>' for c in grp)
+            + "</ul></div>" for L, grp in groups)
+        parts.append(f'<section class="cl-dept" aria-labelledby="d{dcode}"><h2 id="d{dcode}">{DEPT[dcode]} <small>{len(cs)} communes</small></h2><div class="cl-grid">{blocs}</div></section>')
+    script = """<script>(function(){var i=document.getElementById('cl-q'),o=document.getElementById('cl-out');if(!i)return;
+function n(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+i.addEventListener('input',function(){var q=n(i.value),k=0;document.querySelectorAll('.cl-grid li').forEach(function(li){var ok=!q||li.getAttribute('data-q').indexOf(q)>-1;li.hidden=!ok;if(ok)k++});
+document.querySelectorAll('.cl-grp').forEach(function(g){g.hidden=!g.querySelector('li:not([hidden])')});
+document.querySelectorAll('.cl-dept').forEach(function(d){d.hidden=!d.querySelector('li:not([hidden])')});
+o.textContent=q?(k?k+(k>1?' communes trouvées':' commune trouvée'):'Commune introuvable : appelez-nous au """ + E(D['tel']) + """, nous étudions chaque demande.'):'';});})();</script>"""
     body = f"""{crumbs_html([("Accueil", ""), ("Communes livrées", "communes-livrees.html")])}
-<section class="section" style="padding-top:1.5rem"><div class="wrap prose" style="max-width:none">
+<section class="section" style="padding-top:1.5rem"><div class="wrap">
   <p class="eyebrow">Sarthe, Mayenne, Orne</p>
   <h1>Toutes les communes où nous livrons des repas à domicile</h1>
-  <p class="lead">{len(COMMUNES)} communes livrées chaque semaine : le mardi autour du Mans, le jeudi autour de Loué, Sablé, Laval, Évron et Alençon. Cliquez sur une commune pour voir son jour de livraison et commander.</p>
-  {"".join(parts)}
-</div></section>"""
-    return "communes-livrees.html", "Communes livrées : portage de repas en Sarthe, Mayenne et Orne | Resto Pickup", f"Liste des {len(COMMUNES)} communes livrées par Resto Pickup en Sarthe, Mayenne et Orne, avec le jour de livraison de chacune.", body, [ORG, crumbs_ld([("Accueil", ""), ("Communes livrées", "communes-livrees.html")])]
+  <p class="lead cl-lead">{len(COMMUNES)} communes livrées chaque semaine : le mardi au Mans et dans un rayon de 30 km, le jeudi autour de Loué, Sablé, Laval, Évron et Alençon.</p>
+  <div class="cl-search"><label for="cl-q">Cherchez votre commune ou votre code postal</label><input id="cl-q" type="search" autocomplete="off" placeholder="Ex. : Sillé-le-Guillaume ou 72140"><p id="cl-out" class="cl-out" aria-live="polite"></p></div>
+  <ul class="cl-zones">{zc}</ul>
+</div></section>
+<section class="section section--sunk"><div class="wrap">{"".join(parts)}</div></section>
+<section class="section"><div class="wrap"><div class="callout"><div><h2>Votre commune n'est pas dans la liste ?</h2><p>Appelez-nous : nous étudions chaque demande.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>
+{script}"""
+    return "communes-livrees.html", "Communes livrées : portage de repas en Sarthe, Mayenne et Orne | Resto Pickup", f"Les {len(COMMUNES)} communes livrées par Resto Pickup en Sarthe, Mayenne et Orne, avec le jour de livraison : le mardi autour du Mans, le jeudi autour de Laval, Sablé et Alençon.", body, [ORG, crumbs_ld([("Accueil", ""), ("Communes livrées", "communes-livrees.html")])]
 
 def zone_page(z):
     first = [c[0] for c in z["communes"]][0]
