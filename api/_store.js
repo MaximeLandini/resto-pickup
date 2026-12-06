@@ -1,12 +1,10 @@
 // Stockage léger (Netlify Blobs) : messages client, demandes de rappel, notes internes, statut des livraisons.
 // Les données de commande et de paiement restent dans Stripe : ici seulement ce que Stripe ne garde pas.
-let _store = null;
+// Pas de cache : le jeton Blobs est fourni à chaque requête (connectLambda) et expire.
+// Un store gardé en mémoire entre deux requêtes réutilise un jeton périmé ("Token expired").
 function store() {
-  if (!_store) {
-    const { getStore } = require("@netlify/blobs");
-    _store = getStore({ name: "restopickup" });
-  }
-  return _store;
+  const { getStore } = require("@netlify/blobs");
+  return getStore({ name: "restopickup" });
 }
 async function get(key, fallback = null) {
   const v = await store().get(key, { type: "json" });
