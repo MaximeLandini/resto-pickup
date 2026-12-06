@@ -1,0 +1,159 @@
+// Prospection automatique des prescripteurs (B2B) : file d'attente dans Netlify Blobs, envoi quotidien.
+// Emails : Brevo, au nom de Maxime Landini, depuis bonjour@restopickup.com, lien de désinscription.
+// Courriers : PDF généré ici, imprimé et posté par Merci Facteur (API, lettre verte), signés Roberto Landini.
+// Variables : PROSPECTION_TOKEN (jeton de la tâche Claude), BREVO_API_KEY, MF_SERVICE_ID, MF_SECRET_KEY, MF_USER_ID.
+const crypto = require("crypto");
+const store = require("./_store");
+const { hmac, sendMail, site } = require("./_lib");
+
+const MAX_EMAILS_JOUR = 15, MAX_COURRIERS_JOUR = 10;
+const clean = (v, n = 400) => String(v == null ? "" : v).trim().slice(0, n);
+const keyOf = (email) => crypto.createHash("sha1").update(String(email).trim().toLowerCase()).digest("hex").slice(0, 20);
+const stopToken = (email) => keyOf(email) + "." + hmac("stop:" + keyOf(email)).slice(0, 16);
+const isStopped = async (email) => !!(await store.get(`pstop/${keyOf(email)}`));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function normItem(b) {
+  const canal = b.canal === "courrier" ? "courrier" : "email";
+  const it = {
+    id: clean(b.id, 60).replace(/[^a-zA-Z0-9_-]/g, "") || Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    canal, civilite: clean(b.civilite, 12), prenom: clean(b.prenom, 70), nom: clean(b.nom, 70), fonction: clean(b.fonction, 120),
+    structure: clean(b.structure, 90), email: clean(b.email, 120).toLowerCase(),
+    adresse1: clean(b.adresse1, 90), adresse2: clean(b.adresse2, 90), cp: clean(b.cp, 12), ville: clean(b.ville, 70),
+    objet: clean(b.objet, 150), corps: clean(b.corps, 4000), source: clean(b.source, 300),
+    statut: "a_envoyer", cree: new Date().toISOString(),
+  };
+  if (canal === "email" && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(it.email)) throw new Error(`email invalide pour ${it.id}`);
+  if (canal === "courrier" && !(it.adresse1 && it.cp && it.ville && (it.nom || it.structure))) throw new Error(`adresse incomplète pour ${it.id}`);
+  if (!it.corps) throw new Error(`texte vide pour ${it.id}`);
+  if (canal === "email" && !it.objet) throw new Error(`objet vide pour ${it.id}`);
+  return it;
+}
+
+async function ajouter(items) {
+  const out = { ajoutes: 0, ignores: [] };
+  for (const raw of (Array.isArray(items) ? items : []).slice(0, 100)) {
+    let it; try { it = normItem(raw); } catch (e) { out.ignores.push(e.message); continue; }
+    if (await store.get(`prospect/${it.id}`)) { out.ignores.push(`${it.id} déjà en file`); continue; }
+    if (it.email && (await isStopped(it.email))) { out.ignores.push(`${it.id} désinscrit`); continue; }
+    if (it.canal === "email" && it.email && (await store.get(`pdeja/${keyOf(it.email)}`))) { out.ignores.push(`${it.id} déjà contacté par email`); continue; }
+    await store.set(`prospect/${it.id}`, it); out.ajoutes++;
+  }
+  return out;
+}
+
+async function tous() {
+  const keys = await store.list("prospect/");
+  return (await Promise.all(keys.map((k) => store.get(k)))).filter(Boolean).sort((a, b) => a.cree.localeCompare(b.cree));
+}
+
+function emailHtml(it) {
+  const stop = `${site()}/api/prospection?stop=${stopToken(it.email)}`;
+  const paras = it.corps.split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+  const html = `<div style="font-family:Verdana,sans-serif;font-size:13px;line-height:1.55;color:#1B2A4E">${paras}
+<p style="margin:18px 0 0"><b>Maxime Landini</b><br>Resto Pickup<br><span style="color:#4A5368">Repas de qualité traiteur livrés chaque semaine à domicile</span><br>06 60 68 05 07 · <a href="mailto:bonjour@restopickup.com">bonjour@restopickup.com</a><br><a href="https://restopickup.com">restopickup.com</a></p>
+<p style="margin:22px 0 0;font-size:11px;color:#8a90a0">Vous recevez ce message en tant que professionnel en lien avec les personnes âgées de notre secteur. Pour ne plus rien recevoir de notre part : <a href="${stop}" style="color:#8a90a0">se désinscrire</a>. R L C RL Concept, Loué (72).</p></div>`;
+  const text = `${it.corps}\n\nMaxime Landini\nResto Pickup\n06 60 68 05 07 · bonjour@restopickup.com\nrestopickup.com\n\nPour ne plus rien recevoir : ${stop}`;
+  return { html, text };
+}
+
+async function envoyerEmail(it) {
+  if (await isStopped(it.email)) return "desinscrit";
+  const { html, text } = emailHtml(it);
+  const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": process.env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({ sender: { name: "Maxime Landini, Resto Pickup", email: "bonjour@restopickup.com" }, replyTo: { email: "bonjour@restopickup.com", name: "Maxime Landini" },
+      to: [{ email: it.email, name: [it.prenom, it.nom].filter(Boolean).join(" ") || undefined }], subject: it.objet, htmlContent: html, textContent: text, tags: ["prospection"],
+      headers: { "List-Unsubscribe": `<${site()}/api/prospection?stop=${stopToken(it.email)}>` } }),
+  });
+  if (!r.ok) throw new Error("Brevo " + r.status + " " + (await r.text()).slice(0, 300));
+  await store.set(`pdeja/${keyOf(it.email)}`, { id: it.id, t: Date.now() });
+  return "envoye";
+}
+
+// ---------- Courrier : PDF + Merci Facteur ----------
+async function lettrePdf(it) {
+  const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([595.28, 841.89]);
+  const f = await doc.embedFont(StandardFonts.Helvetica), fb = await doc.embedFont(StandardFonts.HelveticaBold);
+  const ink = rgb(0.106, 0.165, 0.306), grey = rgb(0.29, 0.325, 0.408), M = 62;
+  const safe = (s) => String(s).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7E -ÿŒœ€\n]/g, "");
+  let y = 790;
+  page.drawText("Resto Pickup", { x: M, y, size: 15, font: fb, color: ink }); y -= 16;
+  for (const l of ["R L C RL Concept", "Loué (72)", "06 60 68 05 07 · bonjour@restopickup.com"]) { page.drawText(safe(l), { x: M, y, size: 9, font: f, color: grey }); y -= 12; }
+  // Bloc destinataire (zone de fenêtre DL à droite)
+  let yd = 690; const xd = 320;
+  for (const l of [[it.civilite, it.prenom, it.nom].filter(Boolean).join(" "), it.fonction, it.structure, it.adresse1, it.adresse2, `${it.cp} ${it.ville}`].filter((x) => x && x.trim())) { page.drawText(safe(l), { x: xd, y: yd, size: 10.5, font: f, color: ink }); yd -= 14; }
+  const d = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  y = 575; page.drawText(safe("Loué, le " + d), { x: xd, y, size: 10, font: f, color: grey }); y -= 40;
+  const width = 595.28 - 2 * M, size = 10.8, lh = 15.5;
+  const wrap = (txt) => { const out = []; for (const para of safe(txt).split("\n")) { if (!para.trim()) { out.push(""); continue; } let line = ""; for (const w of para.split(/\s+/)) { const t = line ? line + " " + w : w; if (f.widthOfTextAtSize(t, size) > width) { out.push(line); line = w; } else line = t; } out.push(line); } return out; };
+  for (const l of wrap(it.corps)) { if (y < 120) break; if (l) page.drawText(l, { x: M, y, size, font: f, color: ink }); y -= l ? lh : lh * 0.7; }
+  y -= 18; page.drawText("Roberto Landini", { x: M, y, size: 11, font: fb, color: ink }); y -= 14;
+  page.drawText(safe("Gérant, Resto Pickup"), { x: M, y, size: 9.5, font: f, color: grey });
+  page.drawText("restopickup.com", { x: M, y: 50, size: 8.5, font: f, color: grey });
+  return Buffer.from(await doc.save()).toString("base64");
+}
+
+async function mfToken() {
+  const c = await store.get("mf/token");
+  if (c && c.expire * 1000 > Date.now() + 3600e3) return c.token;
+  const ts = Math.floor(Date.now() / 1000), sid = process.env.MF_SERVICE_ID;
+  const sig = crypto.createHmac("sha256", process.env.MF_SECRET_KEY).update(sid + ts).digest("hex");
+  const r = await fetch("https://www.merci-facteur.com/api/1.2/prod/service/getToken", { headers: { "ww-service-signature": sig, "ww-timestamp": String(ts), "ww-service-id": sid, "ww-authorized-ip": "111.111.111" } });
+  const j = await r.json().catch(() => ({}));
+  if (!j.success) throw new Error("Merci Facteur getToken : " + JSON.stringify(j).slice(0, 200));
+  await store.set("mf/token", { token: j.token, expire: j.expire });
+  return j.token;
+}
+const mfAdr = (o) => ({ civilite: "", nom: "", prenom: "", societe: "", adresse1: "", adresse2: "", adresse3: "", cp: "", ville: "", pays: "FRANCE", reference: "", ...o });
+
+async function envoyerCourrier(it) {
+  const token = await mfToken();
+  const pdf = await lettrePdf(it);
+  const form = new URLSearchParams({
+    idUser: String(parseInt(process.env.MF_USER_ID, 10)),
+    adress: JSON.stringify({ exp: mfAdr({ societe: "Resto Pickup", nom: "Landini", prenom: "Roberto", adresse1: process.env.MF_EXP_ADRESSE || "", cp: process.env.MF_EXP_CP || "72540", ville: process.env.MF_EXP_VILLE || "Loué" }),
+      dest: [mfAdr({ civilite: it.civilite, nom: it.nom, prenom: it.prenom, societe: it.structure, adresse1: it.adresse1, adresse2: it.adresse2, cp: it.cp, ville: it.ville, reference: it.id.slice(0, 30) })] }),
+    content: JSON.stringify({ letter: { files: "", base64files: [pdf], print_sides: "recto", final_filename: ("rp-" + it.id).slice(0, 50) }, photo: "", card: "" }),
+    modeEnvoi: "normal", designation: ("Prospection " + (it.structure || it.nom)).slice(0, 50), antidoublon: "rp-prospect-" + it.id,
+  });
+  const r = await fetch("https://www.merci-facteur.com/api/1.2/prod/service/sendCourrier", { method: "POST", headers: { "ww-access-token": token, "ww-service-id": process.env.MF_SERVICE_ID, "content-type": "application/x-www-form-urlencoded" }, body: form });
+  const j = await r.json().catch(() => ({}));
+  if (!j.success) throw new Error("Merci Facteur sendCourrier : " + JSON.stringify(j.error || j).slice(0, 200));
+  return { envoi: j.envoi_id, prix: j.price && j.price.total && j.price.total.ttc };
+}
+
+// Passage quotidien : emails puis courriers, récapitulatif à l'équipe
+async function passage() {
+  const items = (await tous()).filter((x) => x.statut === "a_envoyer");
+  const res = { emails: [], courriers: [], erreurs: [], attente: 0 };
+  const mfOk = process.env.MF_SERVICE_ID && process.env.MF_SECRET_KEY && process.env.MF_USER_ID;
+  for (const it of items) {
+    try {
+      if (it.canal === "email") {
+        if (res.emails.length >= MAX_EMAILS_JOUR || !process.env.BREVO_API_KEY) { res.attente++; continue; }
+        const s = await envoyerEmail(it); it.statut = s; it.envoye = new Date().toISOString();
+        if (s === "envoye") res.emails.push(it);
+      } else {
+        if (!mfOk || res.courriers.length >= MAX_COURRIERS_JOUR) { res.attente++; continue; }
+        const r = await envoyerCourrier(it); Object.assign(it, { statut: "poste", envoye: new Date().toISOString(), mf: r }); res.courriers.push(it);
+      }
+      await store.set(`prospect/${it.id}`, it);
+    } catch (e) { res.erreurs.push(`${it.id} : ${e.message}`); it.essais = (it.essais || 0) + 1; if (it.essais >= 3) it.statut = "erreur"; it.derniereErreur = e.message.slice(0, 300); await store.set(`prospect/${it.id}`, it); }
+  }
+  if (res.emails.length || res.courriers.length || res.erreurs.length) {
+    const li = (a) => a.map((x) => `<li>${esc([x.prenom, x.nom].filter(Boolean).join(" ") || x.structure)}, ${esc(x.fonction || "")} ${esc(x.structure ? "(" + x.structure + ")" : "")}${x.canal === "email" ? " : " + esc(x.objet) : x.mf && x.mf.prix ? " : " + x.mf.prix + " € TTC" : ""}</li>`).join("");
+    const html = `<div style="font-family:Verdana,sans-serif;font-size:13px;color:#1B2A4E"><p><b>Prospection Resto Pickup du jour</b></p>
+${res.emails.length ? `<p>${res.emails.length} email(s) envoyé(s) depuis bonjour@restopickup.com :</p><ul>${li(res.emails)}</ul>` : ""}
+${res.courriers.length ? `<p>${res.courriers.length} courrier(s) confié(s) à Merci Facteur :</p><ul>${li(res.courriers)}</ul>` : ""}
+${res.erreurs.length ? `<p style="color:#B33A22">Erreurs :</p><ul>${res.erreurs.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+<p style="color:#4A5368">${res.attente} élément(s) restent en file pour les prochains jours.</p></div>`;
+    await sendMail(["maxime@gardenevents.fr"], { subject: `Prospection Resto Pickup : ${res.emails.length} email(s), ${res.courriers.length} courrier(s)`, html, tag: "prospection-recap" }).catch((e) => console.error("recap", e.message));
+  }
+  return { emails: res.emails.length, courriers: res.courriers.length, erreurs: res.erreurs, attente: res.attente };
+}
+
+module.exports = { ajouter, tous, passage, stopToken, keyOf, lettrePdf, emailHtml, normItem };

@@ -17,6 +17,7 @@ const R = {
   menu: require("../../api/menu"),
   photo: require("../../api/photo"),
   bug: require("../../api/bug"),
+  prospection: require("../../api/prospection"),
 };
 
 exports.handler = async (event) => {
