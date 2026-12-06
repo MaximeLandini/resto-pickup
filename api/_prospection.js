@@ -33,9 +33,18 @@ function normItem(b) {
 async function ajouter(items) {
   const out = { ajoutes: 0, ignores: [] };
   for (const raw of (Array.isArray(items) ? items : []).slice(0, 100)) {
+    // Personne qui a répondu ou demandé à ne plus être contactée : plus jamais de message, ni email ni courrier
+    if (raw && raw.bloquer) {
+      if (raw.email) await store.set(`pstop/${keyOf(raw.email)}`, { t: new Date().toISOString(), motif: clean(raw.motif, 80) || "a répondu" });
+      if (raw.nom || raw.structure) await store.set(`pstopn/${keyOf((raw.nom || "") + "|" + (raw.structure || ""))}`, { t: new Date().toISOString() });
+      out.bloques = (out.bloques || 0) + 1; continue;
+    }
     let it; try { it = normItem(raw); } catch (e) { out.ignores.push(e.message); continue; }
     if (await store.get(`prospect/${it.id}`)) { out.ignores.push(`${it.id} déjà en file`); continue; }
-    if (it.email && (await isStopped(it.email))) { out.ignores.push(`${it.id} désinscrit`); continue; }
+    if (it.email && (await isStopped(it.email))) { out.ignores.push(`${it.id} désinscrit ou a répondu`); continue; }
+    const kn = keyOf(it.nom + "|" + it.structure);
+    if (await store.get(`pstopn/${kn}`)) { out.ignores.push(`${it.id} a répondu ou bloqué`); continue; }
+    if (await store.get(`pdejan/${kn}`)) { out.ignores.push(`${it.id} déjà contacté`); continue; }
     if (it.canal === "email" && it.email && (await store.get(`pdeja/${keyOf(it.email)}`))) { out.ignores.push(`${it.id} déjà contacté par email`); continue; }
     await store.set(`prospect/${it.id}`, it); out.ajoutes++;
   }
@@ -165,11 +174,14 @@ async function passage() {
     try {
       if (it.canal === "email") {
         if (res.emails.length >= MAX_EMAILS_JOUR || !process.env.BREVO_API_KEY) { res.attente++; continue; }
+        if (await store.get(`pstopn/${keyOf(it.nom + "|" + it.structure)}`)) { it.statut = "bloque"; await store.set(`prospect/${it.id}`, it); continue; }
         const s = await envoyerEmail(it); it.statut = s; it.envoye = new Date().toISOString();
+        await store.set(`pdejan/${keyOf(it.nom + "|" + it.structure)}`, { id: it.id, t: Date.now() });
         if (s === "envoye") res.emails.push(it);
       } else {
         if (!mfOk || res.courriers.length >= MAX_COURRIERS_JOUR) { res.attente++; continue; }
-        const r = await envoyerCourrier(it); Object.assign(it, { statut: "poste", envoye: new Date().toISOString(), mf: r }); res.courriers.push(it);
+        if (await store.get(`pstopn/${keyOf(it.nom + "|" + it.structure)}`)) { it.statut = "bloque"; await store.set(`prospect/${it.id}`, it); continue; }
+        const r = await envoyerCourrier(it); await store.set(`pdejan/${keyOf(it.nom + "|" + it.structure)}`, { id: it.id, t: Date.now() }); Object.assign(it, { statut: "poste", envoye: new Date().toISOString(), mf: r }); res.courriers.push(it);
       }
       await store.set(`prospect/${it.id}`, it);
     } catch (e) { res.erreurs.push(`${it.id} : ${e.message}`); it.essais = (it.essais || 0) + 1; if (it.essais >= 3) it.statut = "erreur"; it.derniereErreur = e.message.slice(0, 300); await store.set(`prospect/${it.id}`, it); }
