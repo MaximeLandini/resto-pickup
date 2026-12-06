@@ -1,0 +1,12 @@
+# Journal SEO et GEO, restopickup.com
+
+Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions publiées, décisions en attente.
+
+## 2026-12-06 (session avec Maxime)
+- Positions et Search Console : non lues (pas d'accès à Chrome depuis cette session).
+- Constat : aucune modification publiée entre le 18/11 et le 06/12.
+- Constat : fiche Google « Resto'Pickup » (ancien restaurant, 10 place Germain Pilon, 72540 Loué, 06 60 68 05 07, 49 avis 4,7) qui pointe vers restopickup.fr, domaine Wix en erreur (« ConnectYourDomain Error »).
+- Constat : 420 pages communes, 68 % de phrases identiques mot pour mot, 92 % une fois le nom masqué. Décision suspendue aux données de couverture de la Search Console (règle dans le prompt de la tâche).
+- Publié : H1 de l'accueil avec « Portage de repas à domicile », intro avec les zones ; LocalBusiness sans l'adresse du siège de Clamart (passée en parentOrganization), alternateName « Resto'Pickup » ; menu d'exemple sans date périmée ; guide https://restopickup.com/guide-portage-repas-le-mans-ccas-aides.html relu par un juriste, un vérificateur de faits et un consultant SEO local ; guides locaux affichés seulement dans leur département ; suppression de « beaucoup de nos clients » et « la plupart des familles qui nous appellent » ; carte cadeau : restopickup.com au lieu de .fr.
+- À faire par Maxime : convertir la fiche Google (catégorie service de livraison de repas, site restopickup.com, zones desservies), rediriger restopickup.fr vers restopickup.com, activer « Require this computer » sur la tâche planifiée, démarcher les prescripteurs.
+- Prochains guides : CCAS de Laval et aides en Mayenne (mardi), CCAS d'Alençon et aides dans l'Orne (vendredi).
