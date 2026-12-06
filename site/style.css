@@ -1668,6 +1668,12 @@ p { text-wrap: pretty; }
 .avis__pied { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
 .avis__pied a { font-weight: 700; font-size: .95rem; }
 .avis__pied small { font-size: .72rem; color: var(--rp-ardoise); }
+@media (min-width: 861px) {
+  .avis__l li { display: none; }
+  .avis__l li.is-on { display: flex; }
+  .avis__l { transition: opacity .45s ease; }
+  .avis__l.is-fade { opacity: 0; }
+}
 @media (max-width: 860px) {
   .avis__l { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .9rem; margin-inline: calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r)); padding: 0 var(--gut-r) .6rem var(--gut-l); scroll-padding-inline: var(--gut-l); scrollbar-width: none; }
   .avis__l::-webkit-scrollbar { display: none; }

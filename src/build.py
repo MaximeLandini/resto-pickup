@@ -31,7 +31,11 @@ def avis_block():
     a = D.get("avisGoogle")
     if not a: return ""
     star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
-    cit = "".join(f'<li><blockquote>{E(t)}</blockquote><p class="avis__qui"><i aria-hidden="true">{E(n[0])}</i><span><b>{E(n)}</b>Avis Google</span></p></li>' for n, t in a.get("avis", []))
+    cit = "".join(f'<li{" class=\"is-on\"" if i < 3 else ""}><blockquote>{E(t)}</blockquote><p class="avis__qui"><i aria-hidden="true">{E(n[0])}</i><span><b>{E(n)}</b>Fiche Google · visite en {E(m)}</span></p></li>' for i, (n, m, t) in enumerate(a.get("avis", [])))
+    rot = """<script>(function(){var l=document.querySelector('.avis__l');if(!l)return;var li=[].slice.call(l.children),n=li.length,k=0,t;
+if(n<=3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function show(){if(matchMedia('(max-width: 860px)').matches)return;l.classList.add('is-fade');setTimeout(function(){k=(k+3)%n;li.forEach(function(e,i){e.classList.toggle('is-on',((i-k+n)%n)<3)});l.classList.remove('is-fade')},450)}
+function go(){clearInterval(t);t=setInterval(show,9000)}l.addEventListener('mouseenter',function(){clearInterval(t)});l.addEventListener('mouseleave',go);go();})();</script>"""
     return (f'<section class="avis" aria-labelledby="avis-t"><div class="wrap">'
             f'<div class="avis__tete">'
             f'<h2 id="avis-t">Nos clients en parlent <span class="relief">mieux que nous</span></h2>'
@@ -40,8 +44,8 @@ def avis_block():
             f'<p class="avis__etoiles">{star * 5}</p>'
             f'<p class="avis__nb">{a["nombre"]} avis Google</p></div></div>'
             + (f'<ul class="avis__l">{cit}</ul>' if cit else "")
-            + f'<p class="avis__pied"><a href="{E(a["url"])}" rel="noopener" target="_blank">Lire les {a["nombre"]} avis sur Google</a><small>Avis non vérifiés par nos soins</small></p>'
-            + '</div></section>')
+            + f'<p class="avis__pied"><a href="{E(a["url"])}" rel="noopener" target="_blank">Lire les {a["nombre"]} avis sur Google</a><small>Source : fiche Google de Resto\'Pickup, avis non vérifiés par nos soins</small></p>'
+            + '</div>' + rot + '</section>')
 VARS["avis"] = avis_block()
 
 def equipe_block():
