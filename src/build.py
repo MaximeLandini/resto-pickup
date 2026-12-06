@@ -31,12 +31,19 @@ def avis_block():
     a = D.get("avisGoogle")
     if not a: return ""
     star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
+    mini = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
     ON = ' class="is-on"'  # hors f-string : Python 3.11 (Netlify)
-    cit = "".join(f'<li{ON if i < 3 else ""}><blockquote>{E(t)}</blockquote><p class="avis__qui"><i aria-hidden="true">{E(n[0])}</i><span><b>{E(n)}</b>Fiche Google · visite en {E(m)}</span></p></li>' for i, (n, m, t) in enumerate(a.get("avis", [])))
-    rot = """<script>(function(){var l=document.querySelector('.avis__l');if(!l)return;var li=[].slice.call(l.children),n=li.length,k=0,t;
-if(n<=3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-function show(){if(matchMedia('(max-width: 860px)').matches)return;l.classList.add('is-fade');setTimeout(function(){k=(k+3)%n;li.forEach(function(e,i){e.classList.toggle('is-on',((i-k+n)%n)<3)});l.classList.remove('is-fade')},450)}
-function go(){clearInterval(t);t=setInterval(show,9000)}l.addEventListener('mouseenter',function(){clearInterval(t)});l.addEventListener('mouseleave',go);go();})();</script>"""
+    cit = "".join(f'<li{ON if i < 3 else ""}><p class="avis__mini" role="img" aria-label="{e} sur 5">{(mini * e)}</p><blockquote>{E(t)}</blockquote><p class="avis__qui"><i aria-hidden="true">{E(n[0])}</i><span><b>{E(n)}</b>Fiche Google · visite en {E(m)}</span></p></li>' for i, (n, m, e, t) in enumerate(a.get("avis", [])))
+    rot = """<script>(function(){var l=document.querySelector('.avis__l');if(!l)return;var li=[].slice.call(l.children);
+for(var i=li.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=li[i];li[i]=li[j];li[j]=x}li.forEach(function(e,i){l.appendChild(e);e.classList.toggle('is-on',i<3)});
+var n=li.length,k=0,m=0,t,stop=false,mob=matchMedia('(max-width: 860px)'),calme=matchMedia('(prefers-reduced-motion: reduce)').matches;if(n<=3||calme)return;
+function desk(){l.classList.add('is-fade');setTimeout(function(){k=(k+3)%n;li.forEach(function(e,i){e.classList.toggle('is-on',((i-k+n)%n)<3)});l.classList.remove('is-fade')},450)}
+function phone(){var w=li[0].offsetWidth+parseFloat(getComputedStyle(l).columnGap||16);m=Math.round(l.scrollLeft/w)+1;if(l.scrollLeft+l.clientWidth>=l.scrollWidth-4)m=0;l.scrollTo({left:m*w,behavior:'smooth'})}
+function tick(){if(stop||document.hidden)return;var r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;mob.matches?phone():desk()}
+function go(){clearInterval(t);t=setInterval(tick,mob.matches?5000:8000)}
+l.addEventListener('mouseenter',function(){stop=true});l.addEventListener('mouseleave',function(){stop=false});
+l.addEventListener('touchstart',function(){stop=true;clearTimeout(l._r)},{passive:true});l.addEventListener('touchend',function(){l._r=setTimeout(function(){stop=false},6000)},{passive:true});
+mob.addEventListener&&mob.addEventListener('change',go);go();})();</script>"""
     return (f'<section class="avis" aria-labelledby="avis-t"><div class="wrap">'
             f'<div class="avis__tete">'
             f'<h2 id="avis-t">Nos clients en parlent <span class="relief">mieux que nous</span></h2>'
