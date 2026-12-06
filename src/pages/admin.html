@@ -76,11 +76,16 @@
       </section>
 
       <section data-panel="menus" hidden>
-        <header class="adm-h"><h1>Menus et recettes</h1><div class="adm-tools seg-admin"><button type="button" class="btn btn--main" data-msub="plan">Planning</button><button type="button" class="btn btn--ghost" data-msub="lib">Recettes</button></div></header>
+        <header class="adm-h"><h1>Menus et recettes</h1><div class="adm-tools seg-admin"><button type="button" class="btn btn--main" data-msub="plan">Planning</button><button type="button" class="btn btn--ghost" data-msub="carte">Carte fournisseur</button><button type="button" class="btn btn--ghost" data-msub="lib">Recettes</button></div></header>
         <div data-mpanel="plan">
           <p class="adm-lead">Au début du mois, choisissez pour chaque semaine le plat et le dessert de chaque jour, midi et soir, puis publiez. Le menu publié s'affiche sur le site, dans l'espace des clients, et sert aux étiquettes des barquettes.</p>
           <div class="adm-tools" style="margin:.4rem 0 1rem"><label class="lbl-inline">Mois <input type="month" id="m-mois"></label></div>
           <div id="m-weeks"></div>
+        </div>
+        <div data-mpanel="carte" hidden>
+          <p class="adm-lead">La carte permanente de notre traiteur. Cochez les plats que nous proposons : ils deviennent des recettes et apparaissent dans le planning des semaines. Décocher retire le plat du planning, sans toucher aux semaines déjà faites.</p>
+          <div class="adm-tools" style="margin:.4rem 0 1rem"><input type="search" id="c-q" placeholder="Rechercher un plat" aria-label="Rechercher un plat"><select id="c-f" aria-label="Famille"><option value="">Toutes les familles</option></select><label class="lbl-inline"><input type="checkbox" id="c-sel"> Seulement les plats cochés</label><span class="pill pill--info" id="c-n"></span></div>
+          <ul class="carte-g" id="c-grid"></ul>
         </div>
         <div data-mpanel="lib" hidden>
           <div class="adm-tools" style="margin:0 0 1rem"><button type="button" class="btn btn--main" id="r-new">Nouvelle recette</button><input type="search" id="r-q" placeholder="Rechercher une recette" aria-label="Rechercher une recette"><select id="r-f" aria-label="Type"><option value="">Plats et desserts</option><option value="plat">Plats</option><option value="dessert">Desserts</option></select></div>

@@ -360,6 +360,8 @@
     if (action === "rembourser") return { ok: true, rembourse: +d.montant };
     if (action === "recettes") { demoMenus(S); return { recettes: S.recettes, allergenes: { gluten: "Gluten", crustaces: "Crustacés", oeufs: "Œufs", poissons: "Poissons", arachides: "Arachides", soja: "Soja", lait: "Lait", fruits_coque: "Fruits à coque", celeri: "Céleri", moutarde: "Moutarde", sesame: "Graines de sésame", sulfites: "Sulfites", lupin: "Lupin", mollusques: "Mollusques" } }; }
     if (action === "recette_save") { demoMenus(S); var rr = Object.assign({}, d, { id: d.id || "r" + Date.now(), poids: +d.poids || 0, dlcJours: +d.dlcJours || 6, photo: null }); delete rr.photo; rr.photo = null; S.recettes = S.recettes.filter(function (x) { return x.id !== rr.id; }).concat([rr]); return { recette: rr }; }
+    if (action === "recettes_carte") { return fetch("/img/carte/index.json").then(function (x) { return x.ok ? x.json() : { produits: [] }; }).catch(function () { return { produits: [] }; }); }
+    if (action === "recette_carte") { return { ok: true }; }
     if (action === "recette_delete") { S.recettes = S.recettes.filter(function (x) { return x.id !== d.id; }); return { ok: true }; }
     if (action === "menu_get") { demoMenus(S); return { menu: S.menus[d.semaine] || { lundi: d.semaine, publie: false, jours: {} } }; }
     if (action === "menu_save") { S.menus[d.semaine] = { lundi: d.semaine, publie: !!d.publie, jours: d.jours }; return { ok: true }; }
@@ -395,8 +397,36 @@
   function plusD(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return isoD(d); }
   function loadMenus() {
     if (!$("m-mois").value) { var n = new Date(); $("m-mois").value = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0"); }
+    loadCarte();
     return call("recettes").then(function (r) { RECS = r.recettes; ALG = r.allergenes; renderLib(); renderWeeks(); });
   }
+  /* Carte du fournisseur : cocher = proposer le plat (recette disponible au planning) */
+  var CARTE = [];
+  function loadCarte() {
+    return call("recettes_carte").then(function (r) {
+      CARTE = r.produits || [];
+      var f = $("c-f"), cur = f.value, fams = [];
+      CARTE.forEach(function (p) { if (fams.indexOf(p.categorie) < 0) fams.push(p.categorie); });
+      f.innerHTML = '<option value="">Toutes les familles</option>' + fams.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join(""); f.value = cur;
+      renderCarte();
+    }).catch(function () { $("c-grid").innerHTML = '<li class="muted">Carte indisponible pour le moment.</li>'; });
+  }
+  function renderCarte() {
+    var q = ($("c-q").value || "").toLowerCase(), f = $("c-f").value, only = $("c-sel").checked;
+    var list = CARTE.filter(function (p) { return (!f || p.categorie === f) && (!only || p.choisi) && (!q || (p.nom + " " + p.precision).toLowerCase().indexOf(q) > -1); });
+    $("c-n").textContent = CARTE.filter(function (p) { return p.choisi; }).length + " plat(s) coché(s) sur " + CARTE.length;
+    $("c-grid").innerHTML = list.length ? list.map(function (p) {
+      return '<li class="carte-i' + (p.choisi ? " is-on" : "") + '"><label><input type="checkbox" data-ccode="' + esc(p.code) + '"' + (p.choisi ? " checked" : "") + '><img src="' + esc(p.photo) + '" alt="" loading="lazy" width="320" height="320"><span class="carte-i__b"><small>' + esc(p.categorie) + (p.vegetarien ? " · végétarien" : "") + "</small><b>" + esc(p.nom) + "</b>" + (p.precision ? "<em>" + esc(p.precision) + "</em>" : "") +
+        '<span class="carte-i__m">' + (p.poidsPortion ? p.poidsPortion + " g la portion · " : "") + (p.portions ? p.portions + " portions · " : "") + "réf. " + esc(p.code) + "</span></span></label></li>";
+    }).join("") : '<li class="muted">Aucun plat ne correspond.</li>';
+    $$("[data-ccode]").forEach(function (cb) { cb.addEventListener("change", function () {
+      var p = CARTE.filter(function (x) { return x.code === cb.dataset.ccode; })[0]; cb.disabled = true;
+      call("recette_carte", { code: p.code, choisi: cb.checked }).then(function () { p.choisi = cb.checked; renderCarte(); return call("recettes"); })
+        .then(function (r) { if (r) { RECS = r.recettes; renderLib(); renderWeeks(); } })
+        .catch(function (e) { cb.checked = !cb.checked; cb.disabled = false; alert(e.message); });
+    }); });
+  }
+  $("c-q").addEventListener("input", renderCarte); $("c-f").addEventListener("change", renderCarte); $("c-sel").addEventListener("change", renderCarte);
   $$("[data-msub]").forEach(function (b) { b.addEventListener("click", function () {
     $$("[data-msub]").forEach(function (x) { x.className = "btn " + (x === b ? "btn--main" : "btn--ghost"); });
     $$("[data-mpanel]").forEach(function (p) { p.hidden = p.dataset.mpanel !== b.dataset.msub; });
@@ -408,7 +438,7 @@
     return out;
   }
   function recOpts(type, sel) {
-    return '<option value="">—</option>' + RECS.filter(function (r) { return r.type === type; }).map(function (r) { return '<option value="' + r.id + '"' + (r.id === sel ? " selected" : "") + ">" + esc(r.nom) + "</option>"; }).join("");
+    return '<option value="">—</option>' + RECS.filter(function (r) { return r.type === type && (!r.archive || r.id === sel); }).map(function (r) { return '<option value="' + r.id + '"' + (r.id === sel ? " selected" : "") + ">" + esc(r.nom) + "</option>"; }).join("");
   }
   function renderWeeks() {
     var box = $("m-weeks"), ws = weeksOfMonth($("m-mois").value);
@@ -440,9 +470,9 @@
   }
   function renderLib() {
     var q = ($("r-q").value || "").toLowerCase(), f = $("r-f").value;
-    var list = RECS.filter(function (r) { return (!f || r.type === f) && (!q || r.nom.toLowerCase().indexOf(q) > -1); });
+    var list = RECS.filter(function (r) { return !r.archive && (!f || r.type === f) && (!q || r.nom.toLowerCase().indexOf(q) > -1); });
     $("r-list").innerHTML = list.length ? list.map(function (r) {
-      return '<li class="recipe"><div class="recipe__ph">' + (r.photo ? '<img src="' + API + "/api/photo?id=" + r.photo + '" alt="" loading="lazy">' : "<span>Pas de photo</span>") + '</div><div class="recipe__b"><span class="pill pill--' + (r.type === "plat" ? "info" : "warn") + '">' + (r.type === "plat" ? "Plat" : "Dessert") + "</span><h3>" + esc(r.nom) + "</h3><p>" + (r.allergenes.length ? "Allergènes : <b>" + r.allergenes.map(function (a) { return esc(ALG[a] || a); }).join(", ") + "</b>" : '<span class="muted">Aucun allergène déclaré</span>') + "</p><p class=\"muted\">" + esc(r.conservation) + " · à consommer sous " + r.dlcJours + " jours" + (r.poids ? " · " + r.poids + " g" : "") + '</p></div><div class="recipe__a"><button type="button" class="btn btn--ghost" data-redit="' + r.id + '">Modifier</button></div></li>';
+      return '<li class="recipe"><div class="recipe__ph">' + (r.photo ? '<img src="' + API + "/api/photo?id=" + r.photo + '" alt="" loading="lazy">' : r.photoUrl ? '<img src="' + esc(r.photoUrl) + '" alt="" loading="lazy">' : "<span>Pas de photo</span>") + '</div><div class="recipe__b"><span class="pill pill--' + (r.type === "plat" ? "info" : "warn") + '">' + (r.type === "plat" ? "Plat" : "Dessert") + "</span><h3>" + esc(r.nom) + "</h3><p>" + (r.allergenes.length ? "Allergènes : <b>" + r.allergenes.map(function (a) { return esc(ALG[a] || a); }).join(", ") + "</b>" : '<span class="muted">Aucun allergène déclaré</span>') + "</p><p class=\"muted\">" + esc(r.conservation) + " · à consommer sous " + r.dlcJours + " jours" + (r.poids ? " · " + r.poids + " g" : "") + '</p></div><div class="recipe__a"><button type="button" class="btn btn--ghost" data-redit="' + r.id + '">Modifier</button></div></li>';
     }).join("") : '<li class="muted">Aucune recette pour l\'instant. Cliquez sur « Nouvelle recette ».</li>';
     $$("[data-redit]").forEach(function (b) { b.addEventListener("click", function () { recForm(RECS.filter(function (r) { return r.id === b.dataset.redit; })[0]); }); });
   }
@@ -456,7 +486,7 @@
     $("drawer").hidden = false;
     $("dr-body").innerHTML = '<p class="eyebrow">' + (r.id ? "Modifier la recette" : "Nouvelle recette") + '</p><h2 id="dr-t">' + esc(r.nom || "Nouvelle recette") + "</h2>" +
       '<form class="dr-f recf" id="recf" novalidate>' +
-      '<div class="recf__ph" id="rf-ph">' + (r.photo ? '<img src="' + API + "/api/photo?id=" + r.photo + '" alt="">' : "<span>Ajouter une photo du plat</span>") + '</div><label>Photo<input type="file" accept="image/*" id="rf-file"></label>' +
+      '<div class="recf__ph" id="rf-ph">' + (r.photo ? '<img src="' + API + "/api/photo?id=" + r.photo + '" alt="">' : r.photoUrl ? '<img src="' + esc(r.photoUrl) + '" alt="">' : "<span>Ajouter une photo du plat</span>") + '</div><label>Photo<input type="file" accept="image/*" id="rf-file"></label>' +
       '<label>Type<select name="type"><option value="plat">Plat</option><option value="dessert">Dessert</option></select></label>' +
       '<label>Nom<input name="nom" value="' + esc(r.nom || "") + '" required placeholder="Blanquette de veau à l\'ancienne, riz"></label>' +
       '<label>Description pour le client<textarea name="description" rows="2" placeholder="Veau mijoté, sauce crémeuse aux champignons">' + esc(r.description || "") + "</textarea></label>" +

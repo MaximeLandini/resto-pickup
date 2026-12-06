@@ -38,6 +38,7 @@ function normRecette(b, old = {}) {
     allergenes, traces: clean(b.traces, 200), poids: Math.max(0, Math.min(2000, parseInt(b.poids, 10) || 0)),
     conservation: clean(b.conservation, 80) || "Entre 0 et 4 °C", dlcJours: Math.max(1, Math.min(30, parseInt(b.dlcJours, 10) || 6)),
     rechauffage: clean(b.rechauffage, 300), sanitaire: clean(b.sanitaire, 120), photo: old.photo || null, maj: new Date().toISOString(),
+    ...(old.carte ? { carte: old.carte, photoUrl: old.photoUrl || null, categorie: old.categorie || "", archive: !!old.archive } : {}),
   };
 }
 async function recettes() {
@@ -57,7 +58,7 @@ function resoudre(m, byId, avecDetails = true) {
     for (const s of SVCS) {
       const p = byId[(jj[s] || {}).plat], d = byId[(jj[s] || {}).dessert];
       if (!p && !d) continue;
-      const pub = (r) => r && { id: r.id, nom: r.nom, description: r.description, photo: r.photo ? `/api/photo?id=${r.photo}` : null, allergenes: r.allergenes.map((a) => ALLERGENES[a]), ...(avecDetails ? { ingredients: r.ingredients, traces: r.traces, conservation: r.conservation } : {}) };
+      const pub = (r) => r && { id: r.id, nom: r.nom, description: r.description, photo: r.photo ? `/api/photo?id=${r.photo}` : (r.photoUrl || null), allergenes: r.allergenes.map((a) => ALLERGENES[a]), ...(avecDetails ? { ingredients: r.ingredients, traces: r.traces, conservation: r.conservation } : {}) };
       out.jours[j][s] = { plat: pub(p), dessert: pub(d) };
     }
   }

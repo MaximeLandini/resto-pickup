@@ -93,6 +93,23 @@ module.exports = async (req, res) => {
         await store.del(`recette/${id}`);
         return res.status(200).json({ ok: true });
       }
+      // Carte du fournisseur : produits proposables, cochés = recettes disponibles au planning
+      if (a === "recettes_carte" || a === "recette_carte") {
+        const C = require("./_carte.json");
+        const recs = await M.recettes(), byCode = {};
+        for (const r of recs) if (r.carte) byCode[r.carte] = r;
+        if (a === "recettes_carte") return res.status(200).json({ source: C.source, produits: C.produits.map((p) => ({ ...p, choisi: !!(byCode[p.code] && !byCode[p.code].archive), recette: byCode[p.code] ? byCode[p.code].id : null })) });
+        const p = C.produits.find((x) => x.code === String(b.code || ""));
+        if (!p) return res.status(404).json({ error: "Produit introuvable" });
+        let r = byCode[p.code];
+        if (!r) {
+          r = M.normRecette({ id: "c" + p.code, type: "plat", nom: p.precision ? `${p.nom} ${p.precision}` : p.nom, description: p.precision, poids: p.poidsPortion || 0 }, {});
+          Object.assign(r, { carte: p.code, photoUrl: p.photo, categorie: p.categorie });
+        }
+        r.archive = !b.choisi; r.maj = new Date().toISOString();
+        await store.set(`recette/${r.id}`, r);
+        return res.status(200).json({ recette: r });
+      }
       if (a === "menu_get") { const l = M.lundi(b.semaine || new Date().toISOString()); return res.status(200).json({ menu: await M.menu(l) }); }
       if (a === "menu_save") {
         const l = M.lundi(b.semaine), jours = {};
