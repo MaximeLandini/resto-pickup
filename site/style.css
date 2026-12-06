@@ -1637,3 +1637,5 @@ p { text-wrap: pretty; }
   .histoire__ph { max-width: 12rem; }
 }
 .histoire__txt p + p { margin-top: .8rem; }
+.histoire { padding-bottom: 0; }
+.histoire + .howto { padding-top: clamp(2.5rem, 5vw, 3.5rem); }
