@@ -31,7 +31,8 @@ def avis_block():
     a = D.get("avisGoogle")
     if not a: return ""
     star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
-    cit = "".join(f'<li{" class=\"is-on\"" if i < 3 else ""}><blockquote>{E(t)}</blockquote><p class="avis__qui"><i aria-hidden="true">{E(n[0])}</i><span><b>{E(n)}</b>Fiche Google · visite en {E(m)}</span></p></li>' for i, (n, m, t) in enumerate(a.get("avis", [])))
+    ON = ' class="is-on"'  # hors f-string : Python 3.11 (Netlify)
+    cit = "".join(f'<li{ON if i < 3 else ""}><blockquote>{E(t)}</blockquote><p class="avis__qui"><i aria-hidden="true">{E(n[0])}</i><span><b>{E(n)}</b>Fiche Google · visite en {E(m)}</span></p></li>' for i, (n, m, t) in enumerate(a.get("avis", [])))
     rot = """<script>(function(){var l=document.querySelector('.avis__l');if(!l)return;var li=[].slice.call(l.children),n=li.length,k=0,t;
 if(n<=3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function show(){if(matchMedia('(max-width: 860px)').matches)return;l.classList.add('is-fade');setTimeout(function(){k=(k+3)%n;li.forEach(function(e,i){e.classList.toggle('is-on',((i-k+n)%n)<3)});l.classList.remove('is-fade')},450)}
