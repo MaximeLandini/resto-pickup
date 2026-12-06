@@ -2,6 +2,12 @@
 
 Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions publiées, décisions en attente.
 
+## 2026-12-06, pages communes
+- Search Console (Indexation des pages, lue le 06/12) : 1 page indexée, 432 non indexées dont 430 « Détectée, actuellement non indexée » et 2 « Explorée, actuellement non indexée ».
+- Mesure : 420 pages communes, 521 mots chacune, 92 % de mots identiques en moyenne entre deux pages (89 % au minimum).
+- Décision : pages communes en noindex, follow et retirées du sitemap (12 URL restent : accueil, 3 pages de zone, parent, offrir, pros, communes livrées, guides). Elles restent en ligne et liées depuis communes-livrees.html.
+- Réindexation commune par commune via la clé "communesIndexees" de data.json, seulement quand la page a un contenu local propre.
+
 ## 2026-12-06, suite
 - Maxime confirme : il y a des clients ; phrases « beaucoup de nos clients » et « la plupart des familles qui nous appellent » rétablies. Il a accès à la fiche Google de Loué ; Loué reste la base des livraisons (adresse dans les données structurées), le siège social reste à Clamart.
 - restopickup.fr : registraire KEY-SYSTEMS, DNS chez GoDaddy (ns81/ns82.domaincontrol.com), expire le 24/03/2027. Redirections 301 vers restopickup.com ajoutées dans netlify.toml ; à activer par Maxime (alias dans Netlify + DNS, ou transfert de domaine GoDaddy).

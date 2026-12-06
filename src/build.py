@@ -410,6 +410,12 @@ for c in COMMUNES.values(): _names[c["nom"]] = _names.get(c["nom"], 0) + 1
 for c in COMMUNES.values():
     c["page"] = HUBS.get(c["nom"]) if c["dept"] in ("72", "53") and c["nom"] in HUBS else "repas-domicile-" + slugify(c["nom"]) + ("-" + c["dept"] if _names[c["nom"]] > 1 else "") + ".html"
     c["xy"] = CENT.get(c["code"])
+# Pages communes indexables : seulement celles dont le contenu local est réellement propre (clé "communesIndexees"
+# de data.json). Les autres restent en ligne pour les visiteurs mais en noindex, follow et hors sitemap :
+# 420 pages identiques à 92 % (nom masqué) ont fait classer 430 URL « Détectée, actuellement non indexée »
+# dans la Search Console au 06/12/2026, avec 1 seule page indexée sur tout le site.
+INDEX_COMMUNES = set(D.get("communesIndexees", []))
+NOINDEX = {c["page"] for c in COMMUNES.values() if c["page"].startswith("repas-domicile-") and c["nom"] not in INDEX_COMMUNES}
 def neighbours(c, k=8):
     if not c["xy"]: return []
     o = [x for x in COMMUNES.values() if x is not c and x["xy"]]
@@ -831,7 +837,7 @@ def head_bits(slug, title, desc, ld):
     return (f'<title>{E(title)}</title>\n<meta name="description" content="{E(desc)}">\n<link rel="canonical" href="{url}">\n'
             f'<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Resto Pickup">'
             f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">\n'
-            + ('<meta name="robots" content="noindex, follow">' if slug in ("commander.html", "mon-compte.html", "equipe.html", "admin.html") else '') +
+            + ('<meta name="robots" content="noindex, follow">' if slug in ("commander.html", "mon-compte.html", "equipe.html", "admin.html") or slug in NOINDEX else '') +
             f'<meta name="theme-color" content="#1B2A4E">\n{FONTS}\n<link rel="stylesheet" href="style.css">\n'
             f'<script type="application/ld+json">{ldj}</script>')
 
@@ -877,7 +883,7 @@ def main():
     for f in ("style.css", "app.js", "contact.js", "offrir.js", "equipe.js", "admin.js"):
         shutil.copy(os.path.join(SITE, f), os.path.join(ART, f))
     # SEO / GEO
-    urls = [p[0] for p in pages if p[0] not in ("mentions-legales.html", "conditions-generales.html", "politique-confidentialite.html", "commander.html", "mon-compte.html", "equipe.html", "admin.html")]
+    urls = [p[0] for p in pages if p[0] not in ("mentions-legales.html", "conditions-generales.html", "politique-confidentialite.html", "commander.html", "mon-compte.html", "equipe.html", "admin.html") and p[0] not in NOINDEX]
     # lastmod = date du dernier changement réel de la page (empreinte stockée dans src/lastmod.json),
     # pas la date du build : Google ignore les lastmod qui changent à chaque génération
     lmf = os.path.join(ROOT, "lastmod.json")
