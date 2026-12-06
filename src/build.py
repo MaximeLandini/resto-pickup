@@ -147,7 +147,7 @@ def dish(j, svc, big=False):
     return (f'<figure class="dish" data-svc="{svc}"><div class="plate{"" if ph else " plate--menu"}">{inner}</div><figcaption>'
             f'<span class="dish__day"><img src="img/jour-{n}.svg" alt="" width="26" height="26">{j["jour"]}, le {svc}</span>' +
             (f'<span class="dish__name">{E(m["plat"])}</span>' if ph else '') +
-            f'<span class="dish__side">En dessert, {E(lc(m["dessert"]))}.</span></figcaption></figure>')
+            (f'<span class="dish__side">En dessert, {E(lc(m["dessert"]))}.</span>' if m.get("dessert") else '<span class="dish__side">Avec un dessert, différent chaque jour.</span>') + '</figcaption></figure>')
 
 def weekstrip():
     return "".join(f'<figure data-svc="{svc}"><img src="{E(j[svc].get("photo",""))}" alt="{E(j[svc]["plat"])}" loading="lazy"><figcaption>{j["jour"][:3]}. {svc}</figcaption></figure>' for j in D["menu"]["jours"] for svc in ("midi", "soir"))
@@ -166,7 +166,7 @@ def labels():
     for k, (j, svc, n, al) in enumerate(picks):
         m = j[svc]
         out.append(f'<article class="label label--{k+1}"><header><img src="img/jour-{n}.svg" alt="" width="44" height="44"><p><b>{j["jour"]}</b><span>le {svc}</span></p><img class="label__logo" src="img/logo-compacte.svg" alt="" width="96" height="24"></header>'
-                   f'<h3>{E(m["plat"])}</h3><p class="label__sides">En dessert, {E(lc(m["dessert"]))}.</p>'
+                   f'<h3>{E(m["plat"])}</h3><p class="label__sides">{("En dessert, " + E(lc(m["dessert"])) + ".") if m.get("dessert") else "Avec un dessert, différent chaque jour."}</p>'
                    f'<dl><div><dt>Au four</dt><dd>temps à indiquer</dd></div><div><dt>À consommer jusqu\'au</dt><dd class="num">{10+n}/11/2026</dd></div></dl>'
                    f'<p class="label__all">Allergènes : <b>{al}</b></p></article>')
     return "".join(out)

@@ -1,5 +1,5 @@
 {
- "source": "Carte permanente 2022 du fournisseur",
+ "source": "Carte permanente 2022 du fournisseur, complétée avec son site (description, conservation, valeurs nutritionnelles) le 6 décembre 2026",
  "produits": [
   {
    "code": "39843",
@@ -12,7 +12,23 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/coq-au-vin.jpg",
-   "page": 6
+   "page": 6,
+   "disponible": true,
+   "description": "Morceaux de haut de cuisse de poulet Origine France, avec os, mariné dans du vin rouge et des aromates, dorés au four et longuement mijotés dans une sauce agrémentée de lardons fumés, d’oignons grelots, de carottes et de champignons de Paris.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "630",
+    "Energie (kcal)": "151",
+    "Matières grasses (g)": "11",
+    "Matières grasses (g) dont acides gras saturés (g)": "3.5",
+    "Glucides (g)": "2.1",
+    "Glucides (g) dont sucres (g)": "0.9",
+    "Protéines (g)": "11",
+    "Sel (g)": "0.96"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/la-carte-automne-hiver/coq-au-vin-facon-grand-mere/",
+   "codeActuel": "161265"
   },
   {
    "code": "40094",
@@ -25,7 +41,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/poulet-basquaise.jpg",
-   "page": 7
+   "page": 7,
+   "disponible": true,
+   "description": "Hauts de cuisse de poulet dorés au four accompagnés d'une sauce basquaise à base d'oignons émincés, de poivrons verts et rouges en lanière, de tomates concassées et de dés de courgette. Le tout est assaisonné avec de l'ail et des herbes de Provence.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "763",
+    "Energie (kcal)": "183",
+    "Matières grasses (g)": "13",
+    "Matières grasses (g) dont acides gras saturés (g)": "3.4",
+    "Glucides (g)": "2,2",
+    "Glucides (g) dont sucres (g)": "1.2",
+    "Protéines (g)": "15",
+    "Sel (g)": "0,57"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/poulet-basquaise/"
   },
   {
    "code": "39850",
@@ -38,7 +69,21 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/fricassee-de-poulet-aux-herbes-de-provence.jpg",
-   "page": 8
+   "page": 8,
+   "disponible": true,
+   "description": "Morceaux de poulet (pilon et haut de cuisse) dorés au four, accompagnés d’un jus à base d'échalotes suées dans l’huile d’olive avec des herbes de Provence et des tomates séchées. Le tout est rehaussé d’un filet de vinaigre de Xérès et d’une note anisé (Pastis).",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "612",
+    "Energie (kcal)": "147",
+    "Matières grasses (g)": "8,8",
+    "Matières grasses (g) dont acides gras saturés (g)": "2.4",
+    "Glucides (g)": "1,6",
+    "Protéines (g)": "15",
+    "Sel (g)": "0,64"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/fricassee-de-poulet-aux-herbes-de-la-garrigue/"
   },
   {
    "code": "39844",
@@ -51,7 +96,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/osso-buco-de-dinde-sauce-tomate-au-piment-d-espelette.jpg",
-   "page": 9
+   "page": 9,
+   "disponible": false
   },
   {
    "code": "80700",
@@ -64,7 +110,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/paupiette-de-lapin-jus-tomate-et-farigoulette.jpg",
-   "page": 10
+   "page": 10,
+   "disponible": true,
+   "description": "Paupiette de lapin cuisinée dans un jus à base d’oignons hachés, de concassé de tomates, vin blanc, serpolet (thym sauvage). En Provence la farigoulette ou farigoule, désigne une herbe aromatique proche du thym. On la trouve dans les spécialités provençales et désigne aussi une liqueur de thym que l’on sert sur de la glace.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "761",
+    "Energie (kcal)": "182",
+    "Matières grasses (g)": "11",
+    "Matières grasses (g) dont acides gras saturés (g)": "4.6",
+    "Glucides (g)": "10",
+    "Glucides (g) dont sucres (g)": "1.1",
+    "Protéines (g)": "10",
+    "Sel (g)": "1,3"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/paupiette-de-lapin-petit-jus-lie-tomate-et-farigoulette/"
   },
   {
    "code": "39849",
@@ -77,7 +138,21 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/aiguillettes-de-poulet-a-la-normande.jpg",
-   "page": 11
+   "page": 11,
+   "disponible": true,
+   "description": "Aiguillettes de poulet blanchies et cuisinées dans une sauce à base de crème, de vin blanc, riche en champignons de Paris et parfumée avec du Calvados.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "440",
+    "Energie (kcal)": "105",
+    "Matières grasses (g)": "4.5",
+    "Matières grasses (g) dont acides gras saturés (g)": "3.9",
+    "Glucides (g)": "2.1",
+    "Protéines (g)": "14",
+    "Sel (g)": "0.8"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/aiguillettes-de-poulet-a-la-normande/"
   },
   {
    "code": "8371",
@@ -90,7 +165,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/saute-de-canard-au-poivre-vert.jpg",
-   "page": 12
+   "page": 12,
+   "disponible": true,
+   "description": "Manchons de canard braisés puis mijotés dans une sauce crémeuse à base de poivre vert et de Cognac.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "665",
+    "Energie (kcal)": "208",
+    "Matières grasses (g)": "14",
+    "Matières grasses (g) dont acides gras saturés (g)": "5.5",
+    "Glucides (g)": "3,4",
+    "Glucides (g) dont sucres (g)": "1.1",
+    "Protéines (g)": "17",
+    "Sel (g)": "1.1"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/saute-de-canard-au-poivre-vert/"
   },
   {
    "code": "39842",
@@ -103,7 +193,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/rognons-de-porc-sauce-madere.jpg",
-   "page": 13
+   "page": 13,
+   "disponible": true,
+   "description": "Rognons de porc émincés et blanchis, cuisinés dans un fond de bœuf tomaté et parfumé au Madère et parfumée avec du persil haché.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "421",
+    "Energie (kcal)": "100",
+    "Matières grasses (g)": "3,3",
+    "Matières grasses (g) dont acides gras saturés (g)": "1",
+    "Glucides (g)": "4,6",
+    "Glucides (g) dont sucres (g)": "1.7",
+    "Protéines (g)": "13",
+    "Sel (g)": "0,96"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/rognons-de-porc-sauce-madere/"
   },
   {
    "code": "20126",
@@ -116,7 +221,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/langue-de-boeuf-sauce-piquante.jpg",
-   "page": 14
+   "page": 14,
+   "disponible": true,
+   "description": "Tranches de langue de bœuf de 45g environ, cuisinées dans une sauce à base d'oignons, de cornichons et de concentré de tomate. (langue coupée par nos bouchers).",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "590",
+    "Energie (kcal)": "141",
+    "Matières grasses (g)": "8,5",
+    "Matières grasses (g) dont acides gras saturés (g)": "3.3",
+    "Glucides (g)": "3,0",
+    "Glucides (g) dont sucres (g)": "1.1",
+    "Protéines (g)": "13",
+    "Sel (g)": "1,2"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/langue-de-boeuf-sauce-piquante/"
   },
   {
    "code": "43002",
@@ -129,7 +249,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/rognons-de-veau-sauce-porto.jpg",
-   "page": 15
+   "page": 15,
+   "disponible": true,
+   "description": "Rognons de veau émincés et blanchis, cuisinés dans une sauce à base de crème, de fond de veau, de vin rouge et de Porto rouge.",
+   "conservation": "A conserver entre 0°C et +4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "459",
+    "Energie (kcal)": "109",
+    "Matières grasses (g)": "4,0",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.4",
+    "Glucides (g)": "5,3",
+    "Glucides (g) dont sucres (g)": "2.8",
+    "Protéines (g)": "13",
+    "Sel (g)": "0,70"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/la-carte-automne-hiver/rognons-de-veau-sauce-porto-2/"
   },
   {
    "code": "39857",
@@ -142,7 +277,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/navarin-d-agneau-printanier.jpg",
-   "page": 16
+   "page": 16,
+   "disponible": true,
+   "description": "Tendres morceaux d’agneau assaisonnés, colorés au four puis cuisinés dans une sauce à base de tomates et garnie de petits pois, de bâtonnets de carottes, d’oignons grelots, de navets tournés, d’ail, de vin blanc et d’aromates.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "552",
+    "Energie (kcal)": "133",
+    "Matières grasses (g)": "9,4",
+    "Matières grasses (g) dont acides gras saturés (g)": "4.3",
+    "Glucides (g)": "1,5",
+    "Glucides (g) dont sucres (g)": "1.5",
+    "Protéines (g)": "10",
+    "Sel (g)": "0,87"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/navarin-dagneau-printanier-origine-nz/"
   },
   {
    "code": "20013",
@@ -155,7 +305,21 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/jarret-d-agneau-au-thym.jpg",
-   "page": 17
+   "page": 17,
+   "disponible": true,
+   "description": "Jarret d'agneau avec os doré au four puis cuit à point sous vide dans un jus à base de thym. Le jarret est fondant et savoureux.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "477",
+    "Energie (kcal)": "114",
+    "Matières grasses (g)": "5,5",
+    "Matières grasses (g) dont acides gras saturés (g)": "2.8",
+    "Glucides (g)": "2,1",
+    "Protéines (g)": "14",
+    "Sel (g)": "0,95"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/jarret-dagneau-au-thym/"
   },
   {
    "code": "39854",
@@ -168,7 +332,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/souris-d-agneau-de-7-h-gousses-d-ail-fondantes-et-romarin.jpg",
-   "page": 18
+   "page": 18,
+   "disponible": false
   },
   {
    "code": "28594",
@@ -181,7 +346,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/boulettes-au-boeuf-a-la-milanaise.jpg",
-   "page": 19
+   "page": 19,
+   "disponible": true,
+   "description": "Boulettes au bœuf mijotées dans une sauce à base de tomate, d’huile d’olive, d'oignons et de vin blanc, agrémentée d’une fine brunoise de carottes et de céleri. Elle est parfumée avec des aromates et des zestes d’agrumes.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "652",
+    "Energie (kcal)": "157",
+    "Matières grasses (g)": "11",
+    "Matières grasses (g) dont acides gras saturés (g)": "3.7",
+    "Glucides (g)": "5,3",
+    "Glucides (g) dont sucres (g)": "1.9",
+    "Protéines (g)": "8,5",
+    "Sel (g)": "1,0"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/boulettes-boeuf-a-milanaise/"
   },
   {
    "code": "54803",
@@ -194,7 +374,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/boeuf-bourguignon.jpg",
-   "page": 20
+   "page": 20,
+   "disponible": true,
+   "description": "Morceaux de bœuf (collier-jarret) marinés dans du vin rouge et des aromates, passés au four puis mijotés dans une sauce à base de vin rouge, agrémentée de lardons, de champignons, d'oignons grelots, et de carottes rondelles. Cette sauce est légèrement liée au sang.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "459",
+    "Energie (kcal)": "109",
+    "Matières grasses (g)": "4,0",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.8",
+    "Glucides (g)": "5,3",
+    "Glucides (g) dont sucres (g)": "1.2",
+    "Protéines (g)": "13",
+    "Sel (g)": "0,96"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/boeuf-bourguignon/"
   },
   {
    "code": "77424",
@@ -207,7 +402,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/carbonade-flamande.jpg",
-   "page": 21
+   "page": 21,
+   "disponible": true,
+   "description": "Morceaux de bœuf (collier-jarret) assaisonnés, passés au four et mijotés dans une sauce brune à base de bière, de miel, de 4 épices, agrémentée de quartiers d’oignons.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "436",
+    "Energie (kcal)": "104",
+    "Matières grasses (g)": "3,8",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.8",
+    "Glucides (g)": "4,4",
+    "Glucides (g) dont sucres (g)": "2.8",
+    "Protéines (g)": "13",
+    "Sel (g)": "0,80"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/carbonade-flamande/"
   },
   {
    "code": "83442",
@@ -220,7 +430,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/gardiane-de-taureau-daube-des-gardians.jpg",
-   "page": 22
+   "page": 22,
+   "disponible": true,
+   "description": "Morceaux de taureau braisés puis cuisinés dans une sauce à base de vin rouge, d’aromates, d’herbes de Provence, de carottes, d'oignons grelots et de lardons fumés. Des zestes d’orange parfument cette recette.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours",
+   "nutrition": {
+    "Energie (kJ)": "430",
+    "Energie (kcal)": "102",
+    "Matières grasses (g)": "3,8",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.1",
+    "Glucides (g)": "4,0",
+    "Glucides (g) dont sucres (g)": "1.2",
+    "Protéines (g)": "13",
+    "Sel (g)": "1,2"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/gardiane-de-taureau-2/"
   },
   {
    "code": "53949",
@@ -233,7 +458,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/braise-de-boeuf-sauce-provencale-a-la-farigoulette.jpg",
-   "page": 23
+   "page": 23,
+   "disponible": true,
+   "description": "Tranche de paleron fondante, mijotée dans une sauce tomate riche en poivrons et oignons, relevée de farigoulette (serpolet) et d'herbes de Provence.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "638",
+    "Energie (kcal)": "152",
+    "Matières grasses (g)": "7,1",
+    "Matières grasses (g) dont acides gras saturés (g)": "2.4",
+    "Glucides (g)": "3.1",
+    "Glucides (g) dont sucres (g)": "1.8",
+    "Protéines (g)": "19",
+    "Sel (g)": "1.1"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/braise-de-boeuf-sauce-provencale-a-la-farigoulette/"
   },
   {
    "code": "63661",
@@ -246,7 +486,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/fondant-de-porc-sauce-porto-et-pleurotes.jpg",
-   "page": 24
+   "page": 24,
+   "disponible": true,
+   "description": "Morceaux fondants de viande de porc (tempe), colorés au four puis mijotés dans une sauce crémeuse au Porto. Le tout est agrémenté de pleurotes entières.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "438",
+    "Energie (kcal)": "104",
+    "Matières grasses (g)": "4,5",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.8",
+    "Glucides (g)": "4,1",
+    "Glucides (g) dont sucres (g)": "0.9",
+    "Protéines (g)": "12",
+    "Sel (g)": "0,84"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/fondant-de-porc-sauce-porto-et-pleurotes/"
   },
   {
    "code": "20072",
@@ -259,7 +514,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/saute-de-porc-moutarde-a-l-ancienne.jpg",
-   "page": 25
+   "page": 25,
+   "disponible": true,
+   "description": "Morceaux d'épaule de porc dorés au four puis mijotés dans une sauce crémeuse au vin blanc, liée et parfumée avec un duo moutarde de« Dijon » et moutarde « à l’ancienne ».",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "501",
+    "Energie (kcal)": "120",
+    "Matières grasses (g)": "6,1",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.5",
+    "Glucides (g)": "2,4",
+    "Glucides (g) dont sucres (g)": "0.8",
+    "Protéines (g)": "14",
+    "Sel (g)": "1,6"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/saute-de-porc-moutarde-a-lancienne/"
   },
   {
    "code": "39853",
@@ -272,7 +542,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/civet-de-porc-aux-olives-vertes.jpg",
-   "page": 26
+   "page": 26,
+   "disponible": true,
+   "description": "Morceaux viande de porc dorés au four puis mijotés dans une sauce au vin rouge liée au sang et relevée avec de la tapenade (anchois, olives noires et câpres). Le tout est agrémenté de carottes et d’olives vertes dénoyautées.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "482",
+    "Energie (kcal)": "115",
+    "Matières grasses (g)": "6,1",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.3",
+    "Glucides (g)": "3,1",
+    "Glucides (g) dont sucres (g)": "1",
+    "Protéines (g)": "12",
+    "Sel (g)": "0,8"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/civet-de-porc-aux-olives-vertes/"
   },
   {
    "code": "85668",
@@ -285,7 +570,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/saute-de-porc-sauce-barbecue.jpg",
-   "page": 27
+   "page": 27,
+   "disponible": true,
+   "description": "Morceaux de viande de porc assaisonnés, colorés au four et cuits dans une sauce à base d'oignons et d'ail sués, de ketchup, de tomates concassée et de miel. Le tout rehaussé de gingembre, de moutarde, et d’une note fumée.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours",
+   "nutrition": {
+    "Energie (kJ)": "522",
+    "Energie (kcal)": "124",
+    "Matières grasses (g)": "3,9",
+    "Matières grasses (g) dont acides gras saturés (g)": "0.8",
+    "Glucides (g)": "7,4",
+    "Glucides (g) dont sucres (g)": "5.3",
+    "Protéines (g)": "15",
+    "Sel (g)": "1,2"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/rougail-de-saucisses/"
   },
   {
    "code": "23153",
@@ -298,7 +598,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/paupiette-de-veau-sauce-champignons-de-paris-et-tomate.jpg",
-   "page": 28
+   "page": 28,
+   "disponible": true,
+   "description": "Paupiette de veau ficelée à la main accompagnée d'une sauce riche en tomates garnie de champignons de Paris émincés. La farce est composée de veau, le légumes, de chapelure, d’épices et de persil.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "565",
+    "Energie (kcal)": "136",
+    "Matières grasses (g)": "9.2",
+    "Matières grasses (g) dont acides gras saturés (g)": "3.7",
+    "Glucides (g)": "5,1",
+    "Glucides (g) dont sucres (g)": "1.2",
+    "Protéines (g)": "7.9",
+    "Sel (g)": "1,3"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/paupiette-de-veau-sauce-champignons-tomatee/"
   },
   {
    "code": "40194",
@@ -311,7 +626,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/saute-de-veau-a-la-lyonnaise.jpg",
-   "page": 29
+   "page": 29,
+   "disponible": true,
+   "description": "Morceaux de veau assaisonnés et marqués au four, mijotés dans une sauce brune à base de jus de veau, d'ail, de poivre et de tomates concassées. Le tout est rehaussé d’une note d'acidité avec le vinaigre et d’une pincée de persil haché.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "427",
+    "Energie (kcal)": "102",
+    "Matières grasses (g)": "3,4",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.5",
+    "Glucides (g)": "4,1",
+    "Glucides (g) dont sucres (g)": "1.7",
+    "Protéines (g)": "13",
+    "Sel (g)": "1,1"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/saute-de-veau-a-la-lyonnaise/"
   },
   {
    "code": "20209",
@@ -324,7 +654,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/blanquette-de-veau.jpg",
-   "page": 30
+   "page": 30,
+   "disponible": true,
+   "description": "Morceaux de veau cuits, pochés dans un bouillon aromatique puis mijotés dans une sauce blanche crémeuse à base de fond de volaille, de vin blanc, de champignons, d'oignons grelots et de carottes. La sauce est liée au jaune d'œuf et relevée d'un filet de jus de citron.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "611",
+    "Energie (kcal)": "146",
+    "Matières grasses (g)": "8",
+    "Matières grasses (g) dont acides gras saturés (g)": "4.3",
+    "Glucides (g)": "3,5",
+    "Glucides (g) dont sucres (g)": "0.8",
+    "Protéines (g)": "15",
+    "Sel (g)": "1,3"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/blanquette-de-veau-a-lancienne/"
   },
   {
    "code": "113014",
@@ -337,7 +682,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/cassolette-de-moules-a-la-creme-et-champignons-de-paris.jpg",
-   "page": 31
+   "page": 31,
+   "disponible": true,
+   "description": "Moules décoquillées cuisinées dans une sauce à base de crème, parfumée au vin blanc et richement garnie de champignons de Paris émincés.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "434",
+    "Energie (kcal)": "104",
+    "Matières grasses (g)": "6,0",
+    "Matières grasses (g) dont acides gras saturés (g)": "3",
+    "Glucides (g)": "4,3",
+    "Glucides (g) dont sucres (g)": "0.6",
+    "Protéines (g)": "7,9",
+    "Sel (g)": "1,1"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/la-carte-automne-hiver/cassolette-de-moules-a-la-creme-et-aux-champignons-de-paris/"
   },
   {
    "code": "40116",
@@ -350,7 +710,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/quenelle-de-brochet-sauce-safranee-et-macon-blanc.jpg",
-   "page": 32
+   "page": 32,
+   "disponible": true,
+   "description": "Quenelle de brochet cuisinée dans une sauce à base de fumet de poisson et de crème puis montée au beurre et assaisonnée d’une note d’épices safranées, le tout arrosé de vin blanc Mâcon Village.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "952",
+    "Energie (kcal)": "229",
+    "Matières grasses (g)": "18",
+    "Matières grasses (g) dont acides gras saturés (g)": "4.9",
+    "Glucides (g)": "12",
+    "Glucides (g) dont sucres (g)": "2",
+    "Protéines (g)": "4,9",
+    "Sel (g)": "1,2"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/quenelles-au-brochet-sauce-safranee-et-macon-blanc-3/"
   },
   {
    "code": "77464",
@@ -363,7 +738,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/encornets-farcis-et-concasse-de-tomate.jpg",
-   "page": 33
+   "page": 33,
+   "disponible": true,
+   "description": "Encornets entiers farcis dans nos ateliers. La farce est composée de viande de porc et de chorizo, d’oignons, de poivrons rouges et verts, de tomate et de riz. L’encornet farci mijote dans une sauce tomate riche à base d’oignons et d’échalotes sués à l’huile d’olive, de poivrons, d’olives, d’origan et de persil.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "540",
+    "Energie (kcal)": "129",
+    "Matières grasses (g)": "5,4",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.3",
+    "Glucides (g)": "6,0",
+    "Glucides (g) dont sucres (g)": "2.2",
+    "Protéines (g)": "14",
+    "Sel (g)": "1,2"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/encornets-farcis-concasse-de-tomates/"
   },
   {
    "code": "27849",
@@ -376,7 +766,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/paupiette-de-saumon-beurre-citron.jpg",
-   "page": 34
+   "page": 34,
+   "disponible": true,
+   "description": "Paupiette de saumon farcie d’une mousseline de poisson blanc, d’asperges, de crème fraiche et de fines herbes, et accompagnée d’une sauce beurre citron onctueuse.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "609",
+    "Energie (kcal)": "147",
+    "Matières grasses (g)": "11",
+    "Matières grasses (g) dont acides gras saturés (g)": "5.2",
+    "Glucides (g)": "2,4",
+    "Glucides (g) dont sucres (g)": "0.9",
+    "Protéines (g)": "9,2",
+    "Sel (g)": "0,88"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/paupiette-de-saumon-beurre-citron/"
   },
   {
    "code": "35861",
@@ -389,7 +794,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/poelee-de-calamars-a-la-catalane-et-chorizo.jpg",
-   "page": 35
+   "page": 35,
+   "disponible": true,
+   "description": "Calamars mijotés dans une sauce à base de tomates compotées, d'oignons et de chorizo et assaisonnée avec des herbes de Provence, de l'origan et du piment.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "452",
+    "Energie (kcal)": "108",
+    "Matières grasses (g)": "4,2",
+    "Matières grasses (g) dont acides gras saturés (g)": "0.9",
+    "Glucides (g)": "7.7",
+    "Glucides (g) dont sucres (g)": "3.3",
+    "Protéines (g)": "9.2",
+    "Sel (g)": "1,3"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/poelee-de-calamars-a-catalane-chorizo/"
   },
   {
    "code": "39883",
@@ -402,7 +822,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/couscous-kit-complet-boulettes-a-l-agneau.jpg",
-   "page": 36
+   "page": 36,
+   "disponible": true,
+   "description": "Couscous proposé en kit (3 éléments). Il est composé de trois variétés de viandes (haut de cuisse de poulet, boulette à l’agneau, merguez), d'un mélange de pois chiche et de légumes (carotte, courgette, navet, poivron, céleri) cuisinés dans un jus parfumé et épicé. La semoule est également comprise dans le kit.",
+   "conservation": "A conserver entre 0 et +4°C",
+   "dlcFournisseur": "14 jours (minimum à réception)",
+   "nutrition": {
+    "Energie (kJ)": "617",
+    "Energie (kcal)": "148",
+    "Matières grasses (g)": "7,6",
+    "Matières grasses (g) dont acides gras saturés (g)": "2.1",
+    "Glucides (g)": "11",
+    "Glucides (g) dont sucres (g)": "1.7",
+    "Protéines (g)": "8,2",
+    "Sel (g)": "0,91"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/couscous-kit-complet-2/"
   },
   {
    "code": "39884",
@@ -415,7 +850,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/couscous-aux-boulettes-a-l-agneau.jpg",
-   "page": 37
+   "page": 37,
+   "disponible": true,
+   "description": "Couscous proposé en kit (2 éléments). Il est composé de trois variétés de viandes (haut de cuisse de poulet, boulette à l’agneau, merguez), d'un mélange de pois chiche et de légumes (carotte, courgette, navet, poivron, céleri) cuisinés dans un jus parfumé et épicé. SANS SEMOULE.",
+   "conservation": "A conserver entre 0 et +4°C",
+   "dlcFournisseur": "14 jours (minimum à réception)",
+   "nutrition": {
+    "Energie (kJ)": "527",
+    "Energie (kcal)": "9",
+    "Matières grasses (g)": "8,7",
+    "Matières grasses (g) dont acides gras saturés (g)": "2.6",
+    "Glucides (g)": "2,8",
+    "Glucides (g) dont sucres (g)": "1.7",
+    "Protéines (g)": "8,8",
+    "Sel (g)": "0,78"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/couscous-aux-boulettes-a-lagneau/"
   },
   {
    "code": "80608",
@@ -428,7 +878,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/couscous-kit-complet-saute-de-mouton.jpg",
-   "page": 38
+   "page": 38,
+   "disponible": false
   },
   {
    "code": "39867",
@@ -441,7 +892,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/tajine-de-poulet-citronne-aux-olives-et-poivrons.jpg",
-   "page": 39
+   "page": 39,
+   "disponible": true,
+   "description": "Morceaux de poulet marinés (pilons et hauts de cuisse) avec un mélange d’épices, dorés au four, mijotés dans une sauce à base d’oignons émincés, de poivrons jaunes et rouges, de citrons confits en quartiers, d’olives vertes, de raisins secs de Corinthe et d'épices : gingembre, cannelle, épices safranées et muscade.",
+   "conservation": "0°C+4°C",
+   "dlcFournisseur": "14 jours (minimum à réception)",
+   "nutrition": {
+    "Energie (kJ)": "547",
+    "Energie (kcal)": "131",
+    "Matières grasses (g)": "7,9",
+    "Matières grasses (g) dont acides gras saturés (g)": "2",
+    "Glucides (g)": "2,5",
+    "Glucides (g) dont sucres (g)": "1",
+    "Protéines (g)": "12",
+    "Sel (g)": "1,0"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/tajine-de-poulet-citronnee-aux-olives-et-poivrons/"
   },
   {
    "code": "53950",
@@ -454,7 +920,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/tajine-d-agneau-au-miel-abricots-et-pruneaux.jpg",
-   "page": 40
+   "page": 40,
+   "disponible": true,
+   "description": "Morceaux d'agneau dorés au four puis mijotés dans une sauce parfumée d’un mélange de miel et d’épices (coriandre, paprika, cumin, cannelle, gingembre), accompagnés d’abricots secs et de pruneaux.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "461",
+    "Energie (kcal)": "110",
+    "Matières grasses (g)": "3,5",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.2",
+    "Glucides (g)": "7,3",
+    "Glucides (g) dont sucres (g)": "5",
+    "Protéines (g)": "12",
+    "Sel (g)": "0,92"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/tajine-dagneau-miel-abricots-pruneaux/"
   },
   {
    "code": "8368",
@@ -467,7 +948,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/emince-de-poulet-au-curry-madras.jpg",
-   "page": 41
+   "page": 41,
+   "disponible": true,
+   "description": "Emincés de poulet cuisinés dans une sauce onctueuse à base de lait de coco, de curry madras, de gingembre et parfumée de coriandre.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "94",
+    "Energie (kcal)": "96",
+    "Matières grasses (g)": "2,8",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.9",
+    "Glucides (g)": "5.2",
+    "Glucides (g) dont sucres (g)": "2.4",
+    "Protéines (g)": "12",
+    "Sel (g)": "1.1"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/emince-de-poulet-au-curry-madras-2/"
   },
   {
    "code": "54819",
@@ -480,7 +976,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/emince-de-porc-au-caramel.jpg",
-   "page": 42
+   "page": 42,
+   "disponible": true,
+   "description": "Emincés de porc cuisinés dans une sauce sirupeuse à base de sauce soja, d'huile de sésame et d’anis vert, agrémentée d’oignons et de graines de sésame.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "632",
+    "Energie (kcal)": "150",
+    "Matières grasses (g)": "4.3",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.3",
+    "Glucides (g)": "18",
+    "Glucides (g) dont sucres (g)": "16",
+    "Protéines (g)": "9.8",
+    "Sel (g)": "1.3"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/emince-de-porc-au-caramel/"
   },
   {
    "code": "9175",
@@ -493,7 +1004,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/eminces-de-poulet-tikka-masala.jpg",
-   "page": 43
+   "page": 43,
+   "disponible": true,
+   "description": "Émincés de poulet cuisinés dans une sauce onctueuse au fromage blanc et au lait de coco, assaisonnée avec un mélange d’épices Tikka Masala et de l’arôme safrané. La sauce est nappante et épaisse grâce aux amandes mixées et agrémentée de raisins blonds pour la note sucrée.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "519",
+    "Energie (kcal)": "123",
+    "Matières grasses (g)": "3.7",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.4",
+    "Glucides (g)": "8.2",
+    "Glucides (g) dont sucres (g)": "4.7",
+    "Protéines (g)": "14",
+    "Sel (g)": "0.76"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/emince-de-poulet-tikka-massala/"
   },
   {
    "code": "54802",
@@ -506,7 +1032,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/curry-d-agneau-au-gingembre.jpg",
-   "page": 44
+   "page": 44,
+   "disponible": false
   },
   {
    "code": "39848",
@@ -519,7 +1046,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/riz-cantonais.jpg",
-   "page": 45
+   "page": 45,
+   "disponible": true,
+   "description": "Notre riz cantonais riche et coloré est cuisiné avec du riz basmati, de l’épaule de porc, de l’omelette en morceaux, des petits pois et des dés carottes.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "750",
+    "Energie (kcal)": "179",
+    "Matières grasses (g)": "8.9",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.2",
+    "Glucides (g)": "20",
+    "Glucides (g) dont sucres (g)": "1.3",
+    "Protéines (g)": "4,3",
+    "Sel (g)": "1,4"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/carte-nouvel-an-chinois/riz-cantonais-2/"
   },
   {
    "code": "39866",
@@ -532,7 +1074,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/jambalaya-de-volaille-en-kit.jpg",
-   "page": 46
+   "page": 46,
+   "disponible": true,
+   "description": "Recette réalisée à partir de riz épicé agrémenté d'ananas, de légumes et de raisins secs, accompagné de morceaux de poulet et de saucisses mexicaines. légèrement pimentés avec la cuisson dans un jus parfumé aux épices.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "680",
+    "Energie (kcal)": "163",
+    "Matières grasses (g)": "8,6",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.8",
+    "Glucides (g)": "10",
+    "Glucides (g) dont sucres (g)": "2.3",
+    "Protéines (g)": "11",
+    "Sel (g)": "0,87"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/jambalaya-de-volaille/"
   },
   {
    "code": "41699",
@@ -545,7 +1102,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/paella-au-poulet.jpg",
-   "page": 47
+   "page": 47,
+   "disponible": true,
+   "description": "Paëlla cuisinée selon une recette traditionnelle espagnole. Le riz est agrémenté  d’anneaux de calamars, de poivrons, d'oignons et de petits pois cuits dans un jus au fumet de poisson et aux épices. Ce riz est accompagné d’une garniture de fruits de mer, de chorizo et de poulet (pilon et haut de cuisse).",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "605",
+    "Energie (kcal)": "144",
+    "Matières grasses (g)": "6,7",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.8",
+    "Glucides (g)": "11",
+    "Glucides (g) dont sucres (g)": "0.9",
+    "Protéines (g)": "10",
+    "Sel (g)": "0,67"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/paella-au-poulet/"
   },
   {
    "code": "37029",
@@ -558,7 +1130,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/chili-con-carne.jpg",
-   "page": 48
+   "page": 48,
+   "disponible": true,
+   "description": "Plat originaire du Mexique. à base de haricots rouges et de viande de bœuf en fines lanières cuisinés avec des oignons et des aromates dans une sauce tomate légèrement épicée et parfumée avec du cumin.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "412",
+    "Energie (kcal)": "98",
+    "Matières grasses (g)": "3,6",
+    "Matières grasses (g) dont acides gras saturés (g)": "1",
+    "Glucides (g)": "7,4",
+    "Glucides (g) dont sucres (g)": "2.8",
+    "Protéines (g)": "7,3",
+    "Sel (g)": "1,3"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/chili-con-carne/"
   },
   {
    "code": "40013",
@@ -571,7 +1158,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/colombo-de-porc.jpg",
-   "page": 49
+   "page": 49,
+   "disponible": true,
+   "description": "Morceaux de viande de porc (tempe), marinés aux épices colombo, marqués au four puis cuisinés dans une sauce à base d'épices colombo, d'oignons, de dés de courgettes et d’aubergines, et de poivrons rouges. Le tout est parfumé grâce à la coriandre, une note citronnelle, et coloré avec du curcuma.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "536",
+    "Energie (kcal)": "128",
+    "Matières grasses (g)": "6,3",
+    "Matières grasses (g) dont acides gras saturés (g)": "2.3",
+    "Glucides (g)": "4,5",
+    "Glucides (g) dont sucres (g)": "1.3",
+    "Protéines (g)": "13",
+    "Sel (g)": "0,8"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/colombo-de-porc/"
   },
   {
    "code": "83443",
@@ -584,7 +1186,22 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/rougail-de-saucisses.jpg",
-   "page": 50
+   "page": 50,
+   "disponible": true,
+   "description": "Morceaux de saucisse fumée mijotés dans une sauce à base d'oignons émincés sués à l’huile d’olive et de tomate (concassée et petits dés). Le tout est relevé avec du piment fort.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "715",
+    "Energie (kcal)": "172",
+    "Matières grasses (g)": "13",
+    "Matières grasses (g) dont acides gras saturés (g)": "4.7",
+    "Glucides (g)": "4,1",
+    "Glucides (g) dont sucres (g)": "2.6",
+    "Protéines (g)": "9,9",
+    "Sel (g)": "1,5"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/rougail-de-saucisses-3/"
   },
   {
    "code": "41718",
@@ -597,7 +1214,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/riz-a-paella.jpg",
-   "page": 51
+   "page": 51,
+   "disponible": false
   },
   {
    "code": "84098",
@@ -610,7 +1228,8 @@
    "dlcJours": 14,
    "vegetarien": true,
    "photo": "/img/carte/ratatouille-a-la-provencale.jpg",
-   "page": 52
+   "page": 52,
+   "disponible": false
   },
   {
    "code": "20199",
@@ -623,7 +1242,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/semoule-aux-raisins-secs.jpg",
-   "page": 53
+   "page": 53,
+   "disponible": false
   },
   {
    "code": "85449",
@@ -636,7 +1256,8 @@
    "dlcJours": 14,
    "vegetarien": true,
    "photo": "/img/carte/legumes-tajine.jpg",
-   "page": 54
+   "page": 54,
+   "disponible": false
   },
   {
    "code": "22796",
@@ -649,7 +1270,22 @@
    "dlcJours": 14,
    "vegetarien": true,
    "photo": "/img/carte/nouilles-chinoises.jpg",
-   "page": 55
+   "page": 55,
+   "disponible": true,
+   "description": "Nouilles (farine de blé) agrémentées de champignons noirs et de poivrons rouges.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "813",
+    "Energie (kcal)": "194",
+    "Matières grasses (g)": "9.4",
+    "Matières grasses (g) dont acides gras saturés (g)": "1.0",
+    "Glucides (g)": "22",
+    "Glucides (g) dont sucres (g)": "1.1",
+    "Protéines (g)": "4.5",
+    "Sel (g)": "0.59"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/carte-nouvel-an-chinois/nouilles-chinoises-espri/"
   },
   {
    "code": "29771",
@@ -662,7 +1298,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/embeurree-de-pommes-de-terre-a-la-ciboulette.jpg",
-   "page": 56
+   "page": 56,
+   "disponible": false
   },
   {
    "code": "74492",
@@ -675,7 +1312,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/embeurree-de-pommes-de-terre-nature.jpg",
-   "page": 57
+   "page": 57,
+   "disponible": false
   },
   {
    "code": "51351",
@@ -688,7 +1326,13 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/risotto-parmesan-aop-et-champignons-de-paris.jpg",
-   "page": 58
+   "page": 58,
+   "disponible": true,
+   "description": "Riz Carnaroli cuisiné dans une sauce crémeuse à base de fond de volaille, d'échalotes hachées et de champignons de Paris émincés, le tout est assaisonné et agrémenté de parmesan râpé.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "18 jours",
+   "nutrition": {},
+   "fiche": "https://www.espri-restauration.fr/produits/la-gamme-vegetarienne/garnitures-cuisinees-vegetal/risotto-parmesan-champignons/"
   },
   {
    "code": "82774",
@@ -701,7 +1345,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/crozets-a-la-creme-et-aux-chanterelles.jpg",
-   "page": 59
+   "page": 59,
+   "disponible": false
   },
   {
    "code": "81457",
@@ -714,7 +1359,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/riz-nature.jpg",
-   "page": 60
+   "page": 60,
+   "disponible": false
   },
   {
    "code": "81460",
@@ -727,7 +1373,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/pates-farfalles-nature.jpg",
-   "page": 61
+   "page": 61,
+   "disponible": false
   },
   {
    "code": "81459",
@@ -740,7 +1387,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/ble-cuit-nature.jpg",
-   "page": 62
+   "page": 62,
+   "disponible": false
   },
   {
    "code": "83023",
@@ -753,7 +1401,20 @@
    "dlcJours": 12,
    "vegetarien": true,
    "photo": "/img/carte/lasagnes-aux-legumes.jpg",
-   "page": 63
+   "page": 63,
+   "disponible": true,
+   "description": "Lasagne composée de 5 couches fines de pâtes fraiches à la béchamel, d’une sauce riche en garniture de légumes à la provençale et d’emmental.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "12 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "483",
+    "Energie (kcal)": "115",
+    "Matières grasses (g)": "4,8",
+    "Glucides (g)": "13",
+    "Protéines (g)": "3,9",
+    "Sel (g)": "0,76"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/lasagnes-aux-legumes/"
   },
   {
    "code": "20082",
@@ -766,7 +1427,20 @@
    "dlcJours": 10,
    "vegetarien": false,
    "photo": "/img/carte/lasagnes-a-la-bolognaise.jpg",
-   "page": 64
+   "page": 64,
+   "disponible": true,
+   "description": "Couches successives de pâtes, de sauce bolognaise fabriquée à partir de viande bovine française et recouvertes par une béchamel. Le tout est parsemé de fromage.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "10 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "610",
+    "Energie (kcal)": "146",
+    "Matières grasses (g)": "7,5",
+    "Glucides (g)": "10",
+    "Protéines (g)": "8,5",
+    "Sel (g)": "1,1"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/lasagnes-a-la-bolognaise/"
   },
   {
    "code": "20081",
@@ -779,7 +1453,20 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/lasagnes-saumon-epinards.jpg",
-   "page": 65
+   "page": 65,
+   "disponible": true,
+   "description": "Couches successives de pâtes, de sauce au saumon et d'épinards recouvertes par une béchamel. Le tout est parsemé de fromage.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "10 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "524",
+    "Energie (kcal)": "125",
+    "Matières grasses (g)": "4,8",
+    "Glucides (g)": "13",
+    "Protéines (g)": "6,7",
+    "Sel (g)": "1,2"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/lasagnes-saumon-epinards/"
   },
   {
    "code": "22151",
@@ -792,7 +1479,20 @@
    "dlcJours": 10,
    "vegetarien": false,
    "photo": "/img/carte/tartiflette.jpg",
-   "page": 66
+   "page": 66,
+   "disponible": true,
+   "description": "Rondelles de pommes de terre agrémentées de lardons fumés et d’oignons cuisinés dans une sauce onctueuse élaborée à partir de lait et de Reblochon AOP.",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "10 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "647",
+    "Energie (kcal)": "155",
+    "Matières grasses (g)": "10",
+    "Glucides (g)": "8",
+    "Protéines (g)": "7,6",
+    "Sel (g)": "0,85"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/la-carte-automne-hiver/tartiflette-au-reblochon/"
   },
   {
    "code": "96167",
@@ -805,7 +1505,8 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/brandade-a-gratiner-de-morue-43-parmentiere.jpg",
-   "page": 67
+   "page": 67,
+   "disponible": false
   },
   {
    "code": "81416",
@@ -818,7 +1519,20 @@
    "dlcJours": 14,
    "vegetarien": false,
    "photo": "/img/carte/brandade-gratinee-de-morue-29-parmentiere-a-la-creme.jpg",
-   "page": 68
+   "page": 68,
+   "disponible": true,
+   "description": "Recette cuisinée à base de morue (29%) et d’une onctueuse purée à la crème fraîche.  transformée en France",
+   "conservation": "A conserver entre 0 et 4°C",
+   "dlcFournisseur": "14 jours (minimum réception client)",
+   "nutrition": {
+    "Energie (kJ)": "511",
+    "Energie (kcal)": "122",
+    "Matières grasses (g)": "5,2",
+    "Glucides (g)": "9,9",
+    "Protéines (g)": "8,2",
+    "Sel (g)": "1,0"
+   },
+   "fiche": "https://www.espri-restauration.fr/produits/plats-cuisines/gamme-permanente/brandade-gratinee-de-morue-parmentiere-a-la-creme/"
   }
  ]
 }

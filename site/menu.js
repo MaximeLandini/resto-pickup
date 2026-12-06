@@ -23,7 +23,7 @@
       var m = (w.jours[j] || {})[s]; if (!m || !m.plat) return;
       var ph = m.plat.photo, img = ph ? '<img src="' + esc(src(ph)) + '" alt="' + esc(m.plat.nom) + '" loading="lazy">' : '<div class="plate__label"><small>' + JN[j] + ", le " + s + "</small><b>" + esc(m.plat.nom) + "</b></div>";
       out.push('<figure class="dish" data-svc="' + s + '"><div class="plate' + (ph ? "" : " plate--menu") + '">' + img + '</div><figcaption><span class="dish__day"><img src="img/jour-' + j + '.svg" alt="" width="26" height="26">' + JN[j] + ", le " + s + "</span>" +
-        (ph ? '<span class="dish__name">' + esc(m.plat.nom) + "</span>" : "") + (m.dessert ? '<span class="dish__side">En dessert, ' + esc(lc(m.dessert.nom)) + ".</span>" : "") + '<span class="dish__alg">Allergènes : ' + esc(allerg(m)) + "</span></figcaption></figure>");
+        (ph ? '<span class="dish__name">' + esc(m.plat.nom) + "</span>" : "") + (m.dessert ? '<span class="dish__side">En dessert, ' + esc(lc(m.dessert.nom)) + ".</span>" : '<span class="dish__side">Avec un dessert, différent chaque jour.</span>') + '<span class="dish__alg">Allergènes : ' + esc(allerg(m)) + "</span></figcaption></figure>");
     });
     if (!out.length) return;
     box.innerHTML = out.join("");

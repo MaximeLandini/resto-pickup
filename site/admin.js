@@ -417,7 +417,7 @@
     $("c-n").textContent = CARTE.filter(function (p) { return p.choisi; }).length + " plat(s) coché(s) sur " + CARTE.length;
     $("c-grid").innerHTML = list.length ? list.map(function (p) {
       return '<li class="carte-i' + (p.choisi ? " is-on" : "") + '"><label><input type="checkbox" data-ccode="' + esc(p.code) + '"' + (p.choisi ? " checked" : "") + '><img src="' + esc(p.photo) + '" alt="" loading="lazy" width="320" height="320"><span class="carte-i__b"><small>' + esc(p.categorie) + (p.vegetarien ? " · végétarien" : "") + "</small><b>" + esc(p.nom) + "</b>" + (p.precision ? "<em>" + esc(p.precision) + "</em>" : "") +
-        '<span class="carte-i__m">' + (p.poidsPortion ? p.poidsPortion + " g la portion · " : "") + (p.portions ? p.portions + " portions · " : "") + "réf. " + esc(p.code) + "</span></span></label></li>";
+        '<span class="carte-i__m">' + (p.poidsPortion ? p.poidsPortion + " g la portion · " : "") + (p.portions ? p.portions + " portions · " : "") + "réf. " + esc(p.codeActuel || p.code) + "</span>" + (p.disponible ? "" : '<span class="carte-i__x">Absent du catalogue en ligne actuel : vérifier avec le fournisseur</span>') + "</span></label>" + (p.description ? '<details class="carte-i__d"><summary>Description et valeurs</summary><p>' + esc(p.description) + "</p>" + (p.nutrition && p.nutrition["Energie (kcal)"] ? "<p>Pour 100 g : " + esc(p.nutrition["Energie (kcal)"]) + " kcal, protéines " + esc(p.nutrition["Protéines (g)"] || "") + " g, sel " + esc(p.nutrition["Sel (g)"] || "") + " g</p>" : "") + "</details>" : "") + "</li>";
     }).join("") : '<li class="muted">Aucun plat ne correspond.</li>';
     $$("[data-ccode]").forEach(function (cb) { cb.addEventListener("change", function () {
       var p = CARTE.filter(function (x) { return x.code === cb.dataset.ccode; })[0]; cb.disabled = true;
@@ -450,7 +450,7 @@
         var rows = [1, 2, 3, 4, 5, 6, 7].map(function (j) {
           var jj = (m.jours || {})[j] || {};
           return "<tr><th>" + JL[j] + "<small>" + new Date(plusD(w, j - 1) + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + "</small></th>" + ["midi", "soir"].map(function (s) { var x = jj[s] || {};
-            return '<td><select data-w="' + w + '" data-j="' + j + '" data-s="' + s + '" data-t="plat" aria-label="Plat ' + JL[j] + " " + s + '">' + recOpts("plat", x.plat) + '</select><select data-w="' + w + '" data-j="' + j + '" data-s="' + s + '" data-t="dessert" aria-label="Dessert ' + JL[j] + " " + s + '">' + recOpts("dessert", x.dessert) + "</select></td>"; }).join("") + "</tr>";
+            return '<td><select data-w="' + w + '" data-j="' + j + '" data-s="' + s + '" data-t="plat" aria-label="Plat ' + JL[j] + " " + s + '">' + recOpts("plat", x.plat) + '</select><select data-w="' + w + '" data-j="' + j + '" data-s="' + s + '" data-t="dessert" aria-label="Dessert ' + JL[j] + " " + s + '">' + recOpts("dessert", x.dessert).replace('<option value="">—</option>', '<option value="">Dessert du jour</option>') + "</select></td>"; }).join("") + "</tr>";
         }).join("");
         return '<article class="card mweek" data-week="' + w + '"><header class="mweek__h"><h2>Semaine du ' + new Date(w + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + " au " + new Date(end + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + "</h2>" +
           '<span class="pill pill--' + (m.publie ? "ok" : "warn") + '">' + (m.publie ? "Publiée" : "Brouillon") + "</span></header>" +
@@ -463,7 +463,7 @@
   }
   function saveWeek(w, publie) {
     var jours = {}, vides = 0;
-    $$('select[data-w="' + w + '"]').forEach(function (sel) { var j = sel.dataset.j, s = sel.dataset.s; jours[j] = jours[j] || {}; jours[j][s] = jours[j][s] || {}; jours[j][s][sel.dataset.t] = sel.value; if (!sel.value) vides++; });
+    $$('select[data-w="' + w + '"]').forEach(function (sel) { var j = sel.dataset.j, s = sel.dataset.s; jours[j] = jours[j] || {}; jours[j][s] = jours[j][s] || {}; jours[j][s][sel.dataset.t] = sel.value; if (!sel.value && sel.dataset.t === "plat") vides++; });
     if (publie && vides && !confirm(vides + " case(s) vide(s) dans cette semaine. Publier quand même ?")) return;
     call("menu_save", { semaine: w, jours: jours, publie: publie }).then(function () { $("ms-" + w).textContent = publie ? "Publiée : visible sur le site et dans l'espace client." : "Brouillon enregistré."; var pl = document.querySelector('[data-week="' + w + '"] .pill'); if (pl) { pl.className = "pill pill--" + (publie ? "ok" : "warn"); pl.textContent = publie ? "Publiée" : "Brouillon"; } })
       .catch(function (e) { $("ms-" + w).textContent = e.message; });

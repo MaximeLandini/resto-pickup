@@ -2190,13 +2190,13 @@
         "midi": {
           "entree": "Carottes râpées au citron",
           "plat": "Blanquette de veau",
-          "dessert": "Crème vanille",
+          "dessert": "",
           "photo": "img/plats/lundi-midi.jpg"
         },
         "soir": {
           "entree": "Velouté de potiron",
           "plat": "Brandade de morue gratinée",
-          "dessert": "Compote pomme poire",
+          "dessert": "",
           "photo": "img/plats/lundi-soir.jpg"
         },
         "ton": "t1"
@@ -2206,13 +2206,13 @@
         "midi": {
           "entree": "Œuf mimosa",
           "plat": "Bœuf bourguignon",
-          "dessert": "Tarte aux pommes",
+          "dessert": "",
           "photo": "img/plats/mardi-midi.jpg"
         },
         "soir": {
           "entree": "Salade de lentilles",
           "plat": "Lasagnes à la bolognaise",
-          "dessert": "Yaourt aux fruits",
+          "dessert": "",
           "photo": "img/plats/mardi-soir.jpg"
         },
         "ton": "t2"
@@ -2222,13 +2222,13 @@
         "midi": {
           "entree": "Betteraves vinaigrette",
           "plat": "Coq au vin",
-          "dessert": "Riz au lait",
+          "dessert": "",
           "photo": "img/plats/mercredi-midi.jpg"
         },
         "soir": {
           "entree": "Soupe de légumes",
           "plat": "Paupiette de saumon au beurre citron",
-          "dessert": "Poire au sirop",
+          "dessert": "",
           "photo": "img/plats/mercredi-soir.jpg"
         },
         "ton": "t3"
@@ -2238,13 +2238,13 @@
         "midi": {
           "entree": "Céleri rémoulade",
           "plat": "Sauté de porc à la moutarde",
-          "dessert": "Flan pâtissier",
+          "dessert": "",
           "photo": "img/plats/jeudi-midi.jpg"
         },
         "soir": {
           "entree": "Taboulé",
           "plat": "Quenelle de brochet sauce safranée",
-          "dessert": "Mousse au chocolat",
+          "dessert": "",
           "photo": "img/plats/jeudi-soir.jpg"
         },
         "ton": "t4"
@@ -2254,13 +2254,13 @@
         "midi": {
           "entree": "Pâté de campagne, cornichons",
           "plat": "Poulet basquaise",
-          "dessert": "Clafoutis aux cerises",
+          "dessert": "",
           "photo": "img/plats/vendredi-midi.jpg"
         },
         "soir": {
           "entree": "Velouté de poireaux",
           "plat": "Tartiflette",
-          "dessert": "Fromage blanc",
+          "dessert": "",
           "photo": "img/plats/vendredi-soir.jpg"
         },
         "ton": "t2"
@@ -2270,13 +2270,13 @@
         "midi": {
           "entree": "Salade piémontaise",
           "plat": "Navarin d'agneau printanier",
-          "dessert": "Île flottante",
+          "dessert": "",
           "photo": "img/plats/samedi-midi.jpg"
         },
         "soir": {
           "entree": "Soupe à l'oignon",
           "plat": "Paupiette de veau aux champignons",
-          "dessert": "Compote de pommes",
+          "dessert": "",
           "photo": "img/plats/samedi-soir.jpg"
         },
         "ton": "t1"
@@ -2286,13 +2286,13 @@
         "midi": {
           "entree": "Terrine de saumon",
           "plat": "Souris d'agneau confite 7 heures",
-          "dessert": "Fondant au chocolat",
+          "dessert": "",
           "photo": "img/plats/dimanche-midi.jpg"
         },
         "soir": {
           "entree": "Bouillon de volaille",
           "plat": "Fricassée de poulet aux herbes",
-          "dessert": "Crème caramel",
+          "dessert": "",
           "photo": "img/plats/dimanche-soir.jpg"
         },
         "ton": "t3"
