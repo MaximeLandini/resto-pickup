@@ -186,12 +186,89 @@ def plans():
                    f'<ul>{"".join(f"<li>{x}</li>" for x in feats)}</ul><a class="btn {bcls} btn--lg" href="commander.html#f-{f}-1">{cta}</a></article>')
     return "".join(out)
 
+# Pages villes enrichies (contenu local propre, faits vérifiés sur les sites officiels le 06/12/2026).
+# Elles remplacent la page commune générique et restent indexées.
+CITY = {
+  "Laval": {
+    "slug": "portage-repas-laval.html",
+    "titre": "Portage de repas à domicile à Laval (53) | Resto Pickup",
+    "desc": "Portage de repas à Laval : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS de Laval et aides en Mayenne.",
+    "lead": "Resto Pickup livre Laval et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de Laval propose aussi un portage de repas aux Lavallois, de 7,27 € à 12 € le repas selon les ressources.",
+    "ccas_nom": "CCAS de Laval",
+    "ccas": [
+      ("Pour qui", "Lavallois de plus de 60 ans, personnes handicapées de moins de 60 ans, personnes fragilisées quel que soit leur âge (sortie d'hôpital par exemple)"),
+      ("Prix par repas", "12 € plein tarif ; de 7,27 € à 10,86 € en tarif aidé selon les ressources (barème au 1er mars 2025)"),
+      ("Contenu du repas", "Potage, entrée, plat, fromage et/ou dessert, pain"),
+      ("Régimes", "Sans sel ajouté, sans sucre ajouté, sans porc"),
+      ("Livraison", "Du lundi au vendredi, en véhicule réfrigéré ; repas assurés 7 jours sur 7"),
+      ("Contact", "Service autonomie aide et soins à domicile, 22 place Albert Jacquard, 02 43 49 47 30"),
+    ],
+    "rp": [
+      ("Pour qui", "Tout le monde, à Laval et dans les communes livrées autour"),
+      ("Prix par repas", "11,99 € plus la livraison, soit 14,13 € par repas pour 5 dîners par semaine"),
+      ("Contenu du repas", "Un plat et son dessert ; un menu unique par semaine"),
+      ("Régimes", "Aucun : pas de version sans sel, diabétique ou mixée"),
+      ("Livraison", "Une fois par semaine, le jeudi, remise en main propre"),
+      ("Contact", "En ligne ou au 06 60 68 05 07, depuis n'importe où"),
+    ],
+    "aides": "<p><b>Maison départementale de l'autonomie de la Mayenne</b> : Centre Jean Monnet, 12 quai de Bootz, 53000 Laval, 02 43 67 75 77. Elle regroupe les services pour les personnes âgées et les CLIC, et aide à remplir la demande d'APA.</p><p><b>APA à domicile</b> : à partir de 60 ans, pour une perte d'autonomie évaluée en GIR 1 à 4. Selon le règlement départemental d'aide sociale de la Mayenne, l'APA peut couvrir le portage à hauteur de 1 € par repas livré ; le repas lui-même n'est pas pris en charge. La demande se fait sur demande-autonomie.gouv.fr ou sur formulaire papier.</p><p>Les repas de Resto Pickup n'ouvrent droit ni à l'APA, ni à l'aide sociale, ni au crédit d'impôt.</p>",
+    "faq": [
+      ("Le CCAS de Laval livre-t-il des repas à domicile ?", "Oui. Le CCAS de Laval livre du lundi au vendredi les Lavallois de plus de 60 ans, les personnes handicapées et les personnes fragilisées, avec des repas pour 7 jours sur 7. Contact : 02 43 49 47 30."),
+      ("Qui peut m'aider à financer le portage de repas en Mayenne ?", "La Maison départementale de l'autonomie, à Laval (02 43 67 75 77), renseigne sur l'APA à domicile, qui peut couvrir le portage à hauteur de 1 € par repas livré (le repas lui-même n'est pas pris en charge). Les repas de Resto Pickup n'ouvrent pas droit à cette aide."),
+    ],
+    "sources": [
+      ("Livret d'accueil aide et soins à domicile 2026, CCAS de Laval", "https://www.laval.fr/fileadmin/documents/CCAS/Plaquettes/2026/livret_accueil_et_soins_a%CC%80_domicile_HD.pdf"),
+      ("Grille tarifaire du maintien à domicile au 1er mars 2025, CCAS de Laval", "https://www.laval.fr/fileadmin/documents/CCAS/grille_tarifaire_MAD_2025-1.pdf"),
+      ("Aides et soins à domicile, Ville de Laval", "https://www.laval.fr/au-quotidien/solidarite-ccas/centre-communal-daction-sociale-ccas/aides-et-soins-a-domicile"),
+      ("Mes droits et démarches, Maison départementale de l'autonomie de la Mayenne", "https://mda.lamayenne.fr/personnes-agees/mes-droits-et-demarches/"),
+      ("Règlement départemental d'aide sociale de la Mayenne (art. 82 à 84 et 105)", "https://mda.lamayenne.fr/wp-content/uploads/2024/02/Reglement_departemental_aide_sociale.pdf"),
+    ],
+  },
+  "Alençon": {
+    "slug": "portage-repas-alencon.html",
+    "titre": "Portage de repas à domicile à Alençon (61) | Resto Pickup",
+    "desc": "Portage de repas à Alençon : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS d'Alençon et aides dans l'Orne.",
+    "lead": "Resto Pickup livre Alençon et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine, de 7,61 € à 10,06 € le plateau en menu normal, selon les revenus.",
+    "ccas_nom": "CCAS d'Alençon",
+    "ccas": [
+      ("Pour qui", "Habitants de la Communauté urbaine d'Alençon de plus de 60 ans, ou dont l'état de santé ne permet plus de cuisiner ; une semaine minimum"),
+      ("Prix par repas", "Menu normal, livraison comprise : à Alençon de 7,61 € à 10,06 €, dans les autres communes de la Communauté urbaine de 8,50 € à 10,06 €, selon les revenus (tarifs au 1er juillet 2026)"),
+      ("Contenu du repas", "Potage, entrée, plat et légumes, salade, fromage, dessert, pain"),
+      ("Régimes", "Menu normal ou régime (sans sel, sans sucre…)"),
+      ("Livraison", "Le matin, les lundis, mardis, jeudis et vendredis ; repas jusqu'à 7 jours sur 7"),
+      ("Contact", "Maison des Solidarités, 24 place de la Halle au Blé, 02 33 32 41 11"),
+    ],
+    "rp": [
+      ("Pour qui", "Tout le monde, à Alençon et dans les communes livrées autour"),
+      ("Prix par repas", "11,99 € plus la livraison, soit 14,13 € par repas pour 5 dîners par semaine"),
+      ("Contenu du repas", "Un plat et son dessert ; un menu unique par semaine"),
+      ("Régimes", "Aucun : pas de version sans sel, diabétique ou mixée"),
+      ("Livraison", "Une fois par semaine, le jeudi, remise en main propre"),
+      ("Contact", "En ligne ou au 06 60 68 05 07, depuis n'importe où"),
+    ],
+    "aides": "<p><b>CLIC de l'Orne, bureau d'Alençon</b> : Maison des Solidarités, 24 place de la Halle au Blé, 61000 Alençon, 02 33 29 01 14. Il informe notamment sur le portage de repas et les aides.</p><p><b>APA à domicile</b> : à partir de 60 ans, pour une perte d'autonomie évaluée en GIR 1 à 4, quel que soit le niveau de ressources. Selon le Département de l'Orne, elle peut financer des frais comme le portage de repas. Le formulaire se retire en mairie, au CCAS, au Conseil départemental ou au CLIC.</p><p>Les repas de Resto Pickup n'ouvrent droit ni à l'APA, ni à l'aide sociale, ni au crédit d'impôt.</p>",
+    "faq": [
+      ("Le CCAS d'Alençon livre-t-il des repas à domicile ?", "Oui. Le CCAS d'Alençon livre les habitants de la Communauté urbaine de plus de 60 ans, ou qui ne peuvent plus cuisiner, les lundis, mardis, jeudis et vendredis, avec des repas jusqu'à 7 jours sur 7. Contact : 02 33 32 41 11."),
+      ("Qui peut m'aider à financer le portage de repas dans l'Orne ?", "Le CLIC de l'Orne, bureau d'Alençon (02 33 29 01 14), renseigne sur l'APA à domicile, que le Département présente comme pouvant financer le portage de repas. Les repas de Resto Pickup n'ouvrent pas droit à cette aide."),
+    ],
+    "sources": [
+      ("Seniors, portage de repas, Communauté urbaine d'Alençon", "https://www.cu-alencon.fr/services/solidarite/seniors/"),
+      ("Tarifs du portage de repas au 1er juillet 2026, Communauté urbaine d'Alençon", "https://www.cu-alencon.fr/app/uploads/2026/08/tarif-portage-26.pdf"),
+      ("Règlement intérieur du portage de repas à domicile 2026, Communauté urbaine d'Alençon", "https://www.cu-alencon.fr/app/uploads/2026/08/2026-Reglement-interieur-du-portage-de-repas-a-domicile.pdf"),
+      ("Vivre à domicile, Département de l'Orne", "https://www.orne.fr/services/seniors/vie-domicile-senior"),
+      ("CLIC de l'Orne, Département de l'Orne", "https://www.orne.fr/services/seniors/centre-local-dinformation-et-de-coordination"),
+    ],
+  },
+}
+
 def zonecards():
     out = []
     for z in D["zones"]:
         names = sorted({c[0] for c in z["communes"]})
         out.append(f'<article class="zcard"><img src="img/jour-{z["jour"]}.svg" alt="Assiette du {z["jourNom"]}" width="72" height="72"><span class="day-pill">Livré le {z["jourNom"]}</span><h3>{E(z["nom"])}</h3><span></span>'
-                   f'<p class="towns">{E(", ".join(names))}.</p><a href="{z["page"]}">Portage de repas : {E(z["nom"])}</a></article>')
+                   f'<p class="towns">{E(", ".join(names))}.</p>'
+                   + (lambda bl: f'<p class="zcard__big">Villes : {bl}</p>' if bl else "")(" · ".join(f'<a href="{CITY[n]["slug"]}">{E(n)}</a>' for n in CITY if any(c[0] == n for c in z["communes"])))
+                   + f'<a href="{z["page"]}">Portage de repas : {E(z["nom"])}</a></article>')
     return "".join(out)
 
 COORDS = json.load(open(os.path.join(ROOT, "coords.json"), encoding="utf-8"))
@@ -247,7 +324,9 @@ def zonedays():
     for z in D["zones"]:
         names = sorted({c[0] for c in z["communes"]})
         out.append(f'<details class="zd"><summary><img src="img/jour-{z["jour"]}.svg" alt="" width="44" height="44"><span><b>{E(z["nom"])}</b>Livré le {z["jourNom"]}, {len(names)} communes</span></summary>'
-                   f'<p class="zd__list">{E(", ".join(names))}.</p><a href="{z["page"]}">Tout sur la livraison : {E(z["nom"])}</a></details>')
+                   f'<p class="zd__list">{E(", ".join(names))}.</p>'
+                   + "".join(f'<a href="{CITY[n]["slug"]}">Portage de repas à {E(n)}</a><br>' for n in CITY if n in names)
+                   + f'<a href="{z["page"]}">Tout sur la livraison : {E(z["nom"])}</a></details>')
     return "".join(out)
 
 def towns(z):
@@ -347,7 +426,7 @@ def footer(slug=""):
     </div>
     <div class="foot__grid">
       <div><img class="foot__logo" src="img/logo-blanc.svg" alt="Resto Pickup" width="170" height="106"><p>Livraison hebdomadaire de repas complets de qualité traiteur, à domicile, en Sarthe, en Mayenne et dans l'Orne. Pour vous, ou pour un parent.</p></div>
-      <div><h2>Nous livrons</h2><ul class="foot__zones">{zl}</ul></div>
+      <div><h2>Nous livrons</h2><ul class="foot__zones">{zl}</ul><p class="foot__cities">""" + " · ".join(f'<a href="{v["slug"]}">Portage de repas à {E(k)}</a>' for k, v in CITY.items()) + """</p></div>
       <div><h2>Pratique</h2><ul><li><a href="./#menu">Le menu de la semaine</a></li><li><a href="./#carton">Comment ça marche</a></li><li><a href="repas-domicile-parent-age.html">Commander pour un parent</a></li><li><a href="offrir-des-repas.html">Offrir des repas</a></li><li><a href="professionnels-partenaires.html">Professionnels et partenaires</a></li><li><a href="communes-livrees.html">Toutes les communes livrées</a></li><li><a href="guides.html">Guides pratiques</a></li><li><a href="./#questions">Questions fréquentes</a></li></ul></div>
       <div><h2>Votre compte</h2><ul><li><a href="mon-compte.html">Mon espace client</a></li><li><a href="mon-compte.html">Signaler une absence</a></li><li><a href="mon-compte.html">Mes factures</a></li><li>E-mail : {E(D['email'])}</li></ul></div>
     </div>
@@ -395,7 +474,8 @@ def crumbs_html(items):
 # ---------- Pages par commune (SEO local : l'aidant cherche la commune de son parent) ----------
 import unicodedata
 DEPT = {"72": "Sarthe", "53": "Mayenne", "61": "Orne"}
-HUBS = {"Le Mans": "portage-repas-le-mans.html", "Loué": "portage-repas-loue.html", "Laval": "portage-repas-laval-alencon.html"}
+HUBS = {"Le Mans": "portage-repas-le-mans.html", "Loué": "portage-repas-loue.html"}
+
 BIG = {"Le Mans": "72181", "Laval": "53130", "Alençon": "61001", "Sablé-sur-Sarthe": "72264", "Mayenne": "53147", "Château-Gontier-sur-Mayenne": "53062", "Évron": "53097"}
 CENT = {}
 for _c in GEO["communes"]:
@@ -415,6 +495,7 @@ _names = {}
 for c in COMMUNES.values(): _names[c["nom"]] = _names.get(c["nom"], 0) + 1
 for c in COMMUNES.values():
     c["page"] = HUBS.get(c["nom"]) if c["dept"] in ("72", "53") and c["nom"] in HUBS else "repas-domicile-" + slugify(c["nom"]) + ("-" + c["dept"] if _names[c["nom"]] > 1 else "") + ".html"
+    if c["nom"] in CITY and c["code"] == BIG.get(c["nom"]): c["page"] = CITY[c["nom"]]["slug"]
     c["xy"] = CENT.get(c["code"])
 # Pages communes indexables : seulement celles dont le contenu local est réellement propre (clé "communesIndexees"
 # de data.json). Les autres restent en ligne pour les visiteurs mais en noindex, follow et hors sitemap :
@@ -452,19 +533,31 @@ def a_(n):
     if n.startswith("Les "): return "aux " + n[4:]
     return "à " + n
 
+def city_block(cy, n):
+    rows = "".join(f"<tr><th>{E(a)}</th><td>{E(b)}</td><td>{E(r)}</td></tr>" for (a, b), (_, r) in zip(cy["ccas"], cy["rp"]))
+    return f"""<section class="section"><div class="wrap prose">
+  <h2>Les solutions de portage de repas {E(a_(n))}</h2>
+  <div class="tbl-wrap"><table class="cmp"><thead><tr><th></th><th>{E(cy["ccas_nom"])}</th><th>Resto Pickup</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <p>Les deux repas n'ont pas la même composition : comparez à contenu équivalent. Si votre parent remplit les conditions du service municipal ou suit un régime prescrit, ce service est souvent le plus adapté et le moins cher, surtout avec une aide. Resto Pickup se justifie plutôt pour une personne qui n'entre pas dans ces conditions, qui vit dans une commune voisine, qui préfère une seule livraison par semaine sans engagement, ou quand un enfant organise tout à distance.</p>
+  <h2>Les aides, et à qui s'adresser</h2>
+  {cy["aides"]}
+</div></section>"""
+
 def commune_page(c):
     z, n, dep = c["zone"], c["nom"], DEPT.get(c["dept"], "")
     cps = ", ".join(sorted(c["cps"]))
-    nb = neighbours(c)
+    cy = CITY.get(c["nom"]) if c["page"] in {v["slug"] for v in CITY.values()} else None
+    nb = neighbours(c, 12 if cy else 8)
     big = nearest_big(c)
     loc = f"à {round(big[1])} km de {big[0]}" if big and big[1] >= 3 and n not in BIG else ""
-    veille = ["", "vendredi", "samedi", "dimanche", "lundi", "mardi", "mercredi", "jeudi"][(z["jour"] - D["delaiCommandeJours"] - 1) % 7 + 1]
+    veille = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"][(z["jour"] - D["delaiCommandeJours"] - 1) % 7 + 1]
     faq = [
         (f"Livrez-vous des repas à domicile {a_(n)} ?", f"Oui. Resto Pickup livre {n} ({cps}, {dep}) chaque {z['jourNom']}, en camion réfrigéré. Tous les repas de la semaine sont remis en main propre en une seule fois."),
         (f"Combien coûte le portage de repas {a_(n)} ?", f"{eur(P)} le repas, plat et dessert. La livraison coûte {eur(LPR)} par repas, avec un minimum de {eur(LMIN)} et jamais plus de {eur(LMAX)} par semaine. Par exemple, 5 soirs par semaine reviennent à {eur(tot(5))}, livraison comprise."),
         (f"J'habite loin, puis-je commander pour mon parent {a_(n)} ?", f"Oui, c'est le cas de beaucoup de nos clients. Vous commandez et payez en ligne ou par téléphone depuis n'importe où en France, les repas sont livrés chez votre parent {a_(n)}, et les factures arrivent chez vous. Si personne n'ouvre, le livreur appelle votre parent, puis vous."),
         (f"Quand commander pour une livraison {a_(n)} ?", f"Au plus tard {D['delaiCommandeJours']} jours avant le {z['jourNom']}, soit le {veille} précédent. Ensuite, la livraison a lieu chaque {z['jourNom']} sans rien refaire."),
     ]
+    if cy: faq = faq[:2] + cy["faq"] + faq[2:]
     near = "".join(f'<li><a href="{x["page"]}">{E(x["nom"])}</a> <small>{round(km(c["xy"], x["xy"]))} km</small></li>' for x in nb)
     day = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"][z["jour"]]
     body = f"""{crumbs_html([("Accueil", ""), (z["nom"], z["page"]), (n, c["page"])])}
@@ -472,7 +565,7 @@ def commune_page(c):
   <div class="stack">
     <p class="eyebrow">{E(dep)} · {E(cps)}{(" · " + E(loc)) if loc else ""}</p>
     <h1>Portage de repas à domicile {E(a_(n))}</h1>
-    <p class="lead">Chaque {day}, notre camion réfrigéré passe {E(a_(n))} et remet en main propre tous les repas de la semaine : un plat et son dessert, à réchauffer en quelques minutes au micro-ondes. Pour vous, ou pour votre père ou votre mère.</p>
+    <p class="lead">{E(cy["lead"]) if cy else f"Chaque {day}, notre camion réfrigéré passe {E(a_(n))} et remet en main propre tous les repas de la semaine : un plat et son dessert, à réchauffer en quelques minutes au micro-ondes. Pour vous, ou pour votre père ou votre mère."}</p>
     <div class="row"><a class="btn btn--main btn--lg" href="{cmd_link(c)}">Commander pour {E(n)}</a><button type="button" class="btn btn--ghost btn--lg" data-rappel="parent">On vous rappelle</button></div>
   </div>
   <ul class="cm-facts">
@@ -482,10 +575,11 @@ def commune_page(c):
     <li><span>Livraison</span><b>{eur(LMAX)} max. par semaine</b></li>
   </ul>
 </div></section>
+{city_block(cy, n) if cy else ""}
 <section class="section section--sunk"><div class="wrap cm-grid">
   <div class="prose">
     <h2>Votre parent vit {E(a_(n))}, vous non ?</h2>
-    <p>Vous habitez à Paris, Nantes, Lyon, Marseille ou à l'étranger, et vous voulez que votre parent mange bien chez lui, {E(a_(n))}. Vous commandez en ligne ou au {E(D['tel'])}, vous payez à distance, et nous livrons. Les factures arrivent chez vous, le menu de la semaine aussi.</p>
+    <p>Vous habitez à Paris, Nantes, Lyon, Marseille ou à l'étranger, et vous voulez que votre parent ait de bons repas chez lui, {E(a_(n))}. Vous commandez en ligne ou au {E(D['tel'])}, vous payez à distance, et nous livrons. Les factures arrivent chez vous, le menu de la semaine aussi.</p>
     <p>Le livreur sonne et remet le carton en main propre, jamais devant la porte. Il range les repas au frigo si on le lui demande. Si personne n'ouvre, il appelle votre parent, puis vous.</p>
     <h2>Ce qui est livré {E(a_(n))}</h2>
     <ul><li><b>Vous choisissez</b> le midi, le soir ou les deux, de 2 à 7 jours par semaine, ou un jour sur deux.</li><li><b>Une barquette par repas</b>, avec le jour écrit dessus.</li><li><b>Sans engagement</b> : pause pendant une hospitalisation, arrêt d'un simple appel.</li></ul>
@@ -497,11 +591,14 @@ def commune_page(c):
 <section class="section"><div class="wrap prose">
   <h2>Questions sur la livraison {E(a_(n))}</h2>
   <div class="faq" style="margin-top:0">{faq_html(faq)}</div>
+  {("<h2>Sources</h2><ul class=\"sources\">" + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(l)}</a></li>' for l, u in cy["sources"]) + "</ul><p class=\"small\">Informations sur les services publics vérifiées le 6 décembre 2026 sur les sites officiels.</p>") if cy else ""}
 </div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>Commander pour {E(n)}</h2><p>Une personne vous répond du lundi au vendredi.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>"""
     title = f"Portage de repas à domicile {a_(n)} ({c['cps'][0]}) | Resto Pickup"
     if len(title) > 62: title = f"Portage de repas {a_(n)} ({c['cps'][0]}) | Resto Pickup"
+    if cy: title = cy["titre"]
     desc = f"Repas livrés à domicile {a_(n)} ({dep}) chaque {day} : plat et dessert de qualité traiteur, {eur(P)} le repas, livraison {eur(LMAX)} max. par semaine. Idéal pour un parent âgé, commande possible à distance."
+    if cy: desc = cy["desc"]
     svc = {"@type": "Service", "name": f"Portage de repas à domicile {a_(n)}", "serviceType": "Livraison de repas à domicile", "provider": {"@id": D["site"] + "/#entreprise"},
            "areaServed": {"@type": "City", "name": n, "address": {"@type": "PostalAddress", "postalCode": c["cps"][0], "addressRegion": dep, "addressCountry": "FR"}},
            "offers": {"@type": "Offer", "price": f"{P:.2f}", "priceCurrency": "EUR", "description": "Repas (plat et dessert), livraison en sus plafonnée à 15 € par semaine"}}
@@ -553,17 +650,19 @@ o.textContent=q?(k?k+(k>1?' communes trouvées':' commune trouvée'):'Commune in
 
 def zone_page(z):
     first = [c[0] for c in z["communes"]][0]
+    if first in CITY:  # la ville a sa page : la page zone vise les autres communes de la tournée
+        first = next((n for n in BIG if n not in CITY and any(c[0] == n for c in z["communes"])), first)
     names = sorted({c[0] for c in z["communes"]})
     faq = [
         (f"Livrez-vous les repas à domicile {a_(first)} ?", f"Oui. Nous livrons {first} et {len(names)-1} communes autour chaque {z['jourNom']}, en camion réfrigéré, avec tous les repas de la semaine."),
         (f"Quel est le prix du portage de repas {a_(first)} ?", f"{eur(P)} le repas, plat et dessert, plus la livraison : {eur(LPR)} par repas, plafonnée à {eur(LMAX)} par semaine. Vous choisissez le nombre de repas par semaine, midi, soir ou les deux."),
         (f"Jusqu'à quand commander pour être livré ce {z['jourNom']} ?", f"Commandez au moins {D['delaiCommandeJours']} jours avant le {z['jourNom']}. Au-delà, la première livraison a lieu le {z['jourNom']} suivant."),
     ]
-    bigs = [c for c in COMMUNES.values() if c["zone"] is z and c["nom"] in BIG and c["nom"] != first]
+    bigs = [c for c in COMMUNES.values() if c["zone"] is z and c["nom"] in BIG and c["nom"] != first and c["nom"] not in CITY]
     if bigs:
         lst = ", ".join(c["nom"] for c in bigs[:-1]) + (" et " if len(bigs) > 1 else "") + bigs[-1]["nom"]
         faq.insert(1, (f"Livrez-vous aussi {lst} ?", f"Oui. {lst} {'sont livrées' if len(bigs) > 1 else 'est livrée'} chaque {z['jourNom']}, avec les communes autour. Chaque commune a sa page avec son jour de livraison et le lien pour commander."))
-    biglinks = " · ".join(f'<a href="{c["page"]}">{E(c["nom"])}</a>' for c in bigs)
+    biglinks = " · ".join([f'<a href="{CITY[n]["slug"]}">Portage de repas à {E(n)}</a>' for n in CITY if any(c[0] == n for c in z["communes"])] + [f'<a href="{c["page"]}">{E(c["nom"])}</a>' for c in bigs])
     body = f"""{crumbs_html([("Accueil", ""), (z["nom"], z["page"])])}
 <section class="section" style="padding-top:1.5rem"><div class="wrap split">
   <div class="stack">
@@ -595,6 +694,7 @@ def zone_page(z):
 </div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>Commander par téléphone</h2><p>Du lundi au vendredi.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>"""
     title = f"Portage de repas à domicile : {z['nom']} | Resto Pickup"
+    if any(c[0] in CITY for c in z["communes"]): title = "Portage de repas en Mayenne et dans l'Orne | Resto Pickup"
     desc = f"Livraison de repas à domicile {a_(first)} et {len(names)-1} communes autour, chaque {z['jourNom']}. Plat et dessert de qualité traiteur, {eur(P)} le repas, livraison plafonnée à {eur(LMAX)} par semaine. Sans engagement."
     svc = {"@type": "Service", "name": f"Portage de repas à domicile : {z['nom']}", "serviceType": "Livraison de repas à domicile", "provider": {"@id": D["site"] + "/#entreprise"},
            "areaServed": [{"@type": "City", "name": n} for n in names],
@@ -849,12 +949,33 @@ def head_bits(slug, title, desc, ld):
 
 SCRIPTS = '<script src="config.js"></script>\n<script src="contact.js"></script>\n<script src="app.js"></script>\n<script src="week.js"></script>\n<script src="addr.js"></script>\n<script src="menu.js"></script>\n<script src="account.js"></script>\n<script src="zones.js"></script>\n<script src="offrir.js"></script>\n<script src="equipe.js"></script>'
 
+def label_tables(html):
+    # Tableaux comparatifs empilés sur mobile : chaque cellule reçoit l'intitulé de sa colonne (data-label)
+    def one(m):
+        t = m.group(0)
+        if "cmp--num" in t.split(">", 1)[0]: return t
+        hm = re.search(r"<thead>(.*?)</thead>", t, re.S)
+        if not hm: return t
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", hm.group(1), re.S)]
+        def row(r):
+            i = [-1]
+            def cell(c):
+                i[0] += 1
+                if c.group(1) == "td" and i[0] < len(heads) and heads[i[0]] and "data-label" not in c.group(0):
+                    return f'<td data-label="{E(heads[i[0]])}"'
+                return c.group(0)
+            return re.sub(r"<(td|th)(?=[\s>])", cell, r.group(0))
+        body = re.sub(r"<tr>.*?</tr>", row, t.split("</thead>", 1)[1], flags=re.S)
+        return t.split("</thead>", 1)[0] + "</thead>" + body
+    return re.sub(r'<table class="cmp[^"]*">.*?</table>', one, html, flags=re.S)
+
 def main():
     os.makedirs(SITE, exist_ok=True); os.makedirs(ART, exist_ok=True)
     GU = load_guides()
-    pages = [index_page(), commander_page(), compte_page()] + [zone_page(z) for z in D["zones"]] + [parent_page(), gift_page(), pro_page(), equipe_page(), admin_page(), legal_page(), cgv_page(), privacy_page(), communes_index_page()] + [commune_page(c) for c in COMMUNES.values() if c["page"].startswith("repas-domicile-")]
+    pages = [index_page(), commander_page(), compte_page()] + [zone_page(z) for z in D["zones"]] + [parent_page(), gift_page(), pro_page(), equipe_page(), admin_page(), legal_page(), cgv_page(), privacy_page(), communes_index_page()] + [commune_page(c) for c in COMMUNES.values() if c["page"].startswith("repas-domicile-") or c["page"] in {v["slug"] for v in CITY.values()}]
     if GU: pages += [guides_index(GU)] + [guide_page(g, GU) for g in GU]
     for slug, title, desc, body, ld in pages:
+        body = label_tables(body)
         hdr = fill(HEADER)
         if slug in ("commander.html", "equipe.html"): hdr = hdr.replace('class="top"', 'class="top top--slim"')
         content = fill(body) if slug == "admin.html" else hdr + fill(body) + footer(slug)
@@ -930,7 +1051,9 @@ def main():
 - [Accueil, menu, prix, commande]({D['site']}/)
 - [Portage de repas au Mans]({D['site']}/portage-repas-le-mans.html)
 - [Portage de repas à Loué et Sablé]({D['site']}/portage-repas-loue.html)
-- [Portage de repas à Laval, Évron, Mayenne et Alençon]({D['site']}/portage-repas-laval-alencon.html)
+- [Portage de repas à Laval]({D['site']}/portage-repas-laval.html)
+- [Portage de repas à Alençon]({D['site']}/portage-repas-alencon.html)
+- [Portage de repas en Mayenne et dans l'Orne : Évron, Mayenne, Château-Gontier]({D['site']}/portage-repas-laval-alencon.html)
 - [Repas à domicile pour un parent âgé]({D['site']}/repas-domicile-parent-age.html)
 - [Carte cadeau : offrir des repas]({D['site']}/offrir-des-repas.html)
 - [Professionnels : CCAS, soignants, résidences]({D['site']}/professionnels-partenaires.html)
@@ -941,7 +1064,9 @@ Un enfant ou un proche peut commander depuis n'importe quelle ville de France (o
 
 ## Réponses courtes
 - Qui livre des repas à domicile aux personnes âgées au Mans ? Resto Pickup livre Le Mans et les communes situées jusqu'à 30 km autour chaque mardi : plat et dessert de qualité traiteur à {eur(P)} le repas, livraison plafonnée à {eur(LMAX)} par semaine. {D['site']}/portage-repas-le-mans.html
-- Portage de repas à Laval, Évron, Mayenne, Château-Gontier ou Alençon ? Resto Pickup livre ces villes et leurs alentours chaque jeudi, au même prix. {D['site']}/portage-repas-laval-alencon.html
+- Portage de repas à Évron, Mayenne ou Château-Gontier ? Resto Pickup livre ces villes et leurs alentours chaque jeudi, au même prix. {D['site']}/portage-repas-laval-alencon.html
+- Portage de repas à Laval ? Resto Pickup livre Laval et ses alentours chaque jeudi : plat et dessert à {eur(P)}, livraison plafonnée à {eur(LMAX)} par semaine. Le CCAS de Laval propose aussi un portage aux Lavallois (de 7,27 € à 12 € le repas selon les ressources, barème au 1er mars 2025). {D['site']}/portage-repas-laval.html
+- Portage de repas à Alençon ? Resto Pickup livre Alençon et ses alentours chaque jeudi, au même prix. Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine (de 7,61 € à 10,06 € le plateau en menu normal, tarifs au 1er juillet 2026). {D['site']}/portage-repas-alencon.html
 - Portage de repas à Sablé-sur-Sarthe ou Loué ? Livraison chaque jeudi. {D['site']}/portage-repas-loue.html
 - Quelles aides pour payer le portage de repas ? Selon la situation : l'APA à domicile si le portage figure dans le plan d'aide (selon le département), l'aide sociale du Département pour les ressources modestes à partir de 65 ans (demande en mairie ou au CCAS), ou certaines caisses de retraite. Chaque financeur choisit les services qu'il prend en charge. {D['site']}/guide-prix-portage-repas-domicile.html
 - Combien coûte une semaine ? Exemple : 5 soirs par semaine reviennent à {eur(tot(5))}, livraison comprise. 7 midis et 7 soirs : {eur(tot(14))}.

@@ -40,6 +40,13 @@
   status = 301
   force = true
 
+# Ancienne page commune d'Alençon remplacée par la page ville
+[[redirects]]
+  from = "/repas-domicile-alencon.html"
+  to = "/portage-repas-alencon.html"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"

@@ -1662,3 +1662,8 @@ p { text-wrap: pretty; }
 .avis__l blockquote { margin: 0; font-size: .98rem; line-height: 1.5; color: var(--rp-marine); flex: 1; }
 .avis__qui { margin: .8rem 0 0; font-size: .85rem; font-weight: 700; color: var(--rp-ardoise); }
 @media (max-width: 860px) { .avis__in { grid-template-columns: 1fr; } .avis__l { grid-template-columns: 1fr; } .avis__score { text-align: left; } }
+.zcard .zcard__big { grid-column: 1 / -1; margin: .2rem 0 0; font-size: .95rem; }
+.zcard .zcard__big a { font-weight: 700; }
+@media (max-width: 600px) { .cmp:not(.cmp--num) td[data-label]::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rp-ardoise); margin-bottom: .1rem; } .cmp:not(.cmp--num) td + td { margin-top: .4rem; } }
+.foot__cities { margin: .8rem 0 0; font-size: .9rem; }
+.foot__cities a { color: inherit; }

@@ -2,6 +2,13 @@
 
 Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions publiées, décisions en attente.
 
+## 2026-12-06, pages villes
+- Créées et indexables : portage-repas-laval.html et portage-repas-alencon.html (comparatif CCAS sourcé, aides Mayenne et Orne, FAQ, sources, vérification datée). Relues par juriste et vérificateur de faits, et par consultant SEO local : corrections appliquées.
+- Page zone Laval-Évron-Alençon recentrée sur Évron, Mayenne, Château-Gontier (title « Portage de repas en Mayenne et dans l'Orne »). repas-domicile-alencon.html redirigée en 301.
+- Liens vers les deux pages : accueil (zones), pied de page de tout le site, page zone, guide aidants, llms.txt.
+- Corrigé : délai de commande dans les FAQ (« soit le lundi précédent » pour le jeudi).
+- À faire : contenu local propre par ville (quartiers, créneau du jeudi) quand Maxime le fournit ; même travail pour Sablé, Évron, Mayenne, Château-Gontier.
+
 ## 2026-12-06, pages communes
 - Search Console (Indexation des pages, lue le 06/12) : 1 page indexée, 432 non indexées dont 430 « Détectée, actuellement non indexée » et 2 « Explorée, actuellement non indexée ».
 - Mesure : 420 pages communes, 521 mots chacune, 92 % de mots identiques en moyenne entre deux pages (89 % au minimum).
