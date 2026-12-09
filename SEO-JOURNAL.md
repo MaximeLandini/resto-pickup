@@ -36,3 +36,10 @@ Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions
 - Publié : H1 de l'accueil avec « Portage de repas à domicile », intro avec les zones ; LocalBusiness sans l'adresse du siège de Clamart (passée en parentOrganization), alternateName « Resto'Pickup » ; menu d'exemple sans date périmée ; guide https://restopickup.com/guide-portage-repas-le-mans-ccas-aides.html relu par un juriste, un vérificateur de faits et un consultant SEO local ; guides locaux affichés seulement dans leur département ; suppression de « beaucoup de nos clients » et « la plupart des familles qui nous appellent » ; carte cadeau : restopickup.com au lieu de .fr.
 - À faire par Maxime : convertir la fiche Google (catégorie service de livraison de repas, site restopickup.com, zones desservies), rediriger restopickup.fr vers restopickup.com, activer « Require this computer » sur la tâche planifiée, démarcher les prescripteurs.
 - Prochains guides : CCAS de Laval et aides en Mayenne (mardi), CCAS d'Alençon et aides dans l'Orne (vendredi).
+
+## 2026-12-09, demandes d'indexation Search Console
+- Quota dépassé les 06, 07 et 08/12 ; Chrome injoignable le 09 au matin. Relancé le 09 au soir.
+- Indexation demandée : repas-domicile-parent-age.html, portage-repas-loue.html, portage-repas-laval-alencon.html, offrir-des-repas.html, professionnels-partenaires.html, communes-livrees.html, guides.html, guide-prix-portage-repas-domicile.html, guide-portage-repas-le-mans-ccas-aides.html.
+- Non faite (erreur Google puis quota) : guide-organiser-repas-parent-age-a-distance.html.
+- Déjà indexées : accueil, portage-repas-le-mans.html.
+- Avant demande, la plupart des pages étaient « Google ne reconnaît pas cette URL » ou « Détectée, actuellement non indexée ».
