@@ -4,7 +4,7 @@
 // Variables : PROSPECTION_TOKEN (jeton de la tâche Claude), BREVO_API_KEY, MF_SERVICE_ID, MF_SECRET_KEY, MF_USER_ID.
 const crypto = require("crypto");
 const store = require("./_store");
-const { hmac, sendMail, site } = require("./_lib");
+const { hmac, sendMail, site, reportBug } = require("./_lib");
 
 const MAX_EMAILS_JOUR = 15, MAX_COURRIERS_JOUR = 10;
 const clean = (v, n = 400) => String(v == null ? "" : v).trim().slice(0, n);
@@ -135,28 +135,36 @@ async function envoyerCourrier(it) {
   return { envoi: j.envoi_id, prix: j.price && j.price.total && j.price.total.ttc };
 }
 
+// La clé collée dans Netlify perd souvent ses retours à la ligne : on reconstruit un PEM valide.
+function remettreEnForme(v) {
+  const t = String(v || "").replace(/\\n/g, "\n").replace(/^["'\s]+|["'\s]+$/g, "");
+  const type = (t.match(/-----BEGIN ([A-Z ]+?)-----/) || [])[1] || "PRIVATE KEY";
+  const corps = t.replace(/-----[^-]*-----/g, "").replace(/[^A-Za-z0-9+/=]/g, "");
+  return corps ? `-----BEGIN ${type}-----\n${corps.match(/.{1,64}/g).join("\n")}\n-----END ${type}-----\n` : "";
+}
+
 // Lots chiffrés déposés dans le dépôt par la tâche Claude (prospection/file/*.json), lus avec la clé privée
 function lireLots() {
   const fs = require("fs"), path = require("path");
-  const cle = (process.env.PROSPECTION_CLE || "").replace(/\\n/g, "\n");
-  if (!cle) return [];
+  const cle = remettreEnForme(process.env.PROSPECTION_CLE);
   const dirs = [path.join(process.cwd(), "prospection", "file"), path.join(__dirname, "..", "prospection", "file"), "/var/task/prospection/file"];
   const dir = dirs.find((d) => { try { return fs.statSync(d).isDirectory(); } catch (e) { return false; } });
   if (!dir) return [];
-  const out = [];
+  const out = []; out.illisibles = [];
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
     try {
       const o = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
       const k = crypto.privateDecrypt({ key: cle, oaepHash: "sha256", padding: crypto.constants.RSA_PKCS1_OAEP_PADDING }, Buffer.from(o.k, "base64"));
       const d = crypto.createDecipheriv("aes-256-gcm", k, Buffer.from(o.iv, "base64")); d.setAuthTag(Buffer.from(o.tag, "base64"));
       out.push({ fichier: f, items: JSON.parse(Buffer.concat([d.update(Buffer.from(o.data, "base64")), d.final()]).toString("utf8")) });
-    } catch (e) { console.error("lot illisible", f, e.message); }
+    } catch (e) { console.error("lot illisible", f, e.message, "| longueur de la clé :", cle.length); out.illisibles.push(`${f} : ${e.message}`); }
   }
   return out;
 }
 async function importerLots() {
-  let n = 0;
-  for (const l of lireLots()) {
+  let n = 0; const lots = lireLots();
+  if (lots.illisibles && lots.illisibles.length) await reportBug("prospection, lot illisible", new Error(lots.illisibles.join(" ; "))).catch(() => {});
+  for (const l of lots) {
     if (await store.get(`plot/${l.fichier}`)) continue;
     const r = await ajouter(l.items); n += r.ajoutes;
     await store.set(`plot/${l.fichier}`, { t: new Date().toISOString(), ...r });
@@ -198,4 +206,4 @@ ${res.erreurs.length ? `<p style="color:#B33A22">Erreurs :</p><ul>${res.erreurs.
   return { importes, emails: res.emails.length, courriers: res.courriers.length, erreurs: res.erreurs, attente: res.attente };
 }
 
-module.exports = { importerLots, lireLots, ajouter, tous, passage, stopToken, keyOf, lettrePdf, emailHtml, normItem };
+module.exports = { remettreEnForme, importerLots, lireLots, ajouter, tous, passage, stopToken, keyOf, lettrePdf, emailHtml, normItem };
