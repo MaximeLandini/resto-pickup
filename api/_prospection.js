@@ -2,6 +2,7 @@
 // Emails : Brevo, au nom de Maxime Landini, depuis bonjour@restopickup.com, lien de désinscription.
 // Courriers : PDF généré ici, imprimé et posté par Merci Facteur (API, lettre verte), signés Roberto Landini.
 // Variables : PROSPECTION_TOKEN (jeton de la tâche Claude), BREVO_API_KEY, MF_SERVICE_ID, MF_SECRET_KEY, MF_USER_ID.
+const { signature } = require("./_signature.js");
 const crypto = require("crypto");
 const store = require("./_store");
 const { hmac, sendMail, site, reportBug } = require("./_lib");
@@ -60,7 +61,7 @@ function emailHtml(it) {
   const stop = `${site()}/api/prospection?stop=${stopToken(it.email)}`;
   const paras = it.corps.split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
   const html = `<div style="font-family:Verdana,sans-serif;font-size:13px;line-height:1.55;color:#1B2A4E">${paras}
-<p style="margin:18px 0 0"><b>Maxime Landini</b><br>Resto Pickup<br><span style="color:#4A5368">Repas de qualité traiteur livrés chaque semaine à domicile</span><br>06 60 68 05 07 · <a href="mailto:bonjour@restopickup.com">bonjour@restopickup.com</a><br><a href="https://restopickup.com">restopickup.com</a></p>
+<div style="margin:22px 0 0">${signature(site())}</div>
 <p style="margin:22px 0 0;font-size:11px;color:#8a90a0">Nous vous écrivons parce que votre structure est proche des personnes âgées de notre secteur. Pour ne plus rien recevoir de notre part : <a href="${stop}" style="color:#8a90a0">se désinscrire</a>. R L C RL Concept, Loué (72).</p></div>`;
   const text = `${it.corps}\n\nMaxime Landini\nResto Pickup\n06 60 68 05 07 · bonjour@restopickup.com\nrestopickup.com\n\nPour ne plus rien recevoir : ${stop}`;
   return { html, text };
