@@ -31,7 +31,7 @@ function normItem(b) {
 }
 
 async function ajouter(items) {
-  const out = { ajoutes: 0, ignores: [] };
+  const out = { ajoutes: 0, ignores: [], nouveaux: [] };
   for (const raw of (Array.isArray(items) ? items : []).slice(0, 100)) {
     // Personne qui a répondu ou demandé à ne plus être contactée : plus jamais de message, ni email ni courrier
     if (raw && raw.bloquer) {
@@ -46,7 +46,7 @@ async function ajouter(items) {
     if (await store.get(`pstopn/${kn}`)) { out.ignores.push(`${it.id} a répondu ou bloqué`); continue; }
     if (await store.get(`pdejan/${kn}`)) { out.ignores.push(`${it.id} déjà contacté`); continue; }
     if (it.canal === "email" && it.email && (await store.get(`pdeja/${keyOf(it.email)}`))) { out.ignores.push(`${it.id} déjà contacté par email`); continue; }
-    await store.set(`prospect/${it.id}`, it); out.ajoutes++;
+    await store.set(`prospect/${it.id}`, it); out.ajoutes++; out.nouveaux.push(it);
   }
   return out;
 }
@@ -162,20 +162,22 @@ function lireLots() {
   return out;
 }
 async function importerLots() {
-  let n = 0; const lots = lireLots();
+  const nouveaux = []; const lots = lireLots();
   if (lots.illisibles && lots.illisibles.length) await reportBug("prospection, lot illisible", new Error(lots.illisibles.join(" ; "))).catch(() => {});
   for (const l of lots) {
     if (await store.get(`plot/${l.fichier}`)) continue;
-    const r = await ajouter(l.items); n += r.ajoutes;
+    const { nouveaux: nv, ...r } = await ajouter(l.items); nouveaux.push(...nv);
     await store.set(`plot/${l.fichier}`, { t: new Date().toISOString(), ...r });
   }
-  return n;
+  return nouveaux;
 }
 
 // Passage quotidien : import des lots, emails puis courriers, récapitulatif à l'équipe
 async function passage() {
-  const importes = await importerLots();
-  const items = (await tous()).filter((x) => x.statut === "a_envoyer");
+  const nouveaux = await importerLots(), importes = nouveaux.length;
+  // Netlify Blobs met quelques secondes à lister une écriture : les nouveaux venus sont ajoutés à la main
+  const connus = await tous(), vus = new Set(connus.map((x) => x.id));
+  const items = [...connus, ...nouveaux.filter((x) => !vus.has(x.id))].filter((x) => x.statut === "a_envoyer");
   const res = { emails: [], courriers: [], erreurs: [], attente: 0 };
   const mfOk = process.env.MF_SERVICE_ID && process.env.MF_SECRET_KEY && process.env.MF_USER_ID;
   for (const it of items) {
@@ -183,6 +185,7 @@ async function passage() {
       if (it.canal === "email") {
         if (res.emails.length >= MAX_EMAILS_JOUR || !process.env.BREVO_API_KEY) { res.attente++; continue; }
         if (await store.get(`pstopn/${keyOf(it.nom + "|" + it.structure)}`)) { it.statut = "bloque"; await store.set(`prospect/${it.id}`, it); continue; }
+        if (await store.get(`pdeja/${keyOf(it.email)}`)) { it.statut = "envoye"; await store.set(`prospect/${it.id}`, it); continue; } // déjà parti : jamais deux fois
         const s = await envoyerEmail(it); it.statut = s; it.envoye = new Date().toISOString();
         await store.set(`pdejan/${keyOf(it.nom + "|" + it.structure)}`, { id: it.id, t: Date.now() });
         if (s === "envoye") res.emails.push(it);

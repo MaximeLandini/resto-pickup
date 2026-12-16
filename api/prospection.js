@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
   const same = tok.length > 20 && auth.length === tok.length && crypto.timingSafeEqual(Buffer.from(auth), Buffer.from(tok));
   if (req.method !== "POST" || !same) return res.status(401).json({ error: "Non autorisé" });
   const b = body(req);
-  if (b.action === "ajouter") return res.status(200).json(await P.ajouter(b.items));
+  if (b.action === "ajouter") { const { nouveaux, ...r } = await P.ajouter(b.items); return res.status(200).json(r); }
   if (b.action === "etat") {
     const all = await P.tous(), par = {};
     for (const x of all) par[x.canal + ":" + x.statut] = (par[x.canal + ":" + x.statut] || 0) + 1;
