@@ -7,7 +7,7 @@ function signature(base = "https://restopickup.com") {
   const T = `<table role="presentation" cellpadding="0" cellspacing="0" border="0"`;
   const jour = (j, zone) => `<td width="42" valign="middle" style="width:42px;padding:12px 0 0"><img src="${I}/${j}.png" width="32" height="32" alt="" style="display:block;border:0"></td><td valign="middle" style="padding:12px 8px 0 0;font:12px/1.4 ${SANS};color:${A}"><b style="color:${M}">Livré le ${j}</b><br>${zone}</td>`;
   return `${T} width="480" style="width:100%;max-width:480px;border-collapse:separate;background:${F};border:1px solid ${L};border-radius:14px" bgcolor="${F}"><tr><td style="padding:18px 18px 16px">
-${T}><tr><td valign="middle" width="116" align="center" style="width:116px;padding:0 16px 0 0;font:11px/1.3 ${SANS};color:${A};text-align:center"><img src="${I}/roberto.jpg" width="116" height="116" alt="Roberto Landini" style="display:block;border:0;margin:0 0 6px">Roberto, mon père</td>
+${T}><tr><td valign="middle" width="116" align="center" style="width:116px;padding:0 16px 0 0;font:11px/1.3 ${SANS};color:${A};text-align:center"><img src="${I}/roberto.jpg" width="116" height="116" alt="Roberto Landini" style="display:block;border:0;margin:0 0 6px">Roberto Landini,<br>fondateur</td>
 <td valign="middle"><div style="font:22px/1.2 ${SERIF};color:${M}">Maxime Landini</div>
 <img src="${I}/logo.png" width="152" height="26" alt="Resto Pickup" style="display:block;border:0;margin:10px 0 9px;font:bold 16px ${SERIF};color:${M}">
 <div style="font:12px/1.5 ${SANS};color:${A}">Repas de qualité traiteur,<br>livrés chaque semaine à domicile</div></td></tr></table>
