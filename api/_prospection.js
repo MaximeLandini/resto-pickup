@@ -14,6 +14,10 @@ const stopToken = (email) => keyOf(email) + "." + hmac("stop:" + keyOf(email)).s
 const isStopped = async (email) => !!(await store.get(`pstop/${keyOf(email)}`));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+const jourParis = (d = new Date()) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+const dateValide = (v) => { const d = new Date(v + "T12:00:00Z"); return /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(d) && d.toISOString().slice(0, 10) === v; };
+const tropTot = (it) => !!it.pasAvant && jourParis() < it.pasAvant;
+
 function normItem(b) {
   const canal = b.canal === "courrier" ? "courrier" : "email";
   const it = {
@@ -23,7 +27,9 @@ function normItem(b) {
     adresse1: clean(b.adresse1, 90), adresse2: clean(b.adresse2, 90), cp: clean(b.cp, 12), ville: clean(b.ville, 70),
     objet: clean(b.objet, 150), corps: clean(b.corps, 4000), source: clean(b.source, 300),
     statut: "a_envoyer", cree: new Date().toISOString(),
+    pasAvant: clean(b.pasAvant, 10), // AAAA-MM-JJ, heure de Paris : rien ne part avant ce jour
   };
+  if (it.pasAvant && !dateValide(it.pasAvant)) throw new Error(`date « pas avant » invalide pour ${it.id}`);
   if (canal === "email" && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(it.email)) throw new Error(`email invalide pour ${it.id}`);
   if (canal === "courrier" && !(it.adresse1 && it.cp && it.ville && (it.nom || it.structure))) throw new Error(`adresse incomplète pour ${it.id}`);
   if (!it.corps) throw new Error(`texte vide pour ${it.id}`);
@@ -32,7 +38,7 @@ function normItem(b) {
 }
 
 async function ajouter(items) {
-  const out = { ajoutes: 0, ignores: [], nouveaux: [] };
+  const out = { ajoutes: 0, ignores: [], nouveaux: [], retires: [] };
   for (const raw of (Array.isArray(items) ? items : []).slice(0, 100)) {
     // Personne qui a répondu ou demandé à ne plus être contactée : plus jamais de message, ni email ni courrier
     if (raw && raw.bloquer) {
@@ -40,8 +46,15 @@ async function ajouter(items) {
       if (raw.nom || raw.structure) await store.set(`pstopn/${keyOf((raw.nom || "") + "|" + (raw.structure || ""))}`, { t: new Date().toISOString() });
       out.bloques = (out.bloques || 0) + 1; continue;
     }
+    // Correction d'un message pas encore parti : { retirer: true, id } le supprime, remplacer: true l'échange contre la nouvelle version
+    if (raw && raw.retirer) {
+      const vieux = await store.get(`prospect/${clean(raw.id, 60)}`);
+      if (vieux && vieux.statut === "a_envoyer") { await store.del(`prospect/${vieux.id}`); out.retires.push(vieux.id); }
+      continue;
+    }
     let it; try { it = normItem(raw); } catch (e) { out.ignores.push(e.message); continue; }
-    if (await store.get(`prospect/${it.id}`)) { out.ignores.push(`${it.id} déjà en file`); continue; }
+    const enPlace = await store.get(`prospect/${it.id}`);
+    if (enPlace && !(raw.remplacer && enPlace.statut === "a_envoyer")) { out.ignores.push(`${it.id} déjà en file`); continue; }
     if (it.email && (await isStopped(it.email))) { out.ignores.push(`${it.id} désinscrit ou a répondu`); continue; }
     const kn = keyOf(it.nom + "|" + it.structure);
     if (await store.get(`pstopn/${kn}`)) { out.ignores.push(`${it.id} a répondu ou bloqué`); continue; }
@@ -163,11 +176,13 @@ function lireLots() {
   return out;
 }
 async function importerLots() {
-  const nouveaux = []; const lots = lireLots();
+  const nouveaux = []; nouveaux.retires = []; const lots = lireLots();
   if (lots.illisibles && lots.illisibles.length) await reportBug("prospection, lot illisible", new Error(lots.illisibles.join(" ; "))).catch(() => {});
   for (const l of lots) {
     if (await store.get(`plot/${l.fichier}`)) continue;
-    const { nouveaux: nv, ...r } = await ajouter(l.items); nouveaux.push(...nv);
+    const { nouveaux: nv, ...r } = await ajouter(l.items);
+    for (const x of nv) { const i = nouveaux.findIndex((y) => y.id === x.id); if (i >= 0) nouveaux.splice(i, 1); nouveaux.push(x); }
+    for (const id of r.retires) { const i = nouveaux.findIndex((y) => y.id === id); if (i >= 0) nouveaux.splice(i, 1); nouveaux.retires.push(id); }
     await store.set(`plot/${l.fichier}`, { t: new Date().toISOString(), ...r });
   }
   return nouveaux;
@@ -177,11 +192,13 @@ async function importerLots() {
 async function passage() {
   const nouveaux = await importerLots(), importes = nouveaux.length;
   // Netlify Blobs met quelques secondes à lister une écriture : les nouveaux venus sont ajoutés à la main
-  const connus = await tous(), vus = new Set(connus.map((x) => x.id));
-  const items = [...connus, ...nouveaux.filter((x) => !vus.has(x.id))].filter((x) => x.statut === "a_envoyer");
+  // et une version remplacée ou retirée à l'instant l'emporte sur celle que Blobs renvoie encore
+  const frais = new Set([...nouveaux.map((x) => x.id), ...nouveaux.retires.filter((id) => !nouveaux.some((x) => x.id === id))]);
+  const items = [...(await tous()).filter((x) => !frais.has(x.id)), ...nouveaux].filter((x) => x.statut === "a_envoyer");
   const res = { emails: [], courriers: [], erreurs: [], attente: 0 };
   const mfOk = process.env.MF_SERVICE_ID && process.env.MF_SECRET_KEY && process.env.MF_USER_ID;
   for (const it of items) {
+    if (tropTot(it)) { res.attente++; continue; }
     try {
       if (it.canal === "email") {
         if (res.emails.length >= MAX_EMAILS_JOUR || !process.env.BREVO_API_KEY) { res.attente++; continue; }
@@ -210,4 +227,4 @@ ${res.erreurs.length ? `<p style="color:#B33A22">Erreurs :</p><ul>${res.erreurs.
   return { importes, emails: res.emails.length, courriers: res.courriers.length, erreurs: res.erreurs, attente: res.attente };
 }
 
-module.exports = { remettreEnForme, importerLots, lireLots, ajouter, tous, passage, stopToken, keyOf, lettrePdf, emailHtml, normItem };
+module.exports = { remettreEnForme, importerLots, lireLots, ajouter, tous, passage, stopToken, keyOf, lettrePdf, emailHtml, normItem, tropTot, jourParis };
