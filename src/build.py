@@ -459,7 +459,7 @@ def cmd_link(c):
 
 def guides_block(titre="Nos guides pour les proches", dept=None):
     # Un guide local (clé "dept" dans son en-tête) n'est proposé que dans son département
-    gs = [g for g in load_guides() if not g.get("dept") or dept is None or g["dept"] == dept][:3]
+    gs = [g for g in load_guides() if not g.get("dept") or dept is None or g["dept"] == dept][:4]
     if not gs: return ""
     li = "".join(f'<li><a href="{g["slug"]}">{E(g["h1"])}</a></li>' for g in gs)
     return f'<h2>{titre}</h2><ul>{li}</ul><p><a href="guides.html">Tous les guides pratiques</a></p>'
