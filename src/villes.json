@@ -3,12 +3,12 @@
   "slug": "portage-repas-laval.html",
   "titre": "Portage de repas à domicile à Laval (53) | Resto Pickup",
   "desc": "Portage de repas à Laval : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS de Laval et aides en Mayenne.",
-  "lead": "Resto Pickup livre Laval et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de Laval propose aussi un portage de repas aux Lavallois, de 7,27 € à 12 € le repas selon les ressources.",
+  "lead": "Resto Pickup livre Laval et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de Laval propose aussi un portage de repas aux Lavallois, à un tarif qui dépend des ressources.",
   "ccas_nom": "CCAS de Laval",
   "ccas_type": "Service public",
   "ccas": {
    "Pour qui": "Lavallois de plus de 60 ans, personnes handicapées de moins de 60 ans, personnes fragilisées quel que soit leur âge (sortie d'hôpital par exemple)",
-   "Prix par repas": "12 € plein tarif ; de 7,27 € à 10,86 € en tarif aidé selon les ressources (barème au 1er mars 2025)",
+   "Prix par repas": "Selon les ressources, à demander au CCAS",
    "Contenu du repas": "Potage, entrée, plat, fromage et/ou dessert, pain",
    "Régimes": "Sans sel ajouté, sans sucre ajouté, sans porc",
    "Livraison": "Du lundi au vendredi, en véhicule réfrigéré ; repas assurés 7 jours sur 7"
@@ -45,10 +45,6 @@
     "https://www.laval.fr/fileadmin/documents/CCAS/Plaquettes/2026/livret_accueil_et_soins_a%CC%80_domicile_HD.pdf"
    ],
    [
-    "Grille tarifaire du maintien à domicile au 1er mars 2025, CCAS de Laval",
-    "https://www.laval.fr/fileadmin/documents/CCAS/grille_tarifaire_MAD_2025-1.pdf"
-   ],
-   [
     "Aides et soins à domicile, Ville de Laval",
     "https://www.laval.fr/au-quotidien/solidarite-ccas/centre-communal-daction-sociale-ccas/aides-et-soins-a-domicile"
    ],
@@ -65,7 +61,7 @@
     "https://mda.lamayenne.fr/contact/"
    ]
   ],
-  "llms": "Le CCAS de Laval propose aussi un portage aux Lavallois (de 7,27 € à 12 € le repas selon les ressources, barème au 1er mars 2025)."
+  "llms": "Le CCAS de Laval propose aussi un portage aux Lavallois, à un tarif qui dépend des ressources."
  },
  "Alençon": {
   "slug": "portage-repas-alencon.html",

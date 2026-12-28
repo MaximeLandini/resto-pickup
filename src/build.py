@@ -68,7 +68,7 @@ FAQ = [
     ("Combien ça coûte ?",
      f"{eur(P)} le repas, plat et dessert. La livraison coûte {eur(LPR)} par repas, avec un minimum de {eur(LMIN)} et jamais plus de {eur(LMAX)} par semaine, même pour 14 ou 28 repas. Par exemple, 5 soirs par semaine font {eur(tot(5))} livraison comprise, et toute la semaine midi et soir {eur(tot(14))}. Commande minimum : {RMIN} repas par semaine. Pas de frais d'inscription, pas d'engagement."),
     ("Quel jour êtes-vous livré ?",
-     "Le mardi au Mans et dans un rayon de 30 km (Ballon, Bonnétable, Connerré, Écommoy, Beaumont-sur-Sarthe…). Le jeudi autour de Loué et Sablé, et en Mayenne et dans l'Orne côté Sarthe : Laval, Évron, Mayenne, Château-Gontier, Meslay, Alençon et leurs alentours. Vous recevez tous les repas de la semaine en une seule fois."),
+     "Le mardi au Mans et dans un rayon de 30 km (Ballon, Bonnétable, Connerré, Écommoy, Beaumont-sur-Sarthe…). Le jeudi autour de Loué et Sablé, et en Mayenne et dans l'Orne : Laval, Évron, Mayenne, Château-Gontier, Meslay, Alençon et leurs alentours. Vous recevez tous les repas de la semaine en une seule fois."),
     ("Faut-il être chez soi à la livraison ?",
      "Oui, ou une personne de confiance. Le livreur remet le carton en main propre et ne le laisse jamais devant la porte. Si personne n'ouvre, il vous appelle, puis appelle le proche que vous avez indiqué."),
     ("Comment réchauffer les repas ?",
@@ -383,7 +383,7 @@ ORG = {
     "parentOrganization": {"@type": "Organization", "name": D["legal"]["raison"], "legalName": D["legal"]["raison"], "vatID": D["legal"]["tva"],
                            "address": {"@type": "PostalAddress", "streetAddress": "1 B rue Pierre et Marie Curie", "postalCode": "92140", "addressLocality": "Clamart", "addressCountry": "FR"}},
     **({"founder": {"@type": "Person", "name": D["equipe"]["nom"], "jobTitle": "Fondateur", "image": D["site"] + "/" + D["equipe"]["photo"]}} if D.get("equipe") else {}),
-    "foundingDate": "2021", "foundingLocation": {"@type": "Place", "name": "Loué, Sarthe"},
+    "foundingDate": "2022-12", "foundingLocation": {"@type": "Place", "name": "Loué, Sarthe"},
     "knowsAbout": ["Portage de repas à domicile", "Repas pour personnes âgées", "Livraison de repas en liaison froide"],
     "areaServed": [{"@type": "City", "name": n} for n in sorted({c[0] for z in D["zones"] for c in z["communes"]})],
     "sameAs": ["https://www.facebook.com/restopickupfr/"],
@@ -625,11 +625,12 @@ def zone_page(z):
         lst = ", ".join(c["nom"] for c in bigs[:-1]) + (" et " if len(bigs) > 1 else "") + bigs[-1]["nom"]
         faq.insert(1, (f"Livrez-vous aussi {lst} ?", f"Oui. {lst} {'sont livrées' if len(bigs) > 1 else 'est livrée'} chaque {z['jourNom']}, avec les communes autour. Chaque commune a sa page avec son jour de livraison et le lien pour commander."))
     biglinks = " · ".join([f'<a href="{CITY[n]["slug"]}">Portage de repas à {E(n)}</a>' for n in CITY if any(c[0] == n for c in z["communes"])] + [f'<a href="{c["page"]}">{E(c["nom"])}</a>' for c in bigs])
+    h1 = "Portage de repas à domicile au Mans et 30 km autour" if z["id"] == "le-mans" else f"Portage de repas à domicile : {z['nom']}"
     body = f"""{crumbs_html([("Accueil", ""), (z["nom"], z["page"])])}
 <section class="section" style="padding-top:1.5rem"><div class="wrap split">
   <div class="stack">
     <p class="eyebrow">Livraison chaque {z['jourNom']}</p>
-    <h1>Portage de repas à domicile : {E(z['nom'])}</h1>
+    <h1>{E(h1)}</h1>
     <p class="lead">Chaque {z['jourNom']}, nous livrons {E(a_(first))} et dans les communes voisines tous les repas de la semaine : plat et dessert de qualité traiteur, prêts à réchauffer au micro-ondes, pour {eur(P)} le repas, et une livraison plafonnée à {eur(LMAX)} par semaine.</p>
     <div class="row"><a class="btn btn--main" href="commander.html#f-soir-1">Commander</a><button type="button" class="btn btn--ghost" data-rappel="parent">On vous rappelle</button></div>
   </div>
@@ -656,6 +657,7 @@ def zone_page(z):
 </div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>Commander par téléphone</h2><p>Du lundi au vendredi.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>"""
     title = f"Portage de repas à domicile : {z['nom']} | Resto Pickup"
+    if z["id"] == "le-mans": title = "Portage de repas à domicile au Mans (72) et alentours | Resto Pickup"
     if z["page"] == "portage-repas-laval-alencon.html": title = "Portage de repas en Mayenne et dans l'Orne | Resto Pickup"
     desc = f"Livraison de repas à domicile {a_(first)} et {len(names)-1} communes autour, chaque {z['jourNom']}. Plat et dessert de qualité traiteur, {eur(P)} le repas, livraison plafonnée à {eur(LMAX)} par semaine. Sans engagement."
     svc = {"@type": "Service", "name": f"Portage de repas à domicile : {z['nom']}", "serviceType": "Livraison de repas à domicile", "provider": {"@id": D["site"] + "/#entreprise"},
