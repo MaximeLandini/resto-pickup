@@ -10,10 +10,11 @@ Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions
 - Google France (SE Ranking, 28/12) : Loué 5, Évron 5, Château-Gontier 7, Alençon 11, Le Mans 14, Sablé 15, Orne 15, Mayenne 16, Laval 19, livraison repas sortie d'hospitalisation 15 ; 6 mots-clés sur 40 en top 10.
 - Search Console, 28 jours au 26/12 : 19 clics, 3 280 impressions, CTR 0,6 %, position moyenne 27,1. Bing, Local Pack et couverture de l'index : non lus.
 - Lot publié et testé (320 et 1280 px, liens internes) : tarifs du CCAS de Laval retirés ; page Le Mans retitrée, title et H1 ; guide CCAS du Mans recentré, avec lien d'ancre vers la page zone ; non habilitation dans le guide prix, fourchette « 7 à 20 € » sans source supprimée ; FAQ accueil sans « côté Sarthe » ; foundingDate 2022-12 ; site/LISEZMOI.txt supprimé ; src/indexnow.py créé (--test pour voir la liste sans envoyer).
-- Non refait : guide dénutrition (absent du dépôt, à reprendre du lot précédent ou à réécrire avec double relecture).
+- Publié : guide-denutrition-personne-agee-signes.html (HAS 2021, pour-les-personnes-agees.gouv.fr, mangerbouger.fr, ameli.fr), relu par juriste, diététicien et vérificateur de faits, puis par consultant SEO : corrections appliquées. Lien depuis le guide parent à distance ; quatre guides au lieu de trois sur les pages zones et communes.
 - Les fichiers générés de site/ ne sont pas à jour dans le dépôt : Netlify les reconstruit. Lancer python3.11 src/build.py au prochain passage.
+- IndexNow : 200 sur les 18 URL du sitemap. Search Console : quota de demandes d'indexation dépassé, à refaire le 29/12 (guide dénutrition, page Le Mans, guide CCAS du Mans, guide prix, Laval, accueil).
 - restopickup.fr/commander.html : 301 vers restopickup.com, correct.
-- Décision en attente : le bloc « Notre histoire » dit « En 2021 », les données structurées diront décembre 2022 (Ouest-France).
+- « Notre histoire » : ouverture du restaurant en décembre 2022, à la demande de Maxime.
 
 ## 2026-12-06, soir
 - Pages villes ajoutées : Sablé-sur-Sarthe, Évron, Mayenne, Château-Gontier (données et sources dans src/villes.json, relues par vérificateur de faits). Pages villes refaites en cartes aux couleurs du site.
