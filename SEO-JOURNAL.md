@@ -4,6 +4,17 @@ Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions
 
 > RÈGLE DE BUILD : Netlify construit avec Python 3.11. Avant chaque push, lancer `python3.11 src/build.py` : pas de barre oblique inverse ni de guillemets identiques imbriqués dans les expressions de f-string. Le 06/12, deux pushs ont bloqué le déploiement pour cette raison. Vérifier aussi qu'aucun `{E(` ou `{icon(` ne reste dans les pages générées.
 
+## 2026-12-28 (lundi, tâche planifiée)
+- Push refusé : le dépôt MaximeLandini/resto-pickup n'est pas autorisé pour la tâche planifiée (à recréer dans un chat où le dépôt est ajouté). Lot déposé sur main depuis le Chrome de Maxime, avec son accord.
+- Constat : les correctifs des lots de décembre n'étaient ni dans le dépôt ni en ligne. Le tarif du CCAS de Laval était encore affiché (page Laval, guide prix, llms.txt).
+- Google France (SE Ranking, 28/12) : Loué 5, Évron 5, Château-Gontier 7, Alençon 11, Le Mans 14, Sablé 15, Orne 15, Mayenne 16, Laval 19, livraison repas sortie d'hospitalisation 15 ; 6 mots-clés sur 40 en top 10.
+- Search Console, 28 jours au 26/12 : 19 clics, 3 280 impressions, CTR 0,6 %, position moyenne 27,1. Bing, Local Pack et couverture de l'index : non lus.
+- Lot publié et testé (320 et 1280 px, liens internes) : tarifs du CCAS de Laval retirés ; page Le Mans retitrée, title et H1 ; guide CCAS du Mans recentré, avec lien d'ancre vers la page zone ; non habilitation dans le guide prix, fourchette « 7 à 20 € » sans source supprimée ; FAQ accueil sans « côté Sarthe » ; foundingDate 2022-12 ; site/LISEZMOI.txt supprimé ; src/indexnow.py créé (--test pour voir la liste sans envoyer).
+- Non refait : guide dénutrition (absent du dépôt, à reprendre du lot précédent ou à réécrire avec double relecture).
+- Les fichiers générés de site/ ne sont pas à jour dans le dépôt : Netlify les reconstruit. Lancer python3.11 src/build.py au prochain passage.
+- restopickup.fr/commander.html : 301 vers restopickup.com, correct.
+- Décision en attente : le bloc « Notre histoire » dit « En 2021 », les données structurées diront décembre 2022 (Ouest-France).
+
 ## 2026-12-06, soir
 - Pages villes ajoutées : Sablé-sur-Sarthe, Évron, Mayenne, Château-Gontier (données et sources dans src/villes.json, relues par vérificateur de faits). Pages villes refaites en cartes aux couleurs du site.
 - Incident corrigé : pied de page non rendu (variables visibles, mentions légales absentes) entre la mise en ligne des pages Laval et Alençon et le correctif.
