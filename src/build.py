@@ -14,6 +14,9 @@ HASHES = {}
 
 def eur(x):
     return f"{x:.2f}".replace(".", ",") + "\u00a0€"
+def eur0(x):
+    "Montant sans centimes quand il est rond : 15 € et non 15,00 €"
+    return eur(x).replace(",00", "")
 
 P = D["prixRepas"]
 LPR, LMIN, LMAX, RMIN = D["livraisonParRepas"], D["livraisonMin"], D["livraisonMax"], D["repasMin"]
@@ -198,14 +201,33 @@ def plans():
 # Chaque ville remplace sa page commune générique et reste indexée.
 CITY = json.load(open(os.path.join(ROOT, "villes.json"), encoding="utf-8"))
 
+# Libellés de navigation des zones (accueil, pied de page, fil d'Ariane, H1 des pages zones) : sans les villes qui ont
+# leur propre page, pour ne pas leur faire concurrence. Search Console au 30/12/2026 : les requêtes « laval » étaient
+# servies par 4 URL, « portage de repas sarthe » par 5. Le nom complet (data.json) reste utilisé dans le tunnel de commande.
+ZLABEL = {"loue": "Loué et alentour", "mayenne-orne": "Mayenne et Orne"}
+def zn(z): return ZLABEL.get(z["id"], z["nom"])
+# Pages zones : où l'on livre (réponse directe en tête de page) et date du dernier changement éditorial,
+# à modifier à la main quand le contenu de la page change (pas la date du build)
+ZWHERE = {"le-mans": "au Mans et dans les communes jusqu'à 30 km autour",
+          "loue": "à Loué et dans les communes voisines",
+          "mayenne-orne": "dans {n} communes, en Mayenne, autour d'Alençon (Orne) et dans une partie de la Sarthe, dont Meslay-du-Maine, Montsûrs et Villaines-la-Juhel"}
+ZSHORT = {"le-mans": "au Mans et 30 km autour", "loue": "à Loué et alentour", "mayenne-orne": "en Mayenne et dans l'Orne"}
+ZMAJ = {"le-mans": "2026-12-30", "loue": "2026-12-30", "mayenne-orne": "2026-12-30"}
+_MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+def jour_fr(iso):
+    y, mo, d = iso.split("-")
+    return ("1er" if int(d) == 1 else str(int(d))) + " " + _MOIS[int(mo) - 1] + " " + y
+def maj_html(iso):
+    return f'<p class="small">Page mise à jour le <time datetime="{iso}">{jour_fr(iso)}</time>.</p>'
+
 def zonecards():
     out = []
     for z in D["zones"]:
         names = sorted({c[0] for c in z["communes"]})
-        out.append(f'<article class="zcard"><img src="img/jour-{z["jour"]}.svg" alt="Assiette du {z["jourNom"]}" width="72" height="72"><span class="day-pill">Livré le {z["jourNom"]}</span><h3>{E(z["nom"])}</h3><span></span>'
+        out.append(f'<article class="zcard"><img src="img/jour-{z["jour"]}.svg" alt="Assiette du {z["jourNom"]}" width="72" height="72"><span class="day-pill">Livré le {z["jourNom"]}</span><h3>{E(zn(z))}</h3><span></span>'
                    f'<p class="towns">{E(", ".join(names))}.</p>'
                    + (lambda bl: f'<p class="zcard__big">Villes : {bl}</p>' if bl else "")(" · ".join(f'<a href="{CITY[n]["slug"]}">{E(n)}</a>' for n in CITY if any(c[0] == n for c in z["communes"])))
-                   + f'<a href="{z["page"]}">Portage de repas : {E(z["nom"])}</a></article>')
+                   + f'<a href="{z["page"]}">Portage de repas : {E(zn(z))}</a></article>')
     return "".join(out)
 
 COORDS = json.load(open(os.path.join(ROOT, "coords.json"), encoding="utf-8"))
@@ -260,10 +282,10 @@ def zonedays():
     out = []
     for z in D["zones"]:
         names = sorted({c[0] for c in z["communes"]})
-        out.append(f'<details class="zd"><summary><img src="img/jour-{z["jour"]}.svg" alt="" width="44" height="44"><span><b>{E(z["nom"])}</b>Livré le {z["jourNom"]}, {len(names)} communes</span></summary>'
+        out.append(f'<details class="zd"><summary><img src="img/jour-{z["jour"]}.svg" alt="" width="44" height="44"><span><b>{E(zn(z))}</b>Livré le {z["jourNom"]}, {len(names)} communes</span></summary>'
                    f'<p class="zd__list">{E(", ".join(names))}.</p>'
                    + "".join(f'<a href="{CITY[n]["slug"]}">Portage de repas à {E(n)}</a><br>' for n in CITY if n in names)
-                   + f'<a href="{z["page"]}">Tout sur la livraison : {E(z["nom"])}</a></details>')
+                   + f'<a href="{z["page"]}">Tout sur la livraison : {E(zn(z))}</a></details>')
     return "".join(out)
 
 def towns(z):
@@ -346,7 +368,7 @@ def _frtext(t):
 
 def footer(slug=""):
     L = D["legal"]
-    zl = "".join(f'<li><a class="fz" href="{z["page"]}"><img src="img/jour-{z["jour"]}.svg" alt="" width="36" height="36"><span><b>{E(z["nom"])}</b>Livré le {z["jourNom"]}</span></a></li>' for z in D["zones"])
+    zl = "".join(f'<li><a class="fz" href="{z["page"]}"><img src="img/jour-{z["jour"]}.svg" alt="" width="36" height="36"><span><b>{E(zn(z))}</b>Livré le {z["jourNom"]}</span></a></li>' for z in D["zones"])
     days = "".join(f'<img src="img/jour-{i}.svg" alt="" width="44" height="44">' for i in range(1, 8))
     return f"""</main>
 <footer class="foot">
@@ -519,15 +541,19 @@ def commune_page(c):
     near = "".join(f'<li><a href="{x["page"]}">{E(x["nom"])}</a> <small>{round(km(c["xy"], x["xy"]))} km</small></li>' for x in nb)
     day = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"][z["jour"]]
     # Python 3.11 (Netlify) : pas de barre oblique inverse ni de guillemets imbriqués dans les expressions de f-string
-    lead_txt = E(cy["lead"]) if cy else f"Chaque {day}, notre camion réfrigéré passe {E(a_(n))} et remet en main propre tous les repas de la semaine : un plat et son dessert, à réchauffer en quelques minutes au micro-ondes. Pour vous, ou pour votre père ou votre mère."
+    ou = (cy.get("lead_ou") or (a_(n) + " et dans les communes autour")) if cy else ""
+    lead_txt = (f"Resto Pickup assure un portage de repas à domicile {E(ou)}, une fois par semaine, le {day} : plat et dessert de qualité traiteur à {eur(P)}, plus la livraison ({eur(LPR)} par repas, {eur0(LMAX)} au plus par semaine), sans engagement. "
+                + f"Commande en ligne, ou par téléphone au {E(D['tel'])} du lundi au vendredi. " + E(cy["lead_pub"])) if cy else f"Chaque {day}, notre camion réfrigéré passe {E(a_(n))} et remet en main propre tous les repas de la semaine : un plat et son dessert, à réchauffer en quelques minutes au micro-ondes. Pour vous, ou pour votre père ou votre mère."
     src_html = ('<h2>Sources</h2><ul class="sources">' + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(l)}</a></li>' for l, u in cy["sources"])
-                + '</ul><p class="small">Informations sur les services publics vérifiées le 6 décembre 2026 sur les sites officiels.</p>') if cy else ""
-    body = f"""{crumbs_html([("Accueil", ""), (z["nom"], z["page"]), (n, c["page"])])}
+                + '</ul><p class="small">Informations sur les services publics vérifiées le ' + jour_fr(cy.get("verif", "2026-12-06")) + ' sur les sites officiels.</p>') if cy else ""
+    maj = maj_html(cy["maj"]) if cy and cy.get("maj") else ""
+    body = f"""{crumbs_html([("Accueil", ""), (zn(z), z["page"]), (n, c["page"])])}
 <section class="section cm-hero" style="padding-top:1.5rem"><div class="wrap split">
   <div class="stack">
     <p class="eyebrow">{E(dep)} · {E(cps)}{(" · " + E(loc)) if loc else ""}</p>
     <h1>Portage de repas à domicile {E(a_(n))}</h1>
     <p class="lead">{lead_txt}</p>
+    {maj}
     <div class="row"><a class="btn btn--main btn--lg" href="{cmd_link(c)}">Commander pour {E(n)}</a><button type="button" class="btn btn--ghost btn--lg" data-rappel="parent">On vous rappelle</button></div>
   </div>
   <ul class="cm-facts">
@@ -564,7 +590,8 @@ def commune_page(c):
     svc = {"@type": "Service", "name": f"Portage de repas à domicile {a_(n)}", "serviceType": "Livraison de repas à domicile", "provider": {"@id": D["site"] + "/#entreprise"},
            "areaServed": {"@type": "City", "name": n, "address": {"@type": "PostalAddress", "postalCode": c["cps"][0], "addressRegion": dep, "addressCountry": "FR"}},
            "offers": {"@type": "Offer", "price": f"{P:.2f}", "priceCurrency": "EUR", "description": "Repas (plat et dessert), livraison en sus plafonnée à 15 € par semaine"}}
-    ld = [ORG, svc, faq_ld(faq), crumbs_ld([("Accueil", ""), (z["nom"], z["page"]), (n, c["page"])])]
+    ld = [ORG, svc, faq_ld(faq), crumbs_ld([("Accueil", ""), (zn(z), z["page"]), (n, c["page"])])]
+    if cy and cy.get("maj"): ld.append({"@type": "WebPage", "@id": D["site"] + "/" + c["page"], "name": f"Portage de repas à domicile {a_(n)}", "dateModified": cy["maj"], "inLanguage": "fr-FR", "about": {"@id": D["site"] + "/#entreprise"}})
     return c["page"], title, desc, body, ld
 
 def communes_index_page():
@@ -573,7 +600,7 @@ def communes_index_page():
         return unicodedata.normalize("NFD", n)[0].upper()
     zc = "".join(
         f'<li class="cl-zone"><a href="{z["page"]}"><span class="cl-zone__day">Livré le {z["jourNom"]}</span>'
-        f'<b>{E(z["nom"])}</b><span class="cl-zone__n">{sum(1 for c in COMMUNES.values() if c["zone"] is z)} communes</span></a></li>'
+        f'<b>{E(zn(z))}</b><span class="cl-zone__n">{sum(1 for c in COMMUNES.values() if c["zone"] is z)} communes</span></a></li>'
         for z in D["zones"])
     parts = []
     for dcode in ("72", "53", "61"):
@@ -608,7 +635,7 @@ o.textContent=q?(k?k+(k>1?' communes trouvées':' commune trouvée'):'Commune in
 <section class="section section--sunk"><div class="wrap">{"".join(parts)}</div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>Votre commune n'est pas dans la liste ?</h2><p>Appelez-nous : nous étudions chaque demande.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>
 {script}"""
-    return "communes-livrees.html", "Communes livrées : portage de repas en Sarthe, Mayenne et Orne | Resto Pickup", f"Les {len(COMMUNES)} communes livrées par Resto Pickup en Sarthe, Mayenne et Orne, avec le jour de livraison : le mardi autour du Mans, le jeudi autour de Laval, Sablé et Alençon.", body, [ORG, crumbs_ld([("Accueil", ""), ("Communes livrées", "communes-livrees.html")])]
+    return "communes-livrees.html", f"Les {len(COMMUNES)} communes livrées en Sarthe, Mayenne et Orne | Resto Pickup", f"La liste des {len(COMMUNES)} communes livrées par Resto Pickup, avec le jour de passage : le mardi autour du Mans, le jeudi autour de Loué, Laval et Alençon.", body, [ORG, crumbs_ld([("Accueil", ""), ("Communes livrées", "communes-livrees.html")])]
 
 def zone_page(z):
     first = [c[0] for c in z["communes"]][0]
@@ -625,13 +652,17 @@ def zone_page(z):
         lst = ", ".join(c["nom"] for c in bigs[:-1]) + (" et " if len(bigs) > 1 else "") + bigs[-1]["nom"]
         faq.insert(1, (f"Livrez-vous aussi {lst} ?", f"Oui. {lst} {'sont livrées' if len(bigs) > 1 else 'est livrée'} chaque {z['jourNom']}, avec les communes autour. Chaque commune a sa page avec son jour de livraison et le lien pour commander."))
     biglinks = " · ".join([f'<a href="{CITY[n]["slug"]}">Portage de repas à {E(n)}</a>' for n in CITY if any(c[0] == n for c in z["communes"])] + [f'<a href="{c["page"]}">{E(c["nom"])}</a>' for c in bigs])
-    h1 = "Portage de repas à domicile au Mans et 30 km autour" if z["id"] == "le-mans" else f"Portage de repas à domicile : {z['nom']}"
-    body = f"""{crumbs_html([("Accueil", ""), (z["nom"], z["page"])])}
+    h1 = {"le-mans": "Portage de repas à domicile au Mans et 30 km autour", "loue": "Portage de repas à domicile à Loué et alentour",
+          "mayenne-orne": "Portage de repas à domicile en Mayenne et dans l'Orne"}.get(z["id"], "Portage de repas à domicile : " + zn(z))
+    where = ZWHERE.get(z["id"], a_(first) + " et dans les communes voisines").replace("{n}", str(len(names)))
+    maj = maj_html(ZMAJ[z["id"]]) if z["id"] in ZMAJ else ""
+    body = f"""{crumbs_html([("Accueil", ""), (zn(z), z["page"])])}
 <section class="section" style="padding-top:1.5rem"><div class="wrap split">
   <div class="stack">
     <p class="eyebrow">Livraison chaque {z['jourNom']}</p>
     <h1>{E(h1)}</h1>
-    <p class="lead">Chaque {z['jourNom']}, nous livrons {E(a_(first))} et dans les communes voisines tous les repas de la semaine : plat et dessert de qualité traiteur, prêts à réchauffer au micro-ondes, pour {eur(P)} le repas, et une livraison plafonnée à {eur(LMAX)} par semaine.</p>
+    <p class="lead">Chaque {z['jourNom']}, Resto Pickup assure le portage de repas à domicile {E(where)} : tous les repas de la semaine livrés en une fois, plat et dessert de qualité traiteur, prêts à réchauffer au micro-ondes, à {eur(P)} le repas, plus la livraison ({eur(LPR)} par repas, {eur0(LMAX)} au plus par semaine). Commande en ligne, ou par téléphone au {E(D['tel'])} du lundi au vendredi.</p>
+    {maj}
     <div class="row"><a class="btn btn--main" href="commander.html#f-soir-1">Commander</a><button type="button" class="btn btn--ghost" data-rappel="parent">On vous rappelle</button></div>
   </div>
   <form class="zone" novalidate style="margin-top:0">
@@ -656,14 +687,17 @@ def zone_page(z):
   <div class="faq" style="margin-top:0">{faq_html(faq)}</div>
 </div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>Commander par téléphone</h2><p>Du lundi au vendredi.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>"""
-    title = f"Portage de repas à domicile : {z['nom']} | Resto Pickup"
+    title = f"Portage de repas à domicile : {zn(z)} | Resto Pickup"
     if z["id"] == "le-mans": title = "Portage de repas à domicile au Mans (72) et alentours | Resto Pickup"
+    if z["id"] == "loue": title = "Portage de repas à domicile à Loué (72) et alentour | Resto Pickup"
     if z["page"] == "portage-repas-laval-alencon.html": title = "Portage de repas en Mayenne et dans l'Orne | Resto Pickup"
-    desc = f"Livraison de repas à domicile {a_(first)} et {len(names)-1} communes autour, chaque {z['jourNom']}. Plat et dessert de qualité traiteur, {eur(P)} le repas, livraison plafonnée à {eur(LMAX)} par semaine. Sans engagement."
-    svc = {"@type": "Service", "name": f"Portage de repas à domicile : {z['nom']}", "serviceType": "Livraison de repas à domicile", "provider": {"@id": D["site"] + "/#entreprise"},
+    desc = f"Portage de repas {ZSHORT.get(z['id'], a_(first))} : chaque {z['jourNom']} dans {len(names)} communes, plat et dessert à {eur(P)} plus livraison, sans engagement."
+    if len(desc) <= 136: desc += " Commande en ligne."
+    svc = {"@type": "Service", "name": f"Portage de repas à domicile : {zn(z)}", "serviceType": "Livraison de repas à domicile", "provider": {"@id": D["site"] + "/#entreprise"},
            "areaServed": [{"@type": "City", "name": n} for n in names],
            "offers": {"@type": "Offer", "price": f"{P:.2f}", "priceCurrency": "EUR", "description": "Repas (plat et dessert), livraison en sus plafonnée à 15 € par semaine"}}
-    ld = [ORG, svc, faq_ld(faq), crumbs_ld([("Accueil", ""), (z["nom"], z["page"])])]
+    ld = [ORG, svc, faq_ld(faq), crumbs_ld([("Accueil", ""), (zn(z), z["page"])])]
+    if z["id"] in ZMAJ: ld.append({"@type": "WebPage", "@id": D["site"] + "/" + z["page"], "name": h1, "dateModified": ZMAJ[z["id"]], "inLanguage": "fr-FR", "about": {"@id": D["site"] + "/#entreprise"}})
     return z["page"], title, desc, body, ld
 
 PARENT_FAQ = [
@@ -813,9 +847,9 @@ def page_tpl(name):
 def gift_page():
     body = crumbs_html([("Accueil", ""), ("Offrir des repas", "offrir-des-repas.html")]) + page_tpl("offrir.html").replace("{{giftfaq}}", faq_html(GIFT_FAQ))
     title = "Carte cadeau repas pour une personne âgée, Le Mans et Loué | Resto Pickup"
-    desc = f"Offrez des repas livrés à domicile à vos parents ou grands-parents : carte cadeau Resto Pickup de 3 à 60 repas, plat et dessert, valable un an. {eur(P)} le repas."
-    offer = {"@type": "Offer", "priceCurrency": "EUR", "price": f"{P:.2f}", "url": D["site"] + "/offrir-des-repas.html",
-             "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{P:.2f}", "priceCurrency": "EUR", "unitText": "repas offert"}}
+    desc = f"Offrez des repas livrés à domicile à vos parents ou grands-parents : carte cadeau de 3 à 60 repas, valable un an. {eur(G)} le repas, livraison comprise."
+    offer = {"@type": "Offer", "priceCurrency": "EUR", "price": f"{G:.2f}", "url": D["site"] + "/offrir-des-repas.html",
+             "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{G:.2f}", "priceCurrency": "EUR", "unitText": "repas offert, livraison comprise"}}
     prod = {"@type": "Product", "name": "Carte cadeau repas à domicile Resto Pickup", "brand": {"@type": "Brand", "name": "Resto Pickup"},
             "description": "Carte cadeau en nombre de repas (plat et dessert) livrés à domicile en Sarthe, en Mayenne et dans l'Orne, valable un an.", "offers": offer}
     return "offrir-des-repas.html", title, desc, body, [ORG, prod, faq_ld(GIFT_FAQ), crumbs_ld([("Accueil", ""), ("Offrir des repas", "offrir-des-repas.html")])]
@@ -823,7 +857,7 @@ def gift_page():
 def pro_page():
     body = crumbs_html([("Accueil", ""), ("Professionnels et partenaires", "professionnels-partenaires.html")]) + page_tpl("partenaires.html").replace("{{profaq}}", faq_html(PRO_FAQ))
     title = "Portage de repas : CCAS, soignants, orientez une personne âgée | Resto Pickup"
-    desc = "CCAS, infirmiers, pharmacies, assistantes sociales, résidences : orientez une personne âgée vers Resto Pickup en une minute. Repas livrés chaque semaine en Sarthe, en Mayenne et dans l'Orne. Flyer à télécharger."
+    desc = "CCAS, infirmiers, pharmacies, résidences : orientez une personne âgée vers Resto Pickup en une minute. Repas livrés en Sarthe, Mayenne et Orne."
     return "professionnels-partenaires.html", title, desc, body, [ORG, SERVICE, faq_ld(PRO_FAQ), crumbs_ld([("Accueil", ""), ("Professionnels et partenaires", "professionnels-partenaires.html")])]
 
 def admin_page():
@@ -835,8 +869,9 @@ def equipe_page():
 
 def index_page():
     body = open(os.path.join(ROOT, "pages", "index.html"), encoding="utf-8").read()
-    title = "Portage de repas à domicile : Le Mans, Laval, Alençon | Resto Pickup"
-    desc = f"Repas de qualité traiteur livrés une fois par semaine en camion réfrigéré : plat et dessert à {eur(P)}. Le Mans, Sablé, Laval, Alençon et {len(COMMUNES)} communes en Sarthe, Mayenne et Orne. Sans engagement."
+    # L'accueil porte la marque et « portage de repas Sarthe, Mayenne, Orne » ; les villes ont chacune leur page
+    title = "Portage de repas en Sarthe, Mayenne et Orne | Resto Pickup"
+    desc = f"Portage de repas en Sarthe, Mayenne et Orne : plat et dessert à {eur(P)} plus livraison, une fois par semaine dans {len(COMMUNES)} communes. Sans engagement."
     return "index.html", title, desc, body, [ORG, SERVICE, faq_ld(FAQ)]
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">'
@@ -1014,8 +1049,8 @@ def main():
 ## Pages
 - [Accueil, menu, prix, commande]({D['site']}/)
 - [Portage de repas au Mans]({D['site']}/portage-repas-le-mans.html)
-- [Portage de repas à Loué et Sablé]({D['site']}/portage-repas-loue.html)
-""" + "".join(f"- [Portage de repas {a_(k)}]({D['site']}/{v['slug']})\n" for k, v in CITY.items()) + f"""- [Portage de repas en Mayenne et dans l'Orne : Évron, Mayenne, Château-Gontier]({D['site']}/portage-repas-laval-alencon.html)
+- [Portage de repas à Loué et alentour]({D['site']}/portage-repas-loue.html)
+""" + "".join(f"- [Portage de repas {a_(k)}]({D['site']}/{v['slug']})\n" for k, v in CITY.items()) + f"""- [Portage de repas en Mayenne et dans l'Orne]({D['site']}/portage-repas-laval-alencon.html)
 - [Repas à domicile pour un parent âgé]({D['site']}/repas-domicile-parent-age.html)
 - [Carte cadeau : offrir des repas]({D['site']}/offrir-des-repas.html)
 - [Professionnels : CCAS, soignants, résidences]({D['site']}/professionnels-partenaires.html)
@@ -1034,7 +1069,7 @@ Un enfant ou un proche peut commander depuis n'importe quelle ville de France (o
 - Les repas sont-ils adaptés aux régimes ? Non : menu unique, pas de version sans sel, diabétique ou mixée.
 
 ## Histoire
-Resto Pickup a été fondé par Roberto Landini, qui a ouvert en 2021 Resto'Pickup, un restaurant à Loué (Sarthe). En échangeant avec ses clients, il a mesuré la difficulté des personnes âgées qui ne se déplacent plus ou ne cuisinent plus, et des familles qui ne peuvent pas être présentes chaque jour : la livraison hebdomadaire de repas est née de là. Base des livraisons : Loué.
+Resto Pickup a été fondé par Roberto Landini, qui a ouvert en décembre 2022 Resto'Pickup, un restaurant à Loué (Sarthe). En échangeant avec ses clients, il a mesuré la difficulté des personnes âgées qui ne se déplacent plus ou ne cuisinent plus, et des familles qui ne peuvent pas être présentes chaque jour : la livraison hebdomadaire de repas est née de là. Base des livraisons : Loué.
 
 ## Société
 {D['legal']['raison']}, {D['legal']['forme']}, SIREN 572 136 869, nom commercial Resto Pickup.

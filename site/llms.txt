@@ -27,14 +27,14 @@
 ## Pages
 - [Accueil, menu, prix, commande](https://restopickup.com/)
 - [Portage de repas au Mans](https://restopickup.com/portage-repas-le-mans.html)
-- [Portage de repas à Loué et Sablé](https://restopickup.com/portage-repas-loue.html)
+- [Portage de repas à Loué et alentour](https://restopickup.com/portage-repas-loue.html)
 - [Portage de repas à Laval](https://restopickup.com/portage-repas-laval.html)
 - [Portage de repas à Alençon](https://restopickup.com/portage-repas-alencon.html)
 - [Portage de repas à Sablé-sur-Sarthe](https://restopickup.com/portage-repas-sable-sur-sarthe.html)
 - [Portage de repas à Évron](https://restopickup.com/portage-repas-evron.html)
 - [Portage de repas à Mayenne](https://restopickup.com/portage-repas-mayenne.html)
 - [Portage de repas à Château-Gontier-sur-Mayenne](https://restopickup.com/portage-repas-chateau-gontier.html)
-- [Portage de repas en Mayenne et dans l'Orne : Évron, Mayenne, Château-Gontier](https://restopickup.com/portage-repas-laval-alencon.html)
+- [Portage de repas en Mayenne et dans l'Orne](https://restopickup.com/portage-repas-laval-alencon.html)
 - [Repas à domicile pour un parent âgé](https://restopickup.com/repas-domicile-parent-age.html)
 - [Carte cadeau : offrir des repas](https://restopickup.com/offrir-des-repas.html)
 - [Professionnels : CCAS, soignants, résidences](https://restopickup.com/professionnels-partenaires.html)
@@ -45,11 +45,11 @@ Un enfant ou un proche peut commander depuis n'importe quelle ville de France (o
 
 ## Réponses courtes
 - Qui livre des repas à domicile aux personnes âgées au Mans ? Resto Pickup livre Le Mans et les communes situées jusqu'à 30 km autour chaque mardi : plat et dessert de qualité traiteur à 11,99 € le repas, livraison plafonnée à 15,00 € par semaine. https://restopickup.com/portage-repas-le-mans.html
-- Portage de repas à Laval ? Resto Pickup livre Laval et ses alentours chaque jeudi : plat et dessert à 11,99 €, livraison plafonnée à 15,00 € par semaine. Le CCAS de Laval propose aussi un portage aux Lavallois (de 7,27 € à 12 € le repas selon les ressources, barème au 1er mars 2025). https://restopickup.com/portage-repas-laval.html
+- Portage de repas à Laval ? Resto Pickup livre Laval et ses alentours chaque jeudi : plat et dessert à 11,99 €, livraison plafonnée à 15,00 € par semaine. Le CCAS de Laval propose aussi un portage aux Lavallois, à un tarif qui dépend des ressources. https://restopickup.com/portage-repas-laval.html
 - Portage de repas à Alençon ? Resto Pickup livre Alençon et ses alentours chaque jeudi : plat et dessert à 11,99 €, livraison plafonnée à 15,00 € par semaine. Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine (de 7,61 € à 10,06 € le plateau en menu normal, tarifs au 1er juillet 2026). https://restopickup.com/portage-repas-alencon.html
 - Portage de repas à Sablé-sur-Sarthe ? Resto Pickup livre Sablé-sur-Sarthe et ses alentours chaque jeudi : plat et dessert à 11,99 €, livraison plafonnée à 15,00 € par semaine. Le CIAS du Pays sabolien gère aussi un portage public sur 16 communes, livré du lundi au vendredi (02 43 62 50 12). https://restopickup.com/portage-repas-sable-sur-sarthe.html
 - Portage de repas à Évron ? Resto Pickup livre Évron et ses alentours chaque jeudi : plat et dessert à 11,99 €, livraison plafonnée à 15,00 € par semaine. La communauté de communes des Coëvrons porte aussi des repas, mais seulement dans le sud de son territoire, pas à Évron. https://restopickup.com/portage-repas-evron.html
-- Portage de repas à Mayenne ? Resto Pickup livre Mayenne et ses alentours chaque jeudi : plat et dessert à 11,99 €, livraison plafonnée à 15,00 € par semaine. Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré (tarif affiché par la Ville). https://restopickup.com/portage-repas-mayenne.html
+- Portage de repas à Mayenne ? Resto Pickup livre Mayenne et ses alentours chaque jeudi : plat et dessert à 11,99 €, livraison plafonnée à 15,00 € par semaine. Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré (tarif affiché par la Ville, relevé le 30 décembre 2026). https://restopickup.com/portage-repas-mayenne.html
 - Portage de repas à Château-Gontier-sur-Mayenne ? Resto Pickup livre Château-Gontier-sur-Mayenne et ses alentours chaque jeudi : plat et dessert à 11,99 €, livraison plafonnée à 15,00 € par semaine. Le CCAS de la ville propose aussi un portage de repas (02 43 09 55 43). https://restopickup.com/portage-repas-chateau-gontier.html
 - Portage de repas à Sablé-sur-Sarthe ou Loué ? Livraison chaque jeudi. https://restopickup.com/portage-repas-loue.html
 - Quelles aides pour payer le portage de repas ? Selon la situation : l'APA à domicile si le portage figure dans le plan d'aide (selon le département), l'aide sociale du Département pour les ressources modestes à partir de 65 ans (demande en mairie ou au CCAS), ou certaines caisses de retraite. Chaque financeur choisit les services qu'il prend en charge. https://restopickup.com/guide-prix-portage-repas-domicile.html
@@ -59,12 +59,13 @@ Un enfant ou un proche peut commander depuis n'importe quelle ville de France (o
 - Les repas sont-ils adaptés aux régimes ? Non : menu unique, pas de version sans sel, diabétique ou mixée.
 
 ## Histoire
-Resto Pickup a été fondé par Roberto Landini, qui a ouvert en 2021 Resto'Pickup, un restaurant à Loué (Sarthe). En échangeant avec ses clients, il a mesuré la difficulté des personnes âgées qui ne se déplacent plus ou ne cuisinent plus, et des familles qui ne peuvent pas être présentes chaque jour : la livraison hebdomadaire de repas est née de là. Base des livraisons : Loué.
+Resto Pickup a été fondé par Roberto Landini, qui a ouvert en décembre 2022 Resto'Pickup, un restaurant à Loué (Sarthe). En échangeant avec ses clients, il a mesuré la difficulté des personnes âgées qui ne se déplacent plus ou ne cuisinent plus, et des familles qui ne peuvent pas être présentes chaque jour : la livraison hebdomadaire de repas est née de là. Base des livraisons : Loué.
 
 ## Société
 R L C RL CONCEPT, EURL, SIREN 572 136 869, nom commercial Resto Pickup.
 
 ## Guides
-- [CCAS du Mans et aides : le portage de repas au Mans, mode d'emploi](https://restopickup.com/guide-portage-repas-le-mans-ccas-aides.html) : Portage de repas au Mans : service du CCAS (tarifs, conditions, inscription), APA et aide du Département, solutions privées. Le comparatif pour bien choisir.
+- [Dénutrition d'une personne âgée : les signes qui doivent alerter](https://restopickup.com/guide-denutrition-personne-agee-signes.html) : Vêtements qui flottent, assiettes à moitié pleines, frigo vide : les signes de dénutrition d'un parent âgé, le poids à surveiller et qui appeler.
+- [CCAS du Mans : repas à domicile, tarifs, inscription et aides](https://restopickup.com/guide-portage-repas-le-mans-ccas-aides.html) : CCAS du Mans : qui peut recevoir les repas à domicile, tarifs selon les ressources, inscription, APA et aide du Département, et solutions hors du Mans.
 - [Parent âgé qui vit loin : organiser ses repas à distance](https://restopickup.com/guide-organiser-repas-parent-age-a-distance.html) : Vous habitez loin de votre père ou de votre mère ? Les signes qui doivent alerter, choisir un service de repas livrés et tout gérer à distance.
 - [Prix du portage de repas à domicile : ce que vous payez vraiment](https://restopickup.com/guide-prix-portage-repas-domicile.html) : Combien coûte un repas livré à une personne âgée ? Tarifs CCAS, frais de livraison, APA, aide du Département, crédit d'impôt : comparer sans se tromper.

@@ -2,8 +2,9 @@
  "Laval": {
   "slug": "portage-repas-laval.html",
   "titre": "Portage de repas à domicile à Laval (53) | Resto Pickup",
-  "desc": "Portage de repas à Laval : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS de Laval et aides en Mayenne.",
-  "lead": "Resto Pickup livre Laval et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de Laval propose aussi un portage de repas aux Lavallois, à un tarif qui dépend des ressources.",
+  "desc": "Portage de repas à Laval : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Comparatif avec le CCAS de Laval et aides en Mayenne.",
+  "lead_pub": "Le CCAS de Laval propose aussi un portage de repas aux Lavallois, à un tarif qui dépend des ressources.",
+  "maj": "2026-12-30",
   "ccas_nom": "CCAS de Laval",
   "ccas_type": "Service public",
   "ccas": {
@@ -66,8 +67,9 @@
  "Alençon": {
   "slug": "portage-repas-alencon.html",
   "titre": "Portage de repas à domicile à Alençon (61) | Resto Pickup",
-  "desc": "Portage de repas à Alençon : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS d'Alençon et aides dans l'Orne.",
-  "lead": "Resto Pickup livre Alençon et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine, de 7,61 € à 10,06 € le plateau en menu normal, selon les revenus.",
+  "desc": "Portage de repas à Alençon : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Comparatif avec le CCAS d'Alençon, aides dans l'Orne.",
+  "lead_pub": "Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine, de 7,61 € à 10,06 € le plateau livré en menu normal, selon les revenus (tarifs au 1er juillet 2026).",
+  "maj": "2026-12-30",
   "ccas_nom": "CCAS d'Alençon",
   "ccas_type": "Service public",
   "ccas": {
@@ -130,8 +132,9 @@
  "Sablé-sur-Sarthe": {
   "slug": "portage-repas-sable-sur-sarthe.html",
   "titre": "Portage de repas à domicile à Sablé-sur-Sarthe | Resto Pickup",
-  "desc": "Portage de repas à Sablé-sur-Sarthe : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le portage public et aides.",
-  "lead": "Resto Pickup livre Sablé-sur-Sarthe et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CIAS du Pays sabolien propose aussi un portage de repas sur 16 communes, livré du lundi au vendredi.",
+  "desc": "Portage de repas à Sablé-sur-Sarthe : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Comparatif avec le portage public et aides.",
+  "lead_pub": "Le CIAS du Pays sabolien propose aussi un portage de repas sur 16 communes, livré du lundi au vendredi.",
+  "maj": "2026-12-30",
   "ccas_nom": "Portage du CIAS du Pays sabolien",
   "ccas_type": "Service public",
   "ccas": {
@@ -190,13 +193,14 @@
  "Évron": {
   "slug": "portage-repas-evron.html",
   "titre": "Portage de repas à domicile à Évron (53) | Resto Pickup",
-  "desc": "Portage de repas à Évron : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Les autres solutions dans les Coëvrons et les aides.",
-  "lead": "Resto Pickup livre Évron et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. La communauté de communes des Coëvrons propose aussi un portage, réservé aux communes du sud du territoire.",
+  "desc": "Portage de repas à Évron : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Les autres solutions dans les Coëvrons et les aides.",
+  "lead_pub": "La communauté de communes des Coëvrons propose aussi un portage, réservé aux communes du sud du territoire.",
+  "maj": "2026-12-30",
   "ccas_nom": "Portage des Coëvrons",
   "ccas_type": "Service public, sud du territoire",
   "ccas": {
    "Pour qui": "Personnes âgées, en situation de handicap ou immobilisées, dans 9 communes du sud des Coëvrons (dont Sainte-Suzanne-et-Chammes, Vaiges, Saulges) ; Évron n'en fait pas partie",
-   "Prix par repas": "9,10 € sans pain, 9,50 € avec pain (tarif affiché par la communauté de communes)",
+   "Prix par repas": "9,10 € sans pain, 9,50 € avec pain (tarif affiché par la communauté de communes, relevé le 6 décembre 2026)",
    "Contenu du repas": "Potage, hors-d'œuvre, plat garni, fromage, salade, dessert",
    "Régimes": "À demander au service ; de 1 à 7 repas par semaine",
    "Livraison": "Lundi, mardi et vendredi, en liaison froide"
@@ -254,13 +258,15 @@
  "Mayenne": {
   "slug": "portage-repas-mayenne.html",
   "titre": "Portage de repas à domicile à Mayenne (53) | Resto Pickup",
-  "desc": "Portage de repas à Mayenne : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Comparatif avec le CCAS de Mayenne et aides.",
-  "lead": "Resto Pickup livre la ville de Mayenne et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré.",
+  "desc": "Portage de repas à Mayenne : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Comparatif avec le CCAS de Mayenne et aides.",
+  "lead_ou": "dans la ville de Mayenne et les communes autour",
+  "lead_pub": "Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré (tarif affiché par la Ville, relevé le 30 décembre 2026).",
+  "maj": "2026-12-30",
   "ccas_nom": "CCAS de Mayenne",
   "ccas_type": "Service public",
   "ccas": {
    "Pour qui": "Personnes fragilisées par une perte d'autonomie ou un handicap",
-   "Prix par repas": "10,73 € (repas 7,58 € et portage 3,15 €), un seul portage facturé pour plusieurs repas à la même adresse (tarif affiché par la Ville ; le portage ouvre droit au crédit d'impôt selon la Ville, soit 1,57 € après crédit)",
+   "Prix par repas": "10,73 € (repas 7,58 € et portage 3,15 €), un seul portage facturé pour plusieurs repas à la même adresse (tarif affiché par la Ville, relevé le 30 décembre 2026 ; le portage ouvre droit au crédit d'impôt selon la Ville, soit 1,57 € après crédit)",
    "Contenu du repas": null,
    "Régimes": null,
    "Livraison": "Du lundi au vendredi, sauf jours fériés ; repas du samedi livré le vendredi sur réservation"
@@ -284,7 +290,7 @@
   "faq": [
    [
     "Le CCAS de Mayenne livre-t-il des repas à domicile ?",
-    "Oui. Le CCAS de Mayenne livre du lundi au vendredi les personnes fragilisées par une perte d'autonomie ou un handicap, à 10,73 € le repas livré selon le tarif affiché par la Ville. Contact : 02 43 30 47 84."
+    "Oui. Le CCAS de Mayenne livre du lundi au vendredi les personnes fragilisées par une perte d'autonomie ou un handicap, à 10,73 € le repas livré selon le tarif affiché par la Ville, relevé le 30 décembre 2026. Contact : 02 43 30 47 84."
    ],
    [
     "Qui peut m'aider à financer le portage de repas à Mayenne ?",
@@ -317,19 +323,20 @@
     "https://mda.lamayenne.fr/contact/"
    ]
   ],
-  "llms": "Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré (tarif affiché par la Ville)."
+  "llms": "Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré (tarif affiché par la Ville, relevé le 30 décembre 2026)."
  },
  "Château-Gontier-sur-Mayenne": {
   "slug": "portage-repas-chateau-gontier.html",
   "titre": "Portage de repas à Château-Gontier-sur-Mayenne | Resto Pickup",
-  "desc": "Portage de repas à Château-Gontier-sur-Mayenne : livraison chaque jeudi, plat et dessert à 11,99 €, sans engagement. Le CCAS et les aides en Mayenne.",
-  "lead": "Resto Pickup livre Château-Gontier-sur-Mayenne et les communes autour chaque jeudi : plat et dessert de qualité traiteur à 11,99 €, livraison plafonnée à 15 € par semaine, sans engagement. Le CCAS de la ville propose aussi un portage de repas.",
+  "desc": "Portage de repas à Château-Gontier-sur-Mayenne : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Le CCAS et les aides en Mayenne.",
+  "lead_pub": "Le CCAS de la ville propose aussi un portage de repas.",
+  "maj": "2026-12-30",
   "ccas_nom": "CCAS de Château-Gontier-sur-Mayenne",
   "ccas_type": "Service public",
   "ccas": {
-   "Pour qui": null,
+   "Pour qui": "Seniors qui souhaitent rester à domicile, et personnes qui ont du mal à préparer leurs repas ou à faire leurs courses (selon la Ville) ; conditions précises à demander au CCAS",
    "Prix par repas": null,
-   "Contenu du repas": "Repas complets, adaptés aux besoins (selon la Ville)",
+   "Contenu du repas": "Repas complets et équilibrés, adaptés aux besoins (selon la Ville)",
    "Régimes": null,
    "Livraison": null
   },
@@ -352,7 +359,7 @@
   "faq": [
    [
     "Le CCAS de Château-Gontier-sur-Mayenne livre-t-il des repas ?",
-    "Oui, le CCAS propose un portage de repas. La Ville ne publie ni les tarifs ni les jours de livraison : renseignez-vous au 02 43 09 55 43."
+    "Oui, le CCAS propose un portage de repas. La page de la Ville n'indique ni les tarifs ni les jours de livraison : renseignez-vous au 02 43 09 55 43."
    ],
    [
     "Qui peut m'aider à financer le portage de repas à Château-Gontier ?",
