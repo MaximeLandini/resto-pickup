@@ -4,7 +4,7 @@
   "titre": "Portage de repas à domicile à Laval (53) | Resto Pickup",
   "desc": "Portage de repas à Laval : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Comparatif avec le CCAS de Laval et aides en Mayenne.",
   "lead_pub": "Le CCAS de Laval propose aussi un portage de repas aux Lavallois, à un tarif qui dépend des ressources.",
-  "maj": "2026-12-30",
+  "maj": "2027-01-01",
   "ccas_nom": "CCAS de Laval",
   "ccas_type": "Service public",
   "ccas": {
@@ -12,7 +12,7 @@
    "Prix par repas": "Selon les ressources, à demander au CCAS",
    "Contenu du repas": "Potage, entrée, plat, fromage et/ou dessert, pain",
    "Régimes": "Sans sel ajouté, sans sucre ajouté, sans porc",
-   "Livraison": "Du lundi au vendredi, en véhicule réfrigéré ; repas assurés 7 jours sur 7"
+   "Livraison": "Du lundi au vendredi, en véhicule réfrigéré ; repas assurés 7 jours sur 7 ; mise en place en 5 jours, immédiate en cas de sortie d'hospitalisation"
   },
   "ccas_contact": "Service autonomie aide et soins à domicile, 22 place Albert Jacquard, 53000 Laval",
   "ccas_tel": "02 43 49 47 30",
@@ -47,7 +47,7 @@
    ],
    [
     "Aides et soins à domicile, Ville de Laval",
-    "https://www.laval.fr/au-quotidien/solidarite-ccas/centre-communal-daction-sociale-ccas/aides-et-soins-a-domicile"
+    "https://www.laval.fr/au-quotidien/aides-et-solidarites/centre-communal-daction-sociale-ccas/aides-et-soins-a-domicile"
    ],
    [
     "Mes droits et démarches, Maison départementale de l'autonomie de la Mayenne",
@@ -62,7 +62,8 @@
     "https://mda.lamayenne.fr/contact/"
    ]
   ],
-  "llms": "Le CCAS de Laval propose aussi un portage aux Lavallois, à un tarif qui dépend des ressources."
+  "llms": "Le CCAS de Laval propose aussi un portage aux Lavallois, à un tarif qui dépend des ressources.",
+  "verif": "2027-01-01"
  },
  "Alençon": {
   "slug": "portage-repas-alencon.html",
@@ -127,14 +128,15 @@
     "https://www.orne.fr/services/seniors/centre-local-dinformation-et-de-coordination"
    ]
   ],
-  "llms": "Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine (de 7,61 € à 10,06 € le plateau en menu normal, tarifs au 1er juillet 2026)."
+  "llms": "Le CCAS d'Alençon propose aussi un portage sur la Communauté urbaine (de 7,61 € à 10,06 € le plateau en menu normal, tarifs au 1er juillet 2026).",
+  "verif": "2027-01-01"
  },
  "Sablé-sur-Sarthe": {
   "slug": "portage-repas-sable-sur-sarthe.html",
   "titre": "Portage de repas à domicile à Sablé-sur-Sarthe | Resto Pickup",
   "desc": "Portage de repas à Sablé-sur-Sarthe : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Comparatif avec le portage public et aides.",
   "lead_pub": "Le CIAS du Pays sabolien propose aussi un portage de repas sur 16 communes, livré du lundi au vendredi.",
-  "maj": "2026-12-30",
+  "maj": "2027-01-01",
   "ccas_nom": "Portage du CIAS du Pays sabolien",
   "ccas_type": "Service public",
   "ccas": {
@@ -142,7 +144,7 @@
    "Prix par repas": "Tarif voté chaque année, non publié en ligne : à demander au service",
    "Contenu du repas": "Potage, entrée, plat et accompagnement, salade, fromage, dessert",
    "Régimes": "Régime spécifique noté à l'inscription",
-   "Livraison": "Le matin dès 7 h, du lundi au vendredi ; repas du week-end livrés le vendredi"
+   "Livraison": "Le matin dès 7 h, du lundi au vendredi ; repas du week-end livrés le vendredi ; cinq jours ouvrés pour la mise en place"
   },
   "ccas_contact": "Pôle seniors et autonomie du CCAS, 5 rue Haute Saint-Martin, 72300 Sablé-sur-Sarthe",
   "ccas_tel": "02 43 62 50 12",
@@ -188,25 +190,26 @@
     "https://www.sarthe.fr/solidarite-autonomie/personnes-agees/allocation-personnalisee-dautonomie-apa"
    ]
   ],
-  "llms": "Le CIAS du Pays sabolien gère aussi un portage public sur 16 communes, livré du lundi au vendredi (02 43 62 50 12)."
+  "llms": "Le CIAS du Pays sabolien gère aussi un portage public sur 16 communes, livré du lundi au vendredi (02 43 62 50 12).",
+  "verif": "2027-01-01"
  },
  "Évron": {
   "slug": "portage-repas-evron.html",
   "titre": "Portage de repas à domicile à Évron (53) | Resto Pickup",
   "desc": "Portage de repas à Évron : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Les autres solutions dans les Coëvrons et les aides.",
   "lead_pub": "La communauté de communes des Coëvrons propose aussi un portage, réservé aux communes du sud du territoire.",
-  "maj": "2026-12-30",
+  "maj": "2027-01-01",
   "ccas_nom": "Portage des Coëvrons",
   "ccas_type": "Service public, sud du territoire",
   "ccas": {
    "Pour qui": "Personnes âgées, en situation de handicap ou immobilisées, dans 9 communes du sud des Coëvrons (dont Sainte-Suzanne-et-Chammes, Vaiges, Saulges) ; Évron n'en fait pas partie",
-   "Prix par repas": "9,10 € sans pain, 9,50 € avec pain (tarif affiché par la communauté de communes, relevé le 6 décembre 2026)",
+   "Prix par repas": "9,10 € sans pain, 9,50 € avec pain (tarif affiché par la communauté de communes, relevé le 1er janvier 2027)",
    "Contenu du repas": "Potage, hors-d'œuvre, plat garni, fromage, salade, dessert",
    "Régimes": "À demander au service ; de 1 à 7 repas par semaine",
-   "Livraison": "Lundi, mardi et vendredi, en liaison froide"
+   "Livraison": "Le lundi, le mardi et le vendredi matin, en liaison froide"
   },
-  "ccas_contact": "Communauté de communes des Coëvrons, 2 avenue Raoul Vadepied, Châtres-la-Forêt, 53600 Évron",
-  "ccas_tel": "02 43 66 32 00",
+  "ccas_contact": "Maison des Solidarités des Coëvrons, 6 rue du Petit Rocher, 53270 Sainte-Suzanne-et-Chammes",
+  "ccas_tel": "02 43 01 86 01",
   "aides": [
    {
     "titre": "Maison du Département d'Évron",
@@ -224,7 +227,7 @@
   "faq": [
    [
     "Qui livre des repas à domicile à Évron ?",
-    "La communauté de communes des Coëvrons porte des repas dans le sud de son territoire, mais pas à Évron, où le portage est assuré par une association. Resto Pickup livre Évron chaque jeudi."
+    "La communauté de communes des Coëvrons porte des repas dans neuf communes du sud de son territoire, mais pas à Évron : pour Évron, elle renvoie vers l'ADMR d'Évron, une association. Resto Pickup livre Évron chaque jeudi."
    ],
    [
     "Qui peut m'aider à financer le portage de repas autour d'Évron ?",
@@ -253,7 +256,8 @@
     "https://mda.lamayenne.fr/contact/"
    ]
   ],
-  "llms": "La communauté de communes des Coëvrons porte aussi des repas, mais seulement dans le sud de son territoire, pas à Évron."
+  "llms": "La communauté de communes des Coëvrons porte aussi des repas, mais seulement dans le sud de son territoire, pas à Évron.",
+  "verif": "2027-01-01"
  },
  "Mayenne": {
   "slug": "portage-repas-mayenne.html",
@@ -323,7 +327,8 @@
     "https://mda.lamayenne.fr/contact/"
    ]
   ],
-  "llms": "Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré (tarif affiché par la Ville, relevé le 30 décembre 2026)."
+  "llms": "Le CCAS de Mayenne propose aussi un portage, à 10,73 € le repas livré (tarif affiché par la Ville, relevé le 30 décembre 2026).",
+  "verif": "2026-12-30"
  },
  "Château-Gontier-sur-Mayenne": {
   "slug": "portage-repas-chateau-gontier.html",
@@ -388,6 +393,7 @@
     "https://mda.lamayenne.fr/contact/"
    ]
   ],
-  "llms": "Le CCAS de la ville propose aussi un portage de repas (02 43 09 55 43)."
+  "llms": "Le CCAS de la ville propose aussi un portage de repas (02 43 09 55 43).",
+  "verif": "2026-12-30"
  }
 }

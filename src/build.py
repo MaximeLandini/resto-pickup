@@ -212,7 +212,36 @@ ZWHERE = {"le-mans": "au Mans et dans les communes jusqu'à 30 km autour",
           "loue": "à Loué et dans les communes voisines",
           "mayenne-orne": "dans {n} communes, en Mayenne, autour d'Alençon (Orne) et dans une partie de la Sarthe, dont Meslay-du-Maine, Montsûrs et Villaines-la-Juhel"}
 ZSHORT = {"le-mans": "au Mans et 30 km autour", "loue": "à Loué et alentour", "mayenne-orne": "en Mayenne et dans l'Orne"}
-ZMAJ = {"le-mans": "2026-12-30", "loue": "2026-12-30", "mayenne-orne": "2026-12-30"}
+ZMAJ = {"le-mans": "2027-01-01", "loue": "2026-12-30", "mayenne-orne": "2026-12-30"}
+# Ancre des liens vers les pages zones depuis l'accueil : le mot-clé de la page, pas « Tout sur la livraison »
+ZANCHOR = {"le-mans": "Portage de repas au Mans et 30 km autour", "loue": "Portage de repas à Loué et alentour", "mayenne-orne": "Portage de repas en Mayenne et dans l'Orne"}
+# Page zone du Mans : comparatif avec le portage de la Ville, comme sur les pages villes. Search Console au 01/01/2027 :
+# sur les requêtes « mans », le guide du CCAS (position 45) passait devant la page zone (68). Faits relus sur lemans.fr le 01/01/2027.
+ZCITY = {"le-mans": {
+    "nom": "Le Mans", "verif": "2027-01-01", "verif_aides": "2027-01-01",
+    "lead_pub": "Le CCAS du Mans propose aussi un portage de repas aux Manceaux retraités de plus de 60 ans ou en situation de handicap, à un tarif qui dépend des ressources.",
+    "ccas_nom": "CCAS du Mans", "ccas_type": "Service public",
+    "ccas": {"Pour qui": "Retraités de plus de 60 ans et adultes en situation de handicap habitant Le Mans ; dérogation possible, pour une durée limitée, pour une personne isolée en difficulté passagère",
+             "Prix par repas": "De 9,10 € à 12,60 € selon les ressources, 5,10 € avec l'aide sociale du Département (tarifs au 1er mars 2025)",
+             "Contenu du repas": "Potage, entrée, plat et garniture, laitage, dessert, pain ; deux choix par jour",
+             "Régimes": "Huit régimes sur prescription médicale",
+             "Livraison": "Du lundi au vendredi, en véhicule frigorifique ; repas du week-end livrés à l'avance"},
+    "ccas_contact": "Service Aides et soins à domicile, 72 rue du Miroir, 72100 Le Mans",
+    "ccas_tel": "02 43 72 42 10",
+    "aides": [
+        {"titre": "Sarthe Autonomie, accueil du Mans", "adresse": "2 rue des Maillets, Le Mans", "tel": "02 43 81 40 40",
+         "texte": "Un guichet d'accueil qui informe les personnes âgées et leurs proches."},
+        {"titre": "Aide sociale au portage de repas", "adresse": "", "tel": "",
+         "texte": "Sous conditions de ressources, à partir de 65 ans (60 ans en cas d'inaptitude au travail). La demande se fait à la mairie ou au CCAS. Au CCAS du Mans, le reste à charge est alors de 5,10 € le repas (tarif au 1er mars 2025)."},
+    ],
+    "more": '<p class="vaides__note">Tarifs détaillés, inscription et aides : lisez notre guide <a href="guide-portage-repas-le-mans-ccas-aides.html">CCAS du Mans : repas à domicile, tarifs, inscription et aides</a>.</p>',
+    "faq": [("Quelle différence avec le portage de repas du CCAS du Mans ?", "Le CCAS du Mans livre du lundi au vendredi les retraités manceaux de plus de 60 ans et les adultes en situation de handicap, de 9,10 € à 12,60 € le repas selon les ressources (tarifs au 1er mars 2025), avec des régimes sur prescription médicale. Resto Pickup livre tout le monde, au Mans et jusqu'à 30 km autour, une fois par semaine, sans régime spécial, et ses repas n'ouvrent droit ni à l'APA, ni à l'aide sociale, ni au crédit d'impôt.")],
+    "sources": [
+        ("Le portage de repas, Ville du Mans (page mise à jour le 1er août 2025)", "https://www.lemans.fr/mon-quotidien/solidarite-et-sante/laide-a-la-personne/le-portage-de-repas"),
+        ("Sarthe Autonomie, territoire Le Mans, pour-les-personnes-agees.gouv.fr", "https://www.pour-les-personnes-agees.gouv.fr/annuaire-points-dinformation-et-plateformes-de-repit/CLIC/sarthe-72/le-mans-72000/sarthe-autonomie-territoire-le-mans/89794"),
+        ("Allocation personnalisée d'autonomie (APA), Département de la Sarthe", "https://www.sarthe.fr/solidarite-autonomie/personnes-agees/allocation-personnalisee-dautonomie-apa"),
+        ("Personne âgée : aide financière pour payer le portage des repas, service-public.gouv.fr", "https://www.service-public.gouv.fr/particuliers/vosdroits/F248"),
+    ]}}
 _MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 def jour_fr(iso):
     y, mo, d = iso.split("-")
@@ -285,7 +314,7 @@ def zonedays():
         out.append(f'<details class="zd"><summary><img src="img/jour-{z["jour"]}.svg" alt="" width="44" height="44"><span><b>{E(zn(z))}</b>Livré le {z["jourNom"]}, {len(names)} communes</span></summary>'
                    f'<p class="zd__list">{E(", ".join(names))}.</p>'
                    + "".join(f'<a href="{CITY[n]["slug"]}">Portage de repas à {E(n)}</a><br>' for n in CITY if n in names)
-                   + f'<a href="{z["page"]}">Tout sur la livraison : {E(zn(z))}</a></details>')
+                   + f'<a href="{z["page"]}">{E(ZANCHOR.get(z["id"], "Portage de repas : " + zn(z)))}</a></details>')
     return "".join(out)
 
 def towns(z):
@@ -385,7 +414,7 @@ def footer(slug=""):
     </div>
     <div class="foot__grid">
       <div><img class="foot__logo" src="img/logo-blanc.svg" alt="Resto Pickup" width="170" height="106"><p>Livraison hebdomadaire de repas complets de qualité traiteur, à domicile, en Sarthe, en Mayenne et dans l'Orne. Pour vous, ou pour un parent.</p></div>
-      <div><h2>Nous livrons</h2><ul class="foot__zones">{zl}</ul><p class="foot__cities">""" + " · ".join(f'<a href="{v["slug"]}">Portage de repas à {E(k)}</a>' for k, v in CITY.items()) + f"""</p></div>
+      <div><h2>Nous livrons</h2><ul class="foot__zones">{zl}</ul><p class="foot__cities">""" + " · ".join(['<a href="portage-repas-le-mans.html">Portage de repas au Mans</a>', '<a href="portage-repas-loue.html">Portage de repas à Loué</a>'] + [f'<a href="{v["slug"]}">Portage de repas à {E(k)}</a>' for k, v in CITY.items()]) + f"""</p></div>
       <div><h2>Pratique</h2><ul><li><a href="./#menu">Le menu de la semaine</a></li><li><a href="./#carton">Comment ça marche</a></li><li><a href="repas-domicile-parent-age.html">Commander pour un parent</a></li><li><a href="offrir-des-repas.html">Offrir des repas</a></li><li><a href="professionnels-partenaires.html">Professionnels et partenaires</a></li><li><a href="communes-livrees.html">Toutes les communes livrées</a></li><li><a href="guides.html">Guides pratiques</a></li><li><a href="./#questions">Questions fréquentes</a></li></ul></div>
       <div><h2>Votre compte</h2><ul><li><a href="mon-compte.html">Mon espace client</a></li><li><a href="mon-compte.html">Signaler une absence</a></li><li><a href="mon-compte.html">Mes factures</a></li><li>E-mail : {E(D['email'])}</li></ul></div>
     </div>
@@ -481,10 +510,15 @@ def cmd_link(c):
 
 def guides_block(titre="Nos guides pour les proches", dept=None):
     # Un guide local (clé "dept" dans son en-tête) n'est proposé que dans son département
-    gs = [g for g in load_guides() if not g.get("dept") or dept is None or g["dept"] == dept][:4]
+    gs = [g for g in load_guides() if not g.get("dept") or dept is None or g["dept"] == dept][:5]
     if not gs: return ""
     li = "".join(f'<li><a href="{g["slug"]}">{E(g["h1"])}</a></li>' for g in gs)
     return f'<h2>{titre}</h2><ul>{li}</ul><p><a href="guides.html">Tous les guides pratiques</a></p>'
+
+def verif_html(cy):
+    v, a = cy.get("verif", "2026-12-06"), cy.get("verif_aides", "2026-12-06")
+    if v == a: return '<p class="small">Informations sur les services publics vérifiées le ' + jour_fr(v) + ' sur les sites officiels.</p>'
+    return '<p class="small">Portage public : coordonnées, tarifs et jours de livraison vérifiés le ' + jour_fr(v) + " sur les sites officiels. Autres informations, aides et points d'information : vérifiés le " + jour_fr(a) + '.</p>'
 
 def a_(n):
     "Préposition « à » contractée : au Mans, aux Mées, à Laval"
@@ -493,7 +527,7 @@ def a_(n):
     return "à " + n
 
 CITY_LABELS = ["Pour qui", "Prix par repas", "Contenu du repas", "Régimes", "Livraison"]
-def city_block(cy, n, z):
+def city_block(cy, n, z, more=""):
     def lignes(vals):
         return "".join(f'<li><span>{E(k)}</span><b>{E(vals.get(k) or "À demander au service")}</b></li>' for k in CITY_LABELS)
     rp = {"Pour qui": f"Tout le monde, {a_(n)} et dans les communes livrées autour",
@@ -507,11 +541,12 @@ def city_block(cy, n, z):
         + (f'<a class="vaide__tel" href="tel:+33{x["tel"].replace(" ", "")[1:]}">{E(x["tel"])}</a>' if x.get("tel") else "")
         + f'<p>{E(x["texte"])}</p></li>' for x in cy["aides"])
     tel = cy["ccas_tel"]
+    tel_nb = tel.replace(" ", chr(160))  # le numéro ne se coupe pas en fin de ligne
     return f"""<section class="section vcmp" aria-labelledby="vcmp-t"><div class="wrap">
   <div class="head-center"><p class="eyebrow">Comparer avant de choisir</p><h2 id="vcmp-t">Les solutions de portage de repas <span class="relief">{E(a_(n))}</span></h2></div>
   <div class="vcmp__grid">
     <article class="vcard"><p class="vcard__type">{E(cy["ccas_type"])}</p><h3>{E(cy["ccas_nom"])}</h3><ul class="vcard__l">{lignes(cy["ccas"])}</ul>
-      <div class="vcard__foot"><p>{E(cy["ccas_contact"])}</p><a class="btn btn--ghost" href="tel:+33{tel.replace(" ", "")[1:]}">Appeler le {E(tel)}</a></div></article>
+      <div class="vcard__foot"><p>{E(cy["ccas_contact"])}. Téléphone : {E(tel_nb)}</p><a class="btn btn--ghost" href="tel:+33{tel.replace(" ", "")[1:]}">Appeler ce service</a></div></article>
     <article class="vcard vcard--rp"><p class="vcard__type">Livraison hebdomadaire</p><h3>Resto Pickup</h3><ul class="vcard__l">{lignes(rp)}</ul>
       <div class="vcard__foot"><p>En ligne ou au {E(D['tel'])}, depuis n'importe où.</p><a class="btn btn--main" href="./#composer">Voir mon prix</a></div></article>
   </div>
@@ -521,6 +556,7 @@ def city_block(cy, n, z):
   <h2 id="vaides-t">Les aides, et à qui s'adresser</h2>
   <ul class="vaides">{aides}</ul>
   <p class="vaides__note">Les repas de Resto Pickup n'ouvrent droit ni à l'APA, ni à l'aide sociale, ni au crédit d'impôt.</p>
+  {more}
 </div></section>"""
 
 def commune_page(c):
@@ -545,8 +581,12 @@ def commune_page(c):
     lead_txt = (f"Resto Pickup assure un portage de repas à domicile {E(ou)}, une fois par semaine, le {day} : plat et dessert de qualité traiteur à {eur(P)}, plus la livraison ({eur(LPR)} par repas, {eur0(LMAX)} au plus par semaine), sans engagement. "
                 + f"Commande en ligne, ou par téléphone au {E(D['tel'])} du lundi au vendredi. " + E(cy["lead_pub"])) if cy else f"Chaque {day}, notre camion réfrigéré passe {E(a_(n))} et remet en main propre tous les repas de la semaine : un plat et son dessert, à réchauffer en quelques minutes au micro-ondes. Pour vous, ou pour votre père ou votre mère."
     src_html = ('<h2>Sources</h2><ul class="sources">' + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(l)}</a></li>' for l, u in cy["sources"])
-                + '</ul><p class="small">Informations sur les services publics vérifiées le ' + jour_fr(cy.get("verif", "2026-12-06")) + ' sur les sites officiels.</p>') if cy else ""
+                + '</ul>' + verif_html(cy)) if cy else ""
     maj = maj_html(cy["maj"]) if cy and cy.get("maj") else ""
+    # Maillage entre pages villes (ancre « Portage de repas à X ») : les autres villes de la même tournée, sinon la page zone
+    sib = [f'<a href="{CITY[k]["slug"]}">Portage de repas à {E(k)}</a>' for k in CITY if k != n and any(r[0] == k for r in z["communes"])] if cy else []
+    if cy and not sib: sib = [f'<a href="{z["page"]}">{E(ZANCHOR.get(z["id"], "Portage de repas : " + zn(z)))}</a>']
+    sib_html = (f'<p>Aussi livrées le {day} : ' + " · ".join(sib) + '.</p>') if sib else ""
     body = f"""{crumbs_html([("Accueil", ""), (zn(z), z["page"]), (n, c["page"])])}
 <section class="section cm-hero" style="padding-top:1.5rem"><div class="wrap split">
   <div class="stack">
@@ -574,7 +614,7 @@ def commune_page(c):
     <p>Exemple : 5 soirs par semaine, {eur(tot(5))} livraison comprise. <a href="./#menu">Voir le menu de la semaine</a>.</p>
     {guides_block(dept=c['dept'])}
   </div>
-  <aside class="cm-near"><h2>Communes voisines livrées</h2><ul>{near}</ul><p><a href="communes-livrees.html">Toutes les communes livrées</a></p></aside>
+  <aside class="cm-near"><h2>Communes voisines livrées</h2><ul>{near}</ul>{sib_html}<p><a href="communes-livrees.html">Toutes les communes livrées</a></p></aside>
 </div></section>
 <section class="section"><div class="wrap prose">
   <h2>Questions sur la livraison {E(a_(n))}</h2>
@@ -655,13 +695,19 @@ def zone_page(z):
     h1 = {"le-mans": "Portage de repas à domicile au Mans et 30 km autour", "loue": "Portage de repas à domicile à Loué et alentour",
           "mayenne-orne": "Portage de repas à domicile en Mayenne et dans l'Orne"}.get(z["id"], "Portage de repas à domicile : " + zn(z))
     where = ZWHERE.get(z["id"], a_(first) + " et dans les communes voisines").replace("{n}", str(len(names)))
+    zc = ZCITY.get(z["id"])
+    if zc: faq = faq + zc["faq"]
+    zc_pub = (" " + E(zc["lead_pub"])) if zc else ""
+    zc_block = city_block(zc, zc["nom"], z, zc["more"]) if zc else ""
+    zc_src = ('<h2>Sources</h2><ul class="sources">' + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(l)}</a></li>' for l, u in zc["sources"])
+              + '</ul>' + verif_html(zc)) if zc else ""
     maj = maj_html(ZMAJ[z["id"]]) if z["id"] in ZMAJ else ""
     body = f"""{crumbs_html([("Accueil", ""), (zn(z), z["page"])])}
 <section class="section" style="padding-top:1.5rem"><div class="wrap split">
   <div class="stack">
     <p class="eyebrow">Livraison chaque {z['jourNom']}</p>
     <h1>{E(h1)}</h1>
-    <p class="lead">Chaque {z['jourNom']}, Resto Pickup assure le portage de repas à domicile {E(where)} : tous les repas de la semaine livrés en une fois, plat et dessert de qualité traiteur, prêts à réchauffer au micro-ondes, à {eur(P)} le repas, plus la livraison ({eur(LPR)} par repas, {eur0(LMAX)} au plus par semaine). Commande en ligne, ou par téléphone au {E(D['tel'])} du lundi au vendredi.</p>
+    <p class="lead">Chaque {z['jourNom']}, Resto Pickup assure le portage de repas à domicile {E(where)} : tous les repas de la semaine livrés en une fois, plat et dessert de qualité traiteur, prêts à réchauffer au micro-ondes, à {eur(P)} le repas, plus la livraison ({eur(LPR)} par repas, {eur0(LMAX)} au plus par semaine). Commande en ligne, ou par téléphone au {E(D['tel'])} du lundi au vendredi.{zc_pub}</p>
     {maj}
     <div class="row"><a class="btn btn--main" href="commander.html#f-soir-1">Commander</a><button type="button" class="btn btn--ghost" data-rappel="parent">On vous rappelle</button></div>
   </div>
@@ -671,6 +717,7 @@ def zone_page(z):
     <div class="zone__out" aria-live="polite"></div>
   </form>
 </div></section>
+{zc_block}
 <section class="section section--sunk"><div class="wrap prose" style="max-width:none">
   <h2>Les communes livrées le {z['jourNom']}</h2>
   {f'<p>Villes principales : {biglinks}.</p>' if bigs else ''}
@@ -685,6 +732,7 @@ def zone_page(z):
   {guides_block("Guides pour bien choisir", dept=next((c["dept"] for c in COMMUNES.values() if c["zone"] is z and c["nom"] == first), None))}
   <h2>Questions sur {E(first)}</h2>
   <div class="faq" style="margin-top:0">{faq_html(faq)}</div>
+  {zc_src}
 </div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>Commander par téléphone</h2><p>Du lundi au vendredi.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>"""
     title = f"Portage de repas à domicile : {zn(z)} | Resto Pickup"
@@ -721,7 +769,7 @@ def parent_page():
     <li><b>Votre parent</b> : il réchauffe au micro-ondes le repas du jour, à l'heure qui lui convient. Chaque barquette indique le jour et le service.</li>
   </ul>
   <h2>Pourquoi une livraison par semaine plutôt que chaque jour</h2>
-  <p>Le portage quotidien impose une heure de passage. Avec une livraison par semaine, votre parent garde son rythme, voit un livreur qui prend le temps, et choisit le nombre de repas dont il a besoin. Chaque repas comprend un plat et son dessert, pour {eur(P)} livraison comprise.</p>
+  <p>Le portage quotidien impose une heure de passage. Avec une livraison par semaine, votre parent garde son rythme, voit un livreur qui prend le temps, et choisit le nombre de repas dont il a besoin. Chaque repas comprend un plat et son dessert, pour {eur(P)}, plus la livraison ({eur(LPR)} par repas, {eur0(LMAX)} au plus par semaine).</p>
   <h2>Questions des proches</h2>
   <div class="faq" style="margin-top:0">{faq_html(PARENT_FAQ)}</div>
 </div></section>
@@ -730,11 +778,11 @@ def parent_page():
   <p>C'est la situation de la plupart des familles qui nous appellent : un fils à Paris, une fille à Marseille ou à Lyon, et un parent qui vit seul à Brûlon, à Évron ou à Sillé-le-Guillaume. Vous gérez tout à distance : la commande, le paiement, les absences et les changements, en ligne ou par téléphone. Votre parent n'a qu'à ouvrir la porte une fois par semaine.</p>
   <ul><li><b>Vous recevez</b> les factures, le menu de la semaine et un appel si personne n'ouvre.</li><li><b>Votre parent reçoit</b> ses repas en main propre, rangés au frigo s'il le souhaite.</li><li><b>Vous gardez la main</b> : pause pendant une hospitalisation, arrêt d'un appel.</li></ul>
   <p>Des aides peuvent exister pour le portage de repas, selon la situation de votre parent. Le CCAS de sa commune ou le service autonomie du Département vous diront à quoi il a droit. Voir aussi <a href="https://www.pour-les-personnes-agees.gouv.fr" rel="noopener">pour-les-personnes-agees.gouv.fr</a>.</p>
-  <p><a href="communes-livrees.html">Vérifiez que la commune de votre parent est livrée</a>. Pour aller plus loin : <a href="guide-organiser-repas-parent-age-a-distance.html">organiser les repas d'un parent âgé à distance</a> et <a href="guide-prix-portage-repas-domicile.html">le vrai prix du portage de repas</a>.</p>
+  <p><a href="communes-livrees.html">Vérifiez que la commune de votre parent est livrée</a>. Pour aller plus loin : <a href="guide-organiser-repas-parent-age-a-distance.html">organiser les repas d'un parent âgé à distance</a>, <a href="guide-sortie-hopital-repas-premiere-semaine.html">la livraison de repas après une sortie d'hospitalisation</a> et <a href="guide-prix-portage-repas-domicile.html">le vrai prix du portage de repas</a>.</p>
 </div></section>
 <section class="section"><div class="wrap"><div class="callout"><div><h2>On en parle de vive voix ?</h2><p>Nous répondons aux familles du lundi au vendredi. Vous pouvez aussi <button type="button" class="linkbtn linkbtn--on" data-rappel="parent">demander à être rappelé</button>.</p></div><a class="big-tel" href="tel:{D['telHref']}">{E(D['tel'])}</a></div></div></section>"""
     title = "Repas à domicile pour un parent âgé, commandés à distance | Resto Pickup"
-    desc = f"Faites livrer chaque semaine les repas de votre parent âgé en Sarthe, en Mayenne et dans l'Orne. Vous payez et gérez à distance, il reçoit en main propre. {eur(P)} le repas."
+    desc = f"Repas à domicile pour un parent âgé en Sarthe, Mayenne et Orne : vous commandez et payez à distance, il est livré chaque semaine. {eur(P)} plus livraison."
     return "repas-domicile-parent-age.html", title, desc, body, [ORG, faq_ld(PARENT_FAQ), crumbs_ld([("Accueil", ""), ("Pour un parent âgé", "repas-domicile-parent-age.html")])]
 
 def commander_page():
@@ -856,7 +904,7 @@ def gift_page():
 
 def pro_page():
     body = crumbs_html([("Accueil", ""), ("Professionnels et partenaires", "professionnels-partenaires.html")]) + page_tpl("partenaires.html").replace("{{profaq}}", faq_html(PRO_FAQ))
-    title = "Portage de repas : CCAS, soignants, orientez une personne âgée | Resto Pickup"
+    title = "Portage de repas : professionnels et CCAS | Resto Pickup"
     desc = "CCAS, infirmiers, pharmacies, résidences : orientez une personne âgée vers Resto Pickup en une minute. Repas livrés en Sarthe, Mayenne et Orne."
     return "professionnels-partenaires.html", title, desc, body, [ORG, SERVICE, faq_ld(PRO_FAQ), crumbs_ld([("Accueil", ""), ("Professionnels et partenaires", "professionnels-partenaires.html")])]
 
@@ -894,7 +942,7 @@ def load_guides():
 
 def fdate(iso):
     y, mo, d = iso.split("-"); M = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]
-    return f"{int(d)} {M[int(mo)-1]} {y}"
+    return ("1er" if int(d) == 1 else str(int(d))) + f" {M[int(mo)-1]} {y}"
 
 def guide_page(g, allg):
     cr = [("Accueil", ""), ("Guides", "guides.html"), (g["h1"], g["slug"])]
@@ -934,7 +982,7 @@ def guides_index(allg):
   <ul class="guides">{"".join(guide_card(g) for g in allg)}</ul>
 </div></section>"""
     items = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": D["site"] + "/" + g["slug"], "name": g["h1"]} for i, g in enumerate(allg)]}
-    return "guides.html", "Guides : portage de repas, aides et conseils pour les aidants | Resto Pickup", "Prix du portage de repas à domicile, aides possibles, organiser les repas d'un parent à distance : les guides pratiques de Resto Pickup.", body, [ORG, items, crumbs_ld(cr)]
+    return "guides.html", "Guides pratiques : portage de repas et aides | Resto Pickup", "Prix du portage de repas à domicile, aides possibles, organiser les repas d'un parent à distance : les guides pratiques de Resto Pickup.", body, [ORG, items, crumbs_ld(cr)]
 
 def head_bits(slug, title, desc, ld):
     url = D["site"] + "/" + ("" if slug == "index.html" else slug)
