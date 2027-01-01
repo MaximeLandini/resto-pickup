@@ -4,6 +4,12 @@ Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions
 
 > RÈGLE DE BUILD : Netlify construit avec Python 3.11. Avant chaque push, lancer `python3.11 src/build.py` : pas de barre oblique inverse ni de guillemets identiques imbriqués dans les expressions de f-string. Le 06/12, deux pushs ont bloqué le déploiement pour cette raison. Vérifier aussi qu'aucun `{E(` ou `{icon(` ne reste dans les pages générées.
 
+## 2027-01-01 (vendredi, à la demande de Maxime, hors tâche planifiée)
+- Bing Webmaster Tools : https://restopickup.com/sitemap.xml soumis, accepté, statut « Processing » (1 sitemap connu, URL pas encore comptées). À relire au prochain passage : nombre d'URL découvertes, Site Explorer.
+- SE Ranking : audit de site relancé à 15 h 40 (le précédent datait du 14/11/2026). À lire au prochain passage : score, pages indexables, erreurs.
+- Tâche quotidienne en attente depuis le 31/12 à 9 h 37 (ordinateur non connecté) : aucun passage le 31/12 ni le 01/01. Non faits : le guide du vendredi (sortie d'hôpital), le relevé du 1er du mois (20 requêtes IA, liens entrants), l'action Le Mans. Le calendrier des guides glisse encore d'un cran.
+- Rien n'a été modifié sur le site ce jour.
+
 ## 2026-12-30 (mercredi, tâche planifiée)
 - Publication automatique rétablie : push sur main accepté, Netlify a déployé, pages en ligne identiques au build (18 fichiers comparés). Le passage du 29/12 (ancienne tâche, sans accès au dépôt, désactivée depuis) n'a rien publié : pas de guide le mardi, le calendrier glisse d'un cran (sortie d'hôpital le vendredi 01/01).
 - Correctifs permanents contrôlés : tous présents dans le dépôt. restopickup.fr/commander.html : 301 vers restopickup.com, correct.
@@ -24,7 +30,7 @@ Une entrée par exécution, la plus récente en haut. Chiffres relevés, actions
 - Indexation : IndexNow 200 sur les 19 URL du sitemap. Search Console, indexation demandée pour 10 URL : accueil, guide prix, guide dénutrition, Le Mans, Loué, Laval, Château-Gontier, Mayenne, zone Mayenne et Orne, Alençon.
 - À surveiller à J+7 : URL affichée pour « portage de repas Mayenne » (page ville, 3e) et pour Laval, position de Loué après le changement de title, retour de Château-Gontier.
 - Prochaines actions : Le Mans (bloc « CCAS ou Resto Pickup » sur la page zone, ancre « Portage de repas au Mans » depuis l'accueil, puis title du guide CCAS si rien ne bascule) ; liens « Portage de repas à Laval » depuis les pages Mayenne, Évron et Château-Gontier ; relire les 5 sources officielles non lues.
-- Accord de Maxime le 30/12 (« ok tu le fais demain ») : soumission de https://restopickup.com/sitemap.xml dans Bing Webmaster Tools et relance de l'audit SE Ranking. La session du 30/12 devait s'en charger le 31/12 : Chrome était injoignable à 9 h 05 et à 11 h 30, rien n'a été fait, et Maxime a été prévenu. Les deux points restent ouverts : la tâche quotidienne les remet dans les actions pour Maxime (à faire par lui, ou par la tâche s'il le redemande).
+- Accord de Maxime le 30/12 (« ok tu le fais demain ») : soumission de https://restopickup.com/sitemap.xml dans Bing Webmaster Tools et relance de l'audit SE Ranking. La session du 30/12 devait s'en charger le 31/12 : Chrome était injoignable à 9 h 05 et à 11 h 30, rien n'a été fait, et Maxime a été prévenu. Faits le 01/01/2027 à la demande de Maxime, voir l'entrée du jour.
 - Lecture web : la tâche est déjà en approbation automatique. Le blocage du 30/12 venait d'adresses tirées de villes.json, que l'outil de lecture n'accepte pas sans accord. Pour relire une source officielle, chercher d'abord la page avec WebSearch, puis lire l'adresse renvoyée par la recherche.
 - Reste à Maxime : confirmer le prix affiché pour la carte cadeau (14,13 € le repas livraison comprise).
 
