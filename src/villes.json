@@ -333,17 +333,18 @@
  "Château-Gontier-sur-Mayenne": {
   "slug": "portage-repas-chateau-gontier.html",
   "titre": "Portage de repas à Château-Gontier-sur-Mayenne | Resto Pickup",
-  "desc": "Portage de repas à Château-Gontier-sur-Mayenne : chaque jeudi, plat et dessert à 11,99 € plus livraison, sans engagement. Le CCAS et les aides en Mayenne.",
+  "desc": "Portage de repas à Château-Gontier-sur-Mayenne, Azé et Saint-Fort compris : chaque jeudi, plat et dessert à 11,99 € plus livraison. CCAS et aides.",
+  "lead_ou": "à Château-Gontier-sur-Mayenne (Château-Gontier, Bazouges, Azé et Saint-Fort) et dans les communes autour",
   "lead_pub": "Le CCAS de la ville propose aussi un portage de repas.",
-  "maj": "2026-12-30",
+  "maj": "2027-01-02",
   "ccas_nom": "CCAS de Château-Gontier-sur-Mayenne",
   "ccas_type": "Service public",
   "ccas": {
-   "Pour qui": "Seniors qui souhaitent rester à domicile, et personnes qui ont du mal à préparer leurs repas ou à faire leurs courses (selon la Ville) ; conditions précises à demander au CCAS",
+   "Pour qui": "Seniors vivant à domicile, notamment en cas de difficulté à cuisiner ou à faire les courses (selon la Ville) ; conditions à demander au CCAS",
    "Prix par repas": null,
    "Contenu du repas": "Repas complets et équilibrés, adaptés aux besoins (selon la Ville)",
    "Régimes": null,
-   "Livraison": null
+   "Livraison": "À domicile, en véhicule frigorifique (selon une fiche de poste du CCAS) ; jours à demander au service"
   },
   "ccas_contact": "CCAS, mairie annexe, place de la Mairie, Château-Gontier Bazouges, 53200",
   "ccas_tel": "02 43 09 55 43",
@@ -363,8 +364,16 @@
   ],
   "faq": [
    [
+    "Qui livre des repas à domicile à Château-Gontier-sur-Mayenne ?",
+    "Le CCAS de la ville propose un portage de repas aux seniors qui souhaitent rester chez eux (02 43 09 55 43). Resto Pickup livre aussi toute la commune chaque jeudi, sans condition d'âge."
+   ],
+   [
+    "Livrez-vous Azé, Saint-Fort et Bazouges ?",
+    "Oui. Depuis le 1er janvier 2019, Château-Gontier Bazouges, Azé et Saint-Fort forment une seule commune, Château-Gontier-sur-Mayenne (code postal 53200). Resto Pickup la livre en entier chaque jeudi."
+   ],
+   [
     "Le CCAS de Château-Gontier-sur-Mayenne livre-t-il des repas ?",
-    "Oui, le CCAS propose un portage de repas. La page de la Ville n'indique ni les tarifs ni les jours de livraison : renseignez-vous au 02 43 09 55 43."
+    "Oui, le CCAS propose un portage de repas, livré à domicile en véhicule frigorifique. La page de la Ville n'indique ni les tarifs ni les jours de livraison : renseignez-vous au 02 43 09 55 43."
    ],
    [
     "Qui peut m'aider à financer le portage de repas à Château-Gontier ?",
@@ -375,6 +384,18 @@
    [
     "Portage de repas, la solution autonomie, Ville de Château-Gontier-sur-Mayenne",
     "https://www.chateaugontiersurmayenne.fr/portage-de-repas-la-solution-autonomie/"
+   ],
+   [
+    "Fiche de poste « Aide à domicile / portage repas », Ville et CCAS de Château-Gontier-sur-Mayenne",
+    "https://www.chateaugontiersurmayenne.fr/wp-content/uploads/2026/03/FDP-Agt-de-port.-et-aide-a-dom_230425.pdf"
+   ],
+   [
+    "Château-Gontier-sur-Mayenne, commune nouvelle née en 2019, Pays de Château-Gontier",
+    "https://www.paysdechateaugontier.fr/communes/chateau-gontier-sur-mayenne/"
+   ],
+   [
+    "Azé, commune déléguée depuis le 1er janvier 2019, Code officiel géographique, Insee",
+    "https://www.insee.fr/fr/metadonnees/geographie/commune-deleguee/53014-aze"
    ],
    [
     "Maison du Département de Château-Gontier, Département de la Mayenne",
@@ -393,7 +414,8 @@
     "https://mda.lamayenne.fr/contact/"
    ]
   ],
-  "llms": "Le CCAS de la ville propose aussi un portage de repas (02 43 09 55 43).",
-  "verif": "2026-12-30"
+  "llms": "Le CCAS de la ville propose aussi un portage de repas (02 43 09 55 43). La commune regroupe depuis 2019 Château-Gontier Bazouges, Azé et Saint-Fort, tous livrés.",
+  "verif": "2027-01-02",
+  "verif_note": "La page de la Ville n'indique ni tarif ni jour de livraison."
  }
 }

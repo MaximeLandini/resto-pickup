@@ -55,6 +55,9 @@ p.addEventListener('touchend',function(){r=setTimeout(function(){l.classList.rem
             + f'<p class="avis__pied"><a href="{E(a["url"])}" rel="noopener" target="_blank">Lire les {a["nombre"]} avis sur Google</a><small>Source : fiche Google de Resto\'Pickup, avis non vérifiés par nos soins</small></p>'
             + '</div>' + rot + '</section>')
 VARS["avis"] = avis_block()
+# Communes livrées par département (code Insee) : accueil, FAQ, liens « portage de repas en Sarthe »
+NBD = {d: len({c[2] for z in D["zones"] for c in z["communes"] if c[2][:2] == d}) for d in ("72", "53", "61")}
+VARS.update({"nb72": str(NBD["72"]), "nb53": str(NBD["53"]), "nb61": str(NBD["61"])})
 
 def equipe_block():
     # "equipe": {"titre", "photo", "alt", "paragraphes": [...], "signature"} dans src/data.json
@@ -92,9 +95,11 @@ FAQ = [
      "Oui. Vous choisissez « ma mère », « mon père » ou « un proche » au moment de commander. Vous payez et recevez les factures, votre parent reçoit les repas chez lui."),
     ("Comment payer ?",
      "Par carte bancaire ou par prélèvement, chaque semaine. Le paiement est sécurisé par Stripe : nous ne voyons jamais vos coordonnées bancaires. Vous n'êtes pas à l'aise avec Internet ? Demandez à être rappelé : nous faisons la commande avec vous et nous envoyons le lien de paiement par SMS, à vous ou à votre enfant."),
+    ("Dans quels départements livrez-vous ?",
+     f"Dans trois départements. En Sarthe, {NBD['72']} communes : Le Mans et les communes autour le mardi ; Loué, Sablé-sur-Sarthe, Sillé-le-Guillaume et les communes proches d'Alençon le jeudi. En Mayenne, {NBD['53']} communes le jeudi, dont Laval, Évron, Mayenne et Château-Gontier. Dans l'Orne, {NBD['61']} communes le jeudi, à Alençon et autour. Tapez le nom de votre commune dans la rubrique « Où nous livrons » pour connaître son jour."),
 ]
 
-FAQ_IC = ["cadenas", "calendrier", "livraison", "micro", "refrigere", "calendrier", "calendrier", "allergenes", "pause", "calendrier", "telephone", "cadenas"]
+FAQ_IC = ["cadenas", "calendrier", "livraison", "micro", "refrigere", "calendrier", "calendrier", "allergenes", "pause", "calendrier", "telephone", "cadenas", "livraison"]
 def faq_html(items, icons=False):
     out = []
     for i, (q, a) in enumerate(items):
@@ -339,7 +344,7 @@ def fill(s):
 
 HEADER = """<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="topbar"><div class="wrap topbar__in">
-  <p class="topbar__msg"><a href="offrir-des-repas.html"><b>Noël</b> : offrez des repas à vos parents</a></p>
+  <p class="topbar__msg"><a href="offrir-des-repas.html"><b>Carte cadeau</b> : offrez des repas à vos parents</a></p>
   <div class="topbar__tools">
     <div class="textsize" role="group" aria-label="Taille du texte"><span class="textsize__l">Texte</span><button type="button" data-size="1" aria-pressed="true" aria-label="Texte normal">A</button><button type="button" data-size="2" aria-pressed="false" aria-label="Texte plus grand">A+</button></div>
     <a class="acct-link" href="mon-compte.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span>Mon espace</span></a>
@@ -425,6 +430,7 @@ def footer(slug=""):
   </div>
 </footer>""" + RAPPEL
 
+GMAP = "https://www.google.com/maps?cid=8498626458110704314"  # fiche Google « Resto'Pickup », Loué
 ORG = {
     "@type": "LocalBusiness", "@id": D["site"] + "/#entreprise", "name": "Resto Pickup",
     "alternateName": "Resto'Pickup", "url": D["site"] + "/", "logo": D["site"] + "/img/logo-512.png", "image": D["site"] + "/img/logo-512.png", "telephone": D["tel"], "email": D["email"], "priceRange": "€",
@@ -436,9 +442,15 @@ ORG = {
     **({"founder": {"@type": "Person", "name": D["equipe"]["nom"], "jobTitle": "Fondateur", "image": D["site"] + "/" + D["equipe"]["photo"]}} if D.get("equipe") else {}),
     "foundingDate": "2022-12", "foundingLocation": {"@type": "Place", "name": "Loué, Sarthe"},
     "knowsAbout": ["Portage de repas à domicile", "Repas pour personnes âgées", "Livraison de repas en liaison froide"],
+    # Point de la fiche Google « Resto'Pickup » (relevé dans Google Maps le 02/01/2027), même adresse que ci-dessus
+    "geo": {"@type": "GeoCoordinates", "latitude": 47.9944, "longitude": -0.152},
+    "hasMap": GMAP,
     "areaServed": [{"@type": "City", "name": n} for n in sorted({c[0] for z in D["zones"] for c in z["communes"]})],
-    "sameAs": ["https://www.facebook.com/restopickupfr/"],
+    "sameAs": ["https://www.facebook.com/restopickupfr/", GMAP],
 }
+# Hors accueil : le même établissement sans la liste des communes (19 Ko de JSON-LD en moins par page),
+# remplacée par les trois départements. La liste complète reste sur l'accueil.
+ORG_LIGHT = {**ORG, "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in ("Sarthe", "Mayenne", "Orne")]}
 SERVICE = {
     "@type": "Service", "@id": D["site"] + "/#service", "name": "Portage de repas à domicile en abonnement hebdomadaire",
     "serviceType": "Livraison de repas à domicile", "provider": {"@id": D["site"] + "/#entreprise"},
@@ -517,14 +529,24 @@ def guides_block(titre="Nos guides pour les proches", dept=None):
 
 def verif_html(cy):
     v, a = cy.get("verif", "2026-12-06"), cy.get("verif_aides", "2026-12-06")
-    if v == a: return '<p class="small">Informations sur les services publics vérifiées le ' + jour_fr(v) + ' sur les sites officiels.</p>'
-    return '<p class="small">Portage public : coordonnées, tarifs et jours de livraison vérifiés le ' + jour_fr(v) + " sur les sites officiels. Autres informations, aides et points d'information : vérifiés le " + jour_fr(a) + '.</p>'
+    # "verif_note" (villes.json) : ce que la source ne publie pas, par exemple ni tarif ni jour de livraison.
+    # Sans prix public affiché, on n'écrit pas « tarifs vérifiés ».
+    note = (" " + E(cy["verif_note"])) if cy.get("verif_note") else ""
+    quoi = "coordonnées, tarifs et jours de livraison vérifiés" if cy["ccas"].get("Prix par repas") else "informations relevées"
+    if v == a: return '<p class="small">Informations sur les services publics vérifiées le ' + jour_fr(v) + ' sur les sites officiels.' + note + '</p>'
+    return '<p class="small">Portage public : ' + quoi + ' le ' + jour_fr(v) + " sur les sites officiels." + note + " Autres informations, aides et points d'information : vérifiés le " + jour_fr(a) + '.</p>'
 
 def a_(n):
     "Préposition « à » contractée : au Mans, aux Mées, à Laval"
     if n.startswith("Le "): return "au " + n[3:]
     if n.startswith("Les "): return "aux " + n[4:]
     return "à " + n
+
+def dept_link(dept):
+    # Ancre « portage de repas en Sarthe » vers l'accueil, qui porte ce mot-clé. Search Console au 31/12/2026 : les requêtes
+    # « sarthe » étaient servies par les pages Sablé, communes livrées, Loué et Le Mans, presque jamais par l'accueil.
+    if dept != "72": return ""
+    return f'<p>Resto Pickup livre {NBD["72"]} communes de la Sarthe : voir le <a href="./#zones">portage de repas en Sarthe</a>, avec la carte et le jour de chaque commune.</p>'
 
 CITY_LABELS = ["Pour qui", "Prix par repas", "Contenu du repas", "Régimes", "Livraison"]
 def city_block(cy, n, z, more=""):
@@ -542,6 +564,11 @@ def city_block(cy, n, z, more=""):
         + f'<p>{E(x["texte"])}</p></li>' for x in cy["aides"])
     tel = cy["ccas_tel"]
     tel_nb = tel.replace(" ", chr(160))  # le numéro ne se coupe pas en fin de ligne
+    # Sans prix ni régimes publiés par le service public, on ne dit pas qu'il est « le moins cher » ni adapté à un régime
+    if cy["ccas"].get("Prix par repas") or cy["ccas"].get("Régimes"):
+        choisir = "Les deux repas n'ont pas la même composition : comparez à contenu équivalent. Si votre parent remplit les conditions du service public ou suit un régime prescrit, ce service est souvent le plus adapté et le moins cher, surtout avec une aide. Resto Pickup convient plutôt à une personne qui n'entre pas dans ces conditions, qui préfère une seule livraison par semaine sans engagement, ou quand un enfant organise tout à distance."
+    else:
+        choisir = "Demandez au service public son tarif, la composition de ses repas et les régimes qu'il propose, puis comparez à contenu équivalent. Si votre parent suit un régime prescrit, parlez-en à son médecin : Resto Pickup ne propose aucun menu adapté. Resto Pickup convient plutôt à une personne qui préfère une seule livraison par semaine sans engagement, ou quand un enfant organise tout à distance."
     return f"""<section class="section vcmp" aria-labelledby="vcmp-t"><div class="wrap">
   <div class="head-center"><p class="eyebrow">Comparer avant de choisir</p><h2 id="vcmp-t">Les solutions de portage de repas <span class="relief">{E(a_(n))}</span></h2></div>
   <div class="vcmp__grid">
@@ -550,7 +577,7 @@ def city_block(cy, n, z, more=""):
     <article class="vcard vcard--rp"><p class="vcard__type">Livraison hebdomadaire</p><h3>Resto Pickup</h3><ul class="vcard__l">{lignes(rp)}</ul>
       <div class="vcard__foot"><p>En ligne ou au {E(D['tel'])}, depuis n'importe où.</p><a class="btn btn--main" href="./#composer">Voir mon prix</a></div></article>
   </div>
-  <div class="note-ok vcmp__note"><p><strong>Comment choisir.</strong> Les deux repas n'ont pas la même composition : comparez à contenu équivalent. Si votre parent remplit les conditions du service public ou suit un régime prescrit, ce service est souvent le plus adapté et le moins cher, surtout avec une aide. Resto Pickup convient plutôt à une personne qui n'entre pas dans ces conditions, qui préfère une seule livraison par semaine sans engagement, ou quand un enfant organise tout à distance.</p></div>
+  <div class="note-ok vcmp__note"><p><strong>Comment choisir.</strong> {E(choisir)}</p></div>
 </div></section>
 <section class="section section--sunk" aria-labelledby="vaides-t"><div class="wrap">
   <h2 id="vaides-t">Les aides, et à qui s'adresser</h2>
@@ -614,7 +641,7 @@ def commune_page(c):
     <p>Exemple : 5 soirs par semaine, {eur(tot(5))} livraison comprise. <a href="./#menu">Voir le menu de la semaine</a>.</p>
     {guides_block(dept=c['dept'])}
   </div>
-  <aside class="cm-near"><h2>Communes voisines livrées</h2><ul>{near}</ul>{sib_html}<p><a href="communes-livrees.html">Toutes les communes livrées</a></p></aside>
+  <aside class="cm-near"><h2>Communes voisines livrées</h2><ul>{near}</ul>{sib_html}{dept_link(c["dept"])}<p><a href="communes-livrees.html">Toutes les communes livrées</a></p></aside>
 </div></section>
 <section class="section"><div class="wrap prose">
   <h2>Questions sur la livraison {E(a_(n))}</h2>
@@ -657,7 +684,7 @@ def communes_index_page():
             + "".join(f'<li data-q="{E(slugify(c["nom"]).replace("-", " "))} {" ".join(c["cps"])}"><a href="{c["page"]}">{E(c["nom"])}</a>'
                       f'<span class="cl-day cl-day--{c["zone"]["jourNom"][:3]}">{c["zone"]["jourNom"]}</span></li>' for c in grp)
             + "</ul></div>" for L, grp in groups)
-        parts.append(f'<section class="cl-dept" aria-labelledby="d{dcode}"><h2 id="d{dcode}">{DEPT[dcode]} <small>{len(cs)} communes</small></h2><div class="cl-grid">{blocs}</div></section>')
+        parts.append(f'<section class="cl-dept" aria-labelledby="d{dcode}"><h2 id="d{dcode}">{DEPT[dcode]} <small>{len(cs)} communes</small></h2>{dept_link(dcode)}<div class="cl-grid">{blocs}</div></section>')
     script = """<script>(function(){var i=document.getElementById('cl-q'),o=document.getElementById('cl-out');if(!i)return;
 function n(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 i.addEventListener('input',function(){var q=n(i.value),k=0;document.querySelectorAll('.cl-grid li').forEach(function(li){var ok=!q||li.getAttribute('data-q').indexOf(q)>-1;li.hidden=!ok;if(ok)k++});
@@ -722,6 +749,7 @@ def zone_page(z):
   <h2>Les communes livrées le {z['jourNom']}</h2>
   {f'<p>Villes principales : {biglinks}.</p>' if bigs else ''}
   {towns(z)}
+  {dept_link(z["communes"][0][2][:2])}
 </div></section>
 <section class="section"><div class="wrap prose">
   <h2>Comment se passe la livraison</h2>
@@ -1023,6 +1051,7 @@ def main():
     if GU: pages += [guides_index(GU)] + [guide_page(g, GU) for g in GU]
     for slug, title, desc, body, ld in pages:
         body = label_tables(body)
+        if slug != "index.html": ld = [ORG_LIGHT if x is ORG else x for x in ld]
         hdr = fill(HEADER)
         if slug in ("commander.html", "equipe.html"): hdr = hdr.replace('class="top"', 'class="top top--slim"')
         content = fill(body) if slug == "admin.html" else hdr + fill(body) + footer(slug)
